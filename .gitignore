@@ -1,0 +1,13 @@
+# Obsidian personal preferences (not shared)
+.obsidian/workspace.json
+.obsidian/appearance.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor/IDE
+*.swp
+*.swo
+*~
+.vscode/
