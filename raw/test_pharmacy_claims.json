@@ -1,0 +1,1077 @@
+{
+  "params": {
+    "sources": [
+      {
+        "data_dictionary": [
+          {
+            "table_name": "pbm_pharmacy_claims",
+            "category": "claims",
+            "columns": {
+              "type": "object",
+              "description": "PBM Pharmacy Claims Schema",
+              "properties": {
+                "PBM_FEED_SRC": {
+                  "type": "string",
+                  "description": "Source system identifier. Always 'EXPRESS_SCRIPTS'.",
+                  "name": "PBM Feed Source",
+                  "maxLength": 30,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 1
+                },
+                "PBM_RX_ID": {
+                  "type": "string",
+                  "description": "Unique prescription claim identifier.",
+                  "name": "PBM Prescription ID",
+                  "maxLength": 40,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 2
+                },
+                "PBM_MEMBER_ID": {
+                  "type": "string",
+                  "description": "Member identification number from PBM.",
+                  "name": "PBM Member ID",
+                  "maxLength": 30,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 3
+                },
+                "PBM_GROUP_NUM": {
+                  "type": "string",
+                  "description": "Employer group number.",
+                  "name": "PBM Group Number",
+                  "maxLength": 20,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 4
+                },
+                "PBM_CARDHOLDER_ID": {
+                  "type": "string",
+                  "description": "Cardholder ID (often same as member ID for subscriber).",
+                  "name": "PBM Cardholder ID",
+                  "maxLength": 30,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 5
+                },
+                "PBM_PERSON_CODE": {
+                  "type": "string",
+                  "description": "Person code (01=cardholder, 02=spouse, 03=child).",
+                  "name": "PBM Person Code",
+                  "maxLength": 2,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 6
+                },
+                "PBM_BIN_NUM": {
+                  "type": "string",
+                  "description": "Processor BIN number for routing.",
+                  "name": "PBM BIN Number",
+                  "maxLength": 6,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 7
+                },
+                "PBM_PCN": {
+                  "type": "string",
+                  "description": "Processor Control Number.",
+                  "name": "PBM Processor Control Number",
+                  "maxLength": 10,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 8
+                },
+                "PBM_MEMBER_LAST_NM": {
+                  "type": "string",
+                  "description": "Patient last name as recorded by PBM.",
+                  "name": "PBM Member Last Name",
+                  "maxLength": 30,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 9
+                },
+                "PBM_MEMBER_FIRST_NM": {
+                  "type": "string",
+                  "description": "Patient first name as recorded by PBM.",
+                  "name": "PBM Member First Name",
+                  "maxLength": 30,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 10
+                },
+                "PBM_MEMBER_DOB": {
+                  "type": "string",
+                  "description": "Patient date of birth in CCYYMMDD format.",
+                  "name": "PBM Member DOB",
+                  "maxLength": 8,
+                  "x-datatype": "DATE",
+                  "x-dateFormat": "CCYYMMDD",
+                  "x-position": 11
+                },
+                "PBM_MEMBER_GENDER": {
+                  "type": "string",
+                  "description": "Patient gender: M, F, or U.",
+                  "name": "PBM Member Gender",
+                  "maxLength": 1,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 12
+                },
+                "PBM_MEMBER_ZIP": {
+                  "type": "string",
+                  "description": "Patient mailing ZIP code.",
+                  "name": "PBM Member ZIP",
+                  "maxLength": 5,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 13
+                },
+                "PBM_MEMBER_STATE": {
+                  "type": "string",
+                  "description": "Patient state of residence (2-letter USPS).",
+                  "name": "PBM Member State",
+                  "maxLength": 2,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 14
+                },
+                "PBM_NDC": {
+                  "type": "string",
+                  "description": "National Drug Code in 11-digit format (e.g., 43797027723).",
+                  "name": "PBM NDC",
+                  "maxLength": 11,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 15
+                },
+                "PBM_DRUG_NAME": {
+                  "type": "string",
+                  "description": "Proprietary drug name (brand or generic).",
+                  "name": "PBM Drug Name",
+                  "maxLength": 60,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 16
+                },
+                "PBM_DRUG_STRENGTH": {
+                  "type": "string",
+                  "description": "Drug strength and dosage form (e.g., 500MG TAB).",
+                  "name": "PBM Drug Strength",
+                  "maxLength": 30,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 17
+                },
+                "PBM_DRUG_CLASS": {
+                  "type": "string",
+                  "description": "Therapeutic class code.",
+                  "name": "PBM Drug Class",
+                  "maxLength": 10,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 18
+                },
+                "PBM_QUANTITY_DISPENSED": {
+                  "type": "number",
+                  "description": "Quantity of drug dispensed (e.g., 30 tablets).",
+                  "name": "PBM Quantity Dispensed",
+                  "x-datatype": "NUMBER",
+                  "x-dateFormat": null,
+                  "x-position": 19
+                },
+                "PBM_DAYS_SUPPLY": {
+                  "type": "number",
+                  "description": "Days supply (e.g., 30 for a 30-day supply).",
+                  "name": "PBM Days Supply",
+                  "x-datatype": "NUMBER",
+                  "x-dateFormat": null,
+                  "x-position": 20
+                },
+                "PBM_REFILL_NUM": {
+                  "type": "number",
+                  "description": "Refill number (0 = new prescription, 1 = first refill, etc.).",
+                  "name": "PBM Refill Number",
+                  "x-datatype": "NUMBER",
+                  "x-dateFormat": null,
+                  "x-position": 21
+                },
+                "PBM_DAW_CD": {
+                  "type": "string",
+                  "description": "Dispense As Written code: 0=no product selection, 1=substitution not allowed, 2=patient request, 3=dispensed generic, etc.",
+                  "name": "PBM DAW Code",
+                  "maxLength": 2,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 22
+                },
+                "PBM_DRUG_TYPE": {
+                  "type": "string",
+                  "description": "Drug type indicator: B=Brand, G=Generic, O=Over-the-counter.",
+                  "name": "PBM Drug Type",
+                  "maxLength": 1,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 23
+                },
+                "PBM_COMPOUND_IND": {
+                  "type": "string",
+                  "description": "Compound drug indicator: Y=compound, N=single entity.",
+                  "name": "PBM Compound Indicator",
+                  "maxLength": 1,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 24
+                },
+                "PBM_DUR_REJECT_CD": {
+                  "type": "string",
+                  "description": "Drug Utilization Review reject code (e.g., 1=overuse, 2=underuse, 3=early refill, 4=drug-age conflict).",
+                  "name": "PBM DUR Reject Code",
+                  "maxLength": 3,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 25
+                },
+                "PBM_DRUG_STRENGTH_UNIT": {
+                  "type": "string",
+                  "description": "Unit of measure for strength (MG, ML, etc).",
+                  "name": "PBM Drug Strength Unit",
+                  "maxLength": 5,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 26
+                },
+                "PBM_FILL_DT": {
+                  "type": "string",
+                  "description": "Date prescription was filled in CCYYMMDD format.",
+                  "name": "PBM Fill Date",
+                  "maxLength": 8,
+                  "x-datatype": "DATE",
+                  "x-dateFormat": "CCYYMMDD",
+                  "x-position": 27
+                },
+                "PBM_PRESCRIPTION_DT": {
+                  "type": "string",
+                  "description": "Date prescription was written by prescriber in CCYYMMDD format.",
+                  "name": "PBM Prescription Date",
+                  "maxLength": 8,
+                  "x-datatype": "DATE",
+                  "x-dateFormat": "CCYYMMDD",
+                  "x-position": 28
+                },
+                "PBM_PAID_DT": {
+                  "type": "string",
+                  "description": "Date claim was adjudicated/paid in CCYYMMDD format.",
+                  "name": "PBM Paid Date",
+                  "maxLength": 8,
+                  "x-datatype": "DATE",
+                  "x-dateFormat": "CCYYMMDD",
+                  "x-position": 29
+                },
+                "PBM_RECV_DT": {
+                  "type": "string",
+                  "description": "Date claim was received by PBM in CCYYMMDD format.",
+                  "name": "PBM Received Date",
+                  "maxLength": 8,
+                  "x-datatype": "DATE",
+                  "x-dateFormat": "CCYYMMDD",
+                  "x-position": 30
+                },
+                "PBM_ORIG_FILL_DT": {
+                  "type": "string",
+                  "description": "Original fill date for refills in CCYYMMDD format.",
+                  "name": "PBM Original Fill Date",
+                  "maxLength": 8,
+                  "x-datatype": "DATE",
+                  "x-dateFormat": "CCYYMMDD",
+                  "x-position": 31
+                },
+                "PBM_REJECT_DT": {
+                  "type": "string",
+                  "description": "Date of last rejection if claim was rejected/resubmitted in CCYYMMDD format.",
+                  "name": "PBM Reject Date",
+                  "maxLength": 8,
+                  "x-datatype": "DATE",
+                  "x-dateFormat": "CCYYMMDD",
+                  "x-position": 32
+                },
+                "PBM_INGREDIENT_COST": {
+                  "type": "number",
+                  "description": "Ingredient cost \u2014 price pharmacy pays to acquire drug.",
+                  "name": "PBM Ingredient Cost",
+                  "x-datatype": "NUMBER",
+                  "x-dateFormat": null,
+                  "x-position": 33
+                },
+                "PBM_DISPENSING_FEE": {
+                  "type": "number",
+                  "description": "Dispensing fee \u2014 pharmacy service charge.",
+                  "name": "PBM Dispensing Fee",
+                  "x-datatype": "NUMBER",
+                  "x-dateFormat": null,
+                  "x-position": 34
+                },
+                "PBM_SALES_TAX": {
+                  "type": "number",
+                  "description": "Sales tax applied to prescription.",
+                  "name": "PBM Sales Tax",
+                  "x-datatype": "NUMBER",
+                  "x-dateFormat": null,
+                  "x-position": 35
+                },
+                "PBM_TOTAL_BILLED": {
+                  "type": "number",
+                  "description": "Total amount billed by pharmacy (ingredient + fee + tax).",
+                  "name": "PBM Total Billed",
+                  "x-datatype": "NUMBER",
+                  "x-dateFormat": null,
+                  "x-position": 36
+                },
+                "PBM_TOTAL_ALLOWED": {
+                  "type": "number",
+                  "description": "Total allowed amount by plan.",
+                  "name": "PBM Total Allowed",
+                  "x-datatype": "NUMBER",
+                  "x-dateFormat": null,
+                  "x-position": 37
+                },
+                "PBM_TOTAL_PAID": {
+                  "type": "number",
+                  "description": "Total amount paid by plan.",
+                  "name": "PBM Total Paid",
+                  "x-datatype": "NUMBER",
+                  "x-dateFormat": null,
+                  "x-position": 38
+                },
+                "PBM_COPAY_AMT": {
+                  "type": "number",
+                  "description": "Patient copay amount (fixed fee per prescription).",
+                  "name": "PBM Copay Amount",
+                  "x-datatype": "NUMBER",
+                  "x-dateFormat": null,
+                  "x-position": 39
+                },
+                "PBM_COINSURANCE_AMT": {
+                  "type": "number",
+                  "description": "Patient coinsurance amount (percentage-based).",
+                  "name": "PBM Coinsurance Amount",
+                  "x-datatype": "NUMBER",
+                  "x-dateFormat": null,
+                  "x-position": 40
+                },
+                "PBM_DEDUCTIBLE_AMT": {
+                  "type": "number",
+                  "description": "Patient deductible amount applied to this claim.",
+                  "name": "PBM Deductible Amount",
+                  "x-datatype": "NUMBER",
+                  "x-dateFormat": null,
+                  "x-position": 41
+                },
+                "PBM_PATIENT_PAID_AMT": {
+                  "type": "number",
+                  "description": "Total patient out-of-pocket (copay + coinsurance + deductible).",
+                  "name": "PBM Patient Paid Amount",
+                  "x-datatype": "NUMBER",
+                  "x-dateFormat": null,
+                  "x-position": 42
+                },
+                "PBM_NOT_COVERED_AMT": {
+                  "type": "number",
+                  "description": "Amount not covered by plan (member pays).",
+                  "name": "PBM Not Covered Amount",
+                  "x-datatype": "NUMBER",
+                  "x-dateFormat": null,
+                  "x-position": 43
+                },
+                "PBM_COB_AMT": {
+                  "type": "number",
+                  "description": "Coordination of Benefits amount from secondary payer.",
+                  "name": "PBM COB Amount",
+                  "x-datatype": "NUMBER",
+                  "x-dateFormat": null,
+                  "x-position": 44
+                },
+                "PBM_PHARMACY_NPI": {
+                  "type": "string",
+                  "description": "Pharmacy National Provider Identifier (10-digit).",
+                  "name": "PBM Pharmacy NPI",
+                  "maxLength": 10,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 45
+                },
+                "PBM_PHARMACY_NABP": {
+                  "type": "string",
+                  "description": "National Association of Boards of Pharmacy (NABP) ID.",
+                  "name": "PBM Pharmacy NABP ID",
+                  "maxLength": 7,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 46
+                },
+                "PBM_PHARMACY_NM": {
+                  "type": "string",
+                  "description": "Pharmacy name (e.g., CVS #1234, WALGREENS #5678).",
+                  "name": "PBM Pharmacy Name",
+                  "maxLength": 50,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 47
+                },
+                "PBM_PHARMACY_ZIP": {
+                  "type": "string",
+                  "description": "Pharmacy ZIP code.",
+                  "name": "PBM Pharmacy ZIP",
+                  "maxLength": 5,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 48
+                },
+                "PBM_PHARMACY_STATE": {
+                  "type": "string",
+                  "description": "Pharmacy state (2-letter USPS).",
+                  "name": "PBM Pharmacy State",
+                  "maxLength": 2,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 49
+                },
+                "PBM_PRESCRIBER_NPI": {
+                  "type": "string",
+                  "description": "Prescriber National Provider Identifier (10-digit).",
+                  "name": "PBM Prescriber NPI",
+                  "maxLength": 10,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 50
+                },
+                "PBM_PRESCRIBER_NM": {
+                  "type": "string",
+                  "description": "Prescriber name (Last, First).",
+                  "name": "PBM Prescriber Name",
+                  "maxLength": 60,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 51
+                },
+                "PBM_PRESCRIBER_SPEC_CD": {
+                  "type": "string",
+                  "description": "Prescriber specialty code.",
+                  "name": "PBM Prescriber Specialty Code",
+                  "maxLength": 5,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 52
+                },
+                "PBM_ADJUDICATION_CD": {
+                  "type": "string",
+                  "description": "Adjudication status: P=Paid, D=Denied, R=Reversed/Rejected.",
+                  "name": "PBM Adjudication Code",
+                  "maxLength": 1,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 53
+                },
+                "PBM_REJECTION_REASON": {
+                  "type": "string",
+                  "description": "Rejection reason code (e.g., 75=prior auth required, 88=drug not covered).",
+                  "name": "PBM Rejection Reason",
+                  "maxLength": 5,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 54
+                },
+                "PBM_PLAN_ID": {
+                  "type": "string",
+                  "description": "Plan ID number identifying the benefit plan.",
+                  "name": "PBM Plan ID",
+                  "maxLength": 20,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 55
+                },
+                "PBM_PLAN_NM": {
+                  "type": "string",
+                  "description": "Plan name (e.g., STANDARD RX PLAN, PREMIER 90).",
+                  "name": "PBM Plan Name",
+                  "maxLength": 50,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 56
+                },
+                "PBM_NETWORK_ID": {
+                  "type": "string",
+                  "description": "Pharmacy network identifier.",
+                  "name": "PBM Network ID",
+                  "maxLength": 10,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 57
+                },
+                "PBM_NETWORK_NM": {
+                  "type": "string",
+                  "description": "Pharmacy network name (e.g., PREFERRED, STANDARD, PREMIER).",
+                  "name": "PBM Network Name",
+                  "maxLength": 30,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 58
+                },
+                "PBM_DIAG_CD": {
+                  "type": "string",
+                  "description": "Primary diagnosis code (ICD-10-CM).",
+                  "name": "PBM Diagnosis Code",
+                  "maxLength": 7,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 59
+                },
+                "PBM_DIAG_CD_2": {
+                  "type": "string",
+                  "description": "Secondary diagnosis code (ICD-10-CM).",
+                  "name": "PBM Diagnosis Code 2",
+                  "maxLength": 7,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 60
+                },
+                "PBM_DIAG_CD_3": {
+                  "type": "string",
+                  "description": "Tertiary diagnosis code (ICD-10-CM).",
+                  "name": "PBM Diagnosis Code 3",
+                  "maxLength": 7,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 61
+                },
+                "PBM_DIAG_CD_4": {
+                  "type": "string",
+                  "description": "Quaternary diagnosis code (ICD-10-CM).",
+                  "name": "PBM Diagnosis Code 4",
+                  "maxLength": 7,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 62
+                },
+                "PBM_CLAIM_NUM": {
+                  "type": "string",
+                  "description": "Pharmacy claim control number from PBM.",
+                  "name": "PBM Claim Number",
+                  "maxLength": 20,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 63
+                },
+                "PBM_PRESCRIPTION_NUM": {
+                  "type": "string",
+                  "description": "Prescription number assigned by pharmacy.",
+                  "name": "PBM Prescription Number",
+                  "maxLength": 15,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 64
+                },
+                "PBM_MAINTENANCE_IND": {
+                  "type": "string",
+                  "description": "Maintenance medication indicator: M=maintenance, A=acute.",
+                  "name": "PBM Maintenance Indicator",
+                  "maxLength": 1,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 65
+                },
+                "PBM_MAIL_ORDER_IND": {
+                  "type": "string",
+                  "description": "Mail order indicator: Y=mail order pharmacy, N=retail.",
+                  "name": "PBM Mail Order Indicator",
+                  "maxLength": 1,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 66
+                },
+                "PBM_90DAY_IND": {
+                  "type": "string",
+                  "description": "90-day supply indicator: Y=90-day fill, N=30-day or less.",
+                  "name": "PBM 90-Day Indicator",
+                  "maxLength": 1,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 67
+                },
+                "PBM_PART_D_IND": {
+                  "type": "string",
+                  "description": "Medicare Part D coverage indicator: Y=Part D covered, N=not Part D.",
+                  "name": "PBM Part D Indicator",
+                  "maxLength": 1,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 68
+                }
+              }
+            }
+          }
+        ],
+        "other_information": [],
+        "reference_datasets": [],
+        "sample_data": []
+      }
+    ],
+    "target": {
+      "data_dictionary": [
+        {
+          "table_name": "UNIFIED_CLAIMS_TARGET",
+          "category": "claims",
+          "columns": {
+            "type": "object",
+            "description": "Unified Claims Target Schema (Pharmacy)",
+            "properties": {
+              "SOURCE_SYSTEM": {
+                "type": "string",
+                "description": "Source system name",
+                "name": "SOURCE_SYSTEM",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 1,
+                "maxLength": 30
+              },
+              "CLAIM_NUMBER": {
+                "type": "string",
+                "description": "Unique claim identifier",
+                "name": "CLAIM_NUMBER",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 2,
+                "maxLength": 40
+              },
+              "MEMBER_ID": {
+                "type": "string",
+                "description": "Member identification number",
+                "name": "MEMBER_ID",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 3,
+                "maxLength": 30
+              },
+              "MEMBER_LASTNAME": {
+                "type": "string",
+                "description": "Member last name",
+                "name": "MEMBER_LASTNAME",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 4,
+                "maxLength": 30
+              },
+              "MEMBER_FIRSTNAME": {
+                "type": "string",
+                "description": "Member first name",
+                "name": "MEMBER_FIRSTNAME",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 5,
+                "maxLength": 30
+              },
+              "MEMBER_DOB": {
+                "type": "number",
+                "description": "Member date of birth",
+                "name": "MEMBER_DOB",
+                "x-datatype": "DATE",
+                "x-dateFormat": null,
+                "x-position": 6
+              },
+              "MEMBER_GENDER": {
+                "type": "string",
+                "description": "Member gender (M/F/U)",
+                "name": "MEMBER_GENDER",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 7,
+                "maxLength": 1
+              },
+              "MEMBER_ZIP": {
+                "type": "string",
+                "description": "Member ZIP code",
+                "name": "MEMBER_ZIP",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 8,
+                "maxLength": 5
+              },
+              "MEMBER_STATE": {
+                "type": "string",
+                "description": "Member state (2-letter USPS)",
+                "name": "MEMBER_STATE",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 9,
+                "maxLength": 2
+              },
+              "DRUG_NDC": {
+                "type": "string",
+                "description": "National Drug Code (11-digit)",
+                "name": "DRUG_NDC",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 10,
+                "maxLength": 11
+              },
+              "DRUG_NAME": {
+                "type": "string",
+                "description": "Drug name (brand or generic)",
+                "name": "DRUG_NAME",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 11,
+                "maxLength": 60
+              },
+              "DRUG_STRENGTH": {
+                "type": "string",
+                "description": "Drug strength and dosage form",
+                "name": "DRUG_STRENGTH",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 12,
+                "maxLength": 30
+              },
+              "DRUG_CLASS": {
+                "type": "string",
+                "description": "Therapeutic class code",
+                "name": "DRUG_CLASS",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 13,
+                "maxLength": 10
+              },
+              "QUANTITY": {
+                "type": "number",
+                "description": "Quantity dispensed",
+                "name": "QUANTITY",
+                "x-datatype": "NUMBER",
+                "x-dateFormat": null,
+                "x-position": 14
+              },
+              "DAYS_SUPPLY": {
+                "type": "number",
+                "description": "Days supply",
+                "name": "DAYS_SUPPLY",
+                "x-datatype": "NUMBER",
+                "x-dateFormat": null,
+                "x-position": 15
+              },
+              "REFILL_NUM": {
+                "type": "number",
+                "description": "Refill number",
+                "name": "REFILL_NUM",
+                "x-datatype": "NUMBER",
+                "x-dateFormat": null,
+                "x-position": 16
+              },
+              "DAW_CODE": {
+                "type": "string",
+                "description": "Dispense As Written code",
+                "name": "DAW_CODE",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 17,
+                "maxLength": 2
+              },
+              "DRUG_TYPE": {
+                "type": "string",
+                "description": "Brand/Generic/OTC indicator",
+                "name": "DRUG_TYPE",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 18,
+                "maxLength": 1
+              },
+              "INGREDIENT_COST": {
+                "type": "number",
+                "description": "Ingredient cost of drug",
+                "name": "INGREDIENT_COST",
+                "x-datatype": "NUMBER",
+                "x-dateFormat": null,
+                "x-position": 19
+              },
+              "DISPENSING_FEE": {
+                "type": "number",
+                "description": "Dispensing fee",
+                "name": "DISPENSING_FEE",
+                "x-datatype": "NUMBER",
+                "x-dateFormat": null,
+                "x-position": 20
+              },
+              "SALES_TAX": {
+                "type": "number",
+                "description": "Sales tax on prescription",
+                "name": "SALES_TAX",
+                "x-datatype": "NUMBER",
+                "x-dateFormat": null,
+                "x-position": 21
+              },
+              "BILLED_AMOUNT": {
+                "type": "number",
+                "description": "Total billed amount",
+                "name": "BILLED_AMOUNT",
+                "x-datatype": "NUMBER",
+                "x-dateFormat": null,
+                "x-position": 22
+              },
+              "ALLOWED_AMOUNT": {
+                "type": "number",
+                "description": "Total allowed amount",
+                "name": "ALLOWED_AMOUNT",
+                "x-datatype": "NUMBER",
+                "x-dateFormat": null,
+                "x-position": 23
+              },
+              "PAID_AMOUNT": {
+                "type": "number",
+                "description": "Total paid amount",
+                "name": "PAID_AMOUNT",
+                "x-datatype": "NUMBER",
+                "x-dateFormat": null,
+                "x-position": 24
+              },
+              "COPAY_AMOUNT": {
+                "type": "number",
+                "description": "Copay amount",
+                "name": "COPAY_AMOUNT",
+                "x-datatype": "NUMBER",
+                "x-dateFormat": null,
+                "x-position": 25
+              },
+              "COINSURANCE_AMOUNT": {
+                "type": "number",
+                "description": "Coinsurance amount",
+                "name": "COINSURANCE_AMOUNT",
+                "x-datatype": "NUMBER",
+                "x-dateFormat": null,
+                "x-position": 26
+              },
+              "DEDUCTIBLE_AMOUNT": {
+                "type": "number",
+                "description": "Deductible amount",
+                "name": "DEDUCTIBLE_AMOUNT",
+                "x-datatype": "NUMBER",
+                "x-dateFormat": null,
+                "x-position": 27
+              },
+              "PATIENT_PAID_AMOUNT": {
+                "type": "number",
+                "description": "Patient out-of-pocket total",
+                "name": "PATIENT_PAID_AMOUNT",
+                "x-datatype": "NUMBER",
+                "x-dateFormat": null,
+                "x-position": 28
+              },
+              "NOT_COVERED_AMOUNT": {
+                "type": "number",
+                "description": "Amount not covered",
+                "name": "NOT_COVERED_AMOUNT",
+                "x-datatype": "NUMBER",
+                "x-dateFormat": null,
+                "x-position": 29
+              },
+              "COB_AMOUNT": {
+                "type": "number",
+                "description": "Coordination of Benefits amount",
+                "name": "COB_AMOUNT",
+                "x-datatype": "NUMBER",
+                "x-dateFormat": null,
+                "x-position": 30
+              },
+              "FILL_DATE": {
+                "type": "number",
+                "description": "Date prescription was filled",
+                "name": "FILL_DATE",
+                "x-datatype": "DATE",
+                "x-dateFormat": null,
+                "x-position": 31
+              },
+              "SERVICE_DATE": {
+                "type": "number",
+                "description": "Date of service",
+                "name": "SERVICE_DATE",
+                "x-datatype": "DATE",
+                "x-dateFormat": null,
+                "x-position": 32
+              },
+              "PAID_DATE": {
+                "type": "number",
+                "description": "Date claim was paid",
+                "name": "PAID_DATE",
+                "x-datatype": "DATE",
+                "x-dateFormat": null,
+                "x-position": 33
+              },
+              "RECEIVED_DATE": {
+                "type": "number",
+                "description": "Date claim was received",
+                "name": "RECEIVED_DATE",
+                "x-datatype": "DATE",
+                "x-dateFormat": null,
+                "x-position": 34
+              },
+              "PHARMACY_NPI": {
+                "type": "string",
+                "description": "Pharmacy NPI (10-digit)",
+                "name": "PHARMACY_NPI",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 35,
+                "maxLength": 10
+              },
+              "PHARMACY_NAME": {
+                "type": "string",
+                "description": "Pharmacy name",
+                "name": "PHARMACY_NAME",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 36,
+                "maxLength": 50
+              },
+              "PHARMACY_ZIP": {
+                "type": "string",
+                "description": "Pharmacy ZIP code",
+                "name": "PHARMACY_ZIP",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 37,
+                "maxLength": 5
+              },
+              "PRESCRIBER_NPI": {
+                "type": "string",
+                "description": "Prescriber NPI (10-digit)",
+                "name": "PRESCRIBER_NPI",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 38,
+                "maxLength": 10
+              },
+              "PRESCRIBER_NAME": {
+                "type": "string",
+                "description": "Prescriber name",
+                "name": "PRESCRIBER_NAME",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 39,
+                "maxLength": 60
+              },
+              "PRESCRIBER_SPECIALTY": {
+                "type": "string",
+                "description": "Prescriber specialty code",
+                "name": "PRESCRIBER_SPECIALTY",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 40,
+                "maxLength": 5
+              },
+              "ADJUDICATION_CODE": {
+                "type": "string",
+                "description": "Adjudication status (P/D/R)",
+                "name": "ADJUDICATION_CODE",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 41,
+                "maxLength": 1
+              },
+              "REJECTION_REASON": {
+                "type": "string",
+                "description": "Rejection reason code",
+                "name": "REJECTION_REASON",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 42,
+                "maxLength": 5
+              },
+              "PLAN_ID": {
+                "type": "string",
+                "description": "Plan ID number",
+                "name": "PLAN_ID",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 43,
+                "maxLength": 20
+              },
+              "PLAN_NAME": {
+                "type": "string",
+                "description": "Plan name",
+                "name": "PLAN_NAME",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 44,
+                "maxLength": 50
+              },
+              "NETWORK_ID": {
+                "type": "string",
+                "description": "Network identifier",
+                "name": "NETWORK_ID",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 45,
+                "maxLength": 10
+              },
+              "NETWORK_NAME": {
+                "type": "string",
+                "description": "Network name",
+                "name": "NETWORK_NAME",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 46,
+                "maxLength": 30
+              },
+              "DIAGNOSIS_CODE": {
+                "type": "string",
+                "description": "Primary diagnosis code (ICD-10)",
+                "name": "DIAGNOSIS_CODE",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 47,
+                "maxLength": 7
+              },
+              "DIAGNOSIS_CODE2": {
+                "type": "string",
+                "description": "Secondary diagnosis code",
+                "name": "DIAGNOSIS_CODE2",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 48,
+                "maxLength": 7
+              },
+              "DIAGNOSIS_CODE3": {
+                "type": "string",
+                "description": "Tertiary diagnosis code",
+                "name": "DIAGNOSIS_CODE3",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 49,
+                "maxLength": 7
+              },
+              "SUBSCRIBER_ID": {
+                "type": "string",
+                "description": "Subscriber ID/SSN",
+                "name": "SUBSCRIBER_ID",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 50,
+                "maxLength": 30
+              },
+              "POPULATION_TYPE": {
+                "type": "string",
+                "description": "Population type (CM/MC/MD)",
+                "name": "POPULATION_TYPE",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 51,
+                "maxLength": 2
+              }
+            }
+          }
+        }
+      ],
+      "other_information": [],
+      "reference_datasets": []
+    },
+    "transformation_type": "flat",
+    "user_query": ""
+  }
+}

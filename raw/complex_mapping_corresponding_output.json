@@ -1,0 +1,2127 @@
+{
+  "status": "completed",
+  "mappings": [
+    {
+      "target_field": "SN",
+      "target_description": "Sequential number, auto-incremented; primary key.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "ZIP",
+      "target_description": "Member's Zipcode for regional eligibility.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "CITY",
+      "target_description": "Member's City for geographic eligibility.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "HCPCS",
+      "target_description": "HCPCS code for outpatient/ancillary claims.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "STATE",
+      "target_description": "Member's State (2-char USPS code).",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "ADDRESS1",
+      "target_description": "Member's Primary Address for correspondence.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "ADDRESS2",
+      "target_description": "Member's Secondary Address (optional).",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "DRG_CODE",
+      "target_description": "DRG code for hospital claims payment.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "SIC_CODE",
+      "target_description": "Standard Industrial Classification (SIC) code.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "SIC_DESC",
+      "target_description": "SIC code human-readable description.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "FILE_NAME",
+      "target_description": "Source file name for tracing.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "MEMBER_ID",
+      "target_description": "Unique member ID for eligibility.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "PAID_DATE",
+      "target_description": "Claim paid date for reconciliation.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "PLAN_NAME",
+      "target_description": "Name of the plan.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "CLAIM_TYPE",
+      "target_description": "Type of claim (e.g., MEDICAL).",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "COB_AMOUNT",
+      "target_description": "Coordination of Benefits amount.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "CPT4_CODE1",
+      "target_description": "Primary CPT code for reimbursement.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "CPT4_CODE2",
+      "target_description": "Second CPT code for reimbursement.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "CPT4_CODE3",
+      "target_description": "Third CPT code for reimbursement.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "HOME_PHONE",
+      "target_description": "Member's Residential phone number.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "IN_NETWORK",
+      "target_description": "Participating (IN)/Non-participating (OUT) network.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "MEMBER_DOB",
+      "target_description": "Member's Date of Birth.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "NETWORK_ID",
+      "target_description": "Identifier for provider network.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "PAYER_NAME",
+      "target_description": "Insurance payer name (e.g., HUMANA).",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "WORK_PHONE",
+      "target_description": "Member's Official phone number.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "PAID_AMOUNT",
+      "target_description": "Total amount paid by payer.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "PROVIDER_ID",
+      "target_description": "Internal provider identifier.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "CLAIM_NUMBER",
+      "target_description": "Unique claim identifier.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "COPAY_AMOUNT",
+      "target_description": "Fixed member payment.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "NETWORK_NAME",
+      "target_description": "Provider network name.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "PROVIDER_NPI",
+      "target_description": "National Provider Identifier (HIPAA).",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "PROVIDER_ZIP",
+      "target_description": "Provider ZIP code.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "RELATIONSHIP",
+      "target_description": "Relationship flag (Employee, Spouse, Dependent).",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "REVENUE_CODE",
+      "target_description": "Primary Revenue code (UB-04).",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "SERVICE_DATE",
+      "target_description": "Start date of medical service.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "TYPE_OF_BILL",
+      "target_description": "UB-04 bill type code.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "BILLED_AMOUNT",
+      "target_description": "Total billed by provider.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "MEMBER_GENDER",
+      "target_description": "Member's gender (M, F, U).",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "MODIFIER_CODE",
+      "target_description": "Primary Procedure modifier code.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "MODIFIER_DESC",
+      "target_description": "Primary Procedure modifier description.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "PROVIDER_NAME",
+      "target_description": "Provider Name for reporting.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "RECEIVED_DATE",
+      "target_description": "Source file received date.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "REVENUE_CODE2",
+      "target_description": "Second Revenue code (UB-04).",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "REVENUE_CODE3",
+      "target_description": "Third Revenue code (UB-04).",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "REVENUE_CODE4",
+      "target_description": "Fourth Revenue code (UB-04).",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "REVENUE_CODE5",
+      "target_description": "Fifth Revenue code (UB-04).",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "SERVICE_UNITS",
+      "target_description": "Number of units billed.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "SUBSCRIBER_ID",
+      "target_description": "Subscriber ID/SSN (HIPAA sensitive).",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "ALLOWED_AMOUNT",
+      "target_description": "Total allowed amount by payer.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "DIAGNOSIS_CODE",
+      "target_description": "Primary ICD code for medical necessity.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "DIAGNOSIS_DESC",
+      "target_description": "Clinical context for primary diagnosis.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "DISCHARGE_DATE",
+      "target_description": "End date of service.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "FILE_LOAD_DATE",
+      "target_description": "Date/time file loaded.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "MODIFIER_CODE2",
+      "target_description": "Second Modifier code.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "MODIFIER_CODE3",
+      "target_description": "Third Modifier code.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "MODIFIER_CODE4",
+      "target_description": "Fourth Modifier code.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "PROCEDURE_CODE",
+      "target_description": "Primary procedure code.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "PROCEDURE_DESC",
+      "target_description": "Context for adjudication.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "PROCEDURE_TYPE",
+      "target_description": "Procedure type (e.g., CPT, HCPCS).",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "SPECIALTY_CODE",
+      "target_description": "Provider specialty code.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "SPECIALTY_DESC",
+      "target_description": "Human-readable provider specialty.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "DIAGNOSIS_CODE2",
+      "target_description": "Second diagnosis code.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "DIAGNOSIS_CODE3",
+      "target_description": "Third diagnosis code.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "DIAGNOSIS_CODE4",
+      "target_description": "Fourth diagnosis code.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "DIAGNOSIS_CODE5",
+      "target_description": "Fifth diagnosis code.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "DIAGNOSIS_CODE6",
+      "target_description": "Sixth diagnosis code.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "DIAGNOSIS_CODE7",
+      "target_description": "Seventh diagnosis code.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "DIAGNOSIS_CODE8",
+      "target_description": "Eighth diagnosis code.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "DIAGNOSIS_CODE9",
+      "target_description": "Ninth diagnosis code.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "DIAGNOSIS_DESC2",
+      "target_description": "Clinical detail for comorbidities.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "DIAGNOSIS_DESC3",
+      "target_description": "Clinical detail for comorbidities.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "DIAGNOSIS_DESC4",
+      "target_description": "Clinical detail for comorbidities.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "DIAGNOSIS_DESC5",
+      "target_description": "Clinical detail for comorbidities.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "DIAGNOSIS_DESC6",
+      "target_description": "Clinical detail for comorbidities.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "DIAGNOSIS_DESC7",
+      "target_description": "Clinical detail for comorbidities.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "DIAGNOSIS_DESC8",
+      "target_description": "Clinical detail for comorbidities.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "DIAGNOSIS_DESC9",
+      "target_description": "Clinical detail for comorbidities.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "MEMBER_LASTNAME",
+      "target_description": "Member's last name.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "POPULATION_TYPE",
+      "target_description": "Population Type (Commercial, Medicare, Medicaid).",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "CLIENT_DEFINED_1",
+      "target_description": "Placeholder for User Defined Field.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No source field with semantic alignment was found."
+        }
+      ]
+    },
+    {
+      "target_field": "CLIENT_DEFINED_2",
+      "target_description": "Custom attributes, employer group, wellness program flags.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "CLIENT_DEFINED_3",
+      "target_description": "Custom attributes, employer group, wellness program flags.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "CLIENT_DEFINED_4",
+      "target_description": "Custom attributes, employer group, wellness program flags.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "CLIENT_DEFINED_5",
+      "target_description": "Custom attributes, employer group, wellness program flags.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "CLIENT_DEFINED_6",
+      "target_description": "Custom attributes, employer group, wellness program flags.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "CLIENT_DEFINED_7",
+      "target_description": "Custom attributes, employer group, wellness program flags.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "CLIENT_DEFINED_8",
+      "target_description": "Custom attributes, employer group, wellness program flags.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "CLIENT_DEFINED_9",
+      "target_description": "Custom attributes, employer group, wellness program flags.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "DIAGNOSIS_CODE10",
+      "target_description": "Tenth diagnosis code, comorbidities, additional conditions.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "DIAGNOSIS_DESC10",
+      "target_description": "Tenth diagnosis description, clinical detail, comorbidities.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "DISCHARGE_STATUS",
+      "target_description": "Patient discharge status (home, transferred, expired).",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "MEMBER_FIRSTNAME",
+      "target_description": "Member's first name for identity matching.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "PLACE_OF_SERVICE",
+      "target_description": "Place of service code (HCFA-compatible).",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "ADJUDICATION_CODE",
+      "target_description": "Claim status: Paid, Denied, Reversed.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "CLAIM_LINE_NUMBER",
+      "target_description": "Claim line number for service lines.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "CLIENT_DEFINED_10",
+      "target_description": "Custom attributes, employer group, wellness program flags.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "DEDUCTIBLE_AMOUNT",
+      "target_description": "Member's responsibility before coverage.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "PPO_SAVING_AMOUNT",
+      "target_description": "PPO network savings amount.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "COINSURANCE_AMOUNT",
+      "target_description": "Member's share of cost.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "NOT_ALLOWED_AMOUNT",
+      "target_description": "Amount not allowed by payer.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "BILLING_PROVIDER_ID",
+      "target_description": "ID of provider who billed claim.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "ICD_PROCEDURE_CODE1",
+      "target_description": "Primary ICD9 procedure code.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "ICD_PROCEDURE_CODE2",
+      "target_description": "Second ICD9 procedure code.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "ICD_PROCEDURE_CODE3",
+      "target_description": "Third ICD9 procedure code.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "ICD_PROCEDURE_CODE4",
+      "target_description": "Fourth ICD9 procedure code.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "ICD_PROCEDURE_CODE5",
+      "target_description": "Fifth ICD9 procedure code.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "EMPLOYEE_PAID_AMOUNT",
+      "target_description": "Amount paid by employee (copays, coinsurance).",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "ATTENDING_PROVIDER_ID",
+      "target_description": "ID of attending provider for inpatient claims.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "BILLING_PROVIDER_NAME",
+      "target_description": "Name of provider who billed claim.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "OPERATING_PROVIDER_ID",
+      "target_description": "ID of operating provider for surgical claims.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "PLACE_OF_SERVICE_DESC",
+      "target_description": "Description of place of service.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "REFERRING_PROVIDER_ID",
+      "target_description": "ID of provider who referred patient.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "SERVICING_PROVIDER_ID",
+      "target_description": "ID of provider who performed service.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "ATTENDING_PROVIDER_NAME",
+      "target_description": "Name of attending provider for inpatient claims.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "OPERATING_PROVIDER_NAME",
+      "target_description": "Name of operating provider for surgical claims.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "REFERRING_PROVIDER_NAME",
+      "target_description": "Name of provider who referred patient.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    },
+    {
+      "target_field": "SERVICING_PROVIDER_NAME",
+      "target_description": "Name of provider who performed service.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [
+            {
+              "source_field": null,
+              "source_name": null,
+              "source_description": null
+            }
+          ],
+          "confidence_score": null,
+          "reasoning": "No semantic match found in source schema."
+        }
+      ]
+    }
+  ],
+  "joins": [
+    {
+      "parent_table_name": "payload_0_tmsis_claims_map_jun_3",
+      "parent_table_alias": "clh",
+      "child_table_name": "payload_1_tmsis_claims_map_jun_3",
+      "child_table_alias": "cld",
+      "join_type": "LEFT JOIN",
+      "join_condition": "clh.CIP_002_017 = cld.CIP_003_232 AND clh.CIP_002_022 = cld.CIP_003_234 AND clh.CIP_002_019 = cld.CIP_003_235 AND clh.CIP_002_020 = cld.CIP_003_236"
+    }
+  ],
+  "primary_table_name": "payload_0_tmsis_claims_map_jun_3",
+  "primary_table_alias": "clh",
+  "filter_condition": "",
+  "total_mappings": 117,
+  "reasoning": "",
+  "transformation_type": "flat"
+}

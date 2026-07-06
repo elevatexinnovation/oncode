@@ -1,0 +1,1883 @@
+{
+  "status": "completed",
+  "mappings": [
+    {
+      "target_field": "SOURCE_SYSTEM",
+      "target_description": "Source system name",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_FEED_SRC)",
+          "source": [
+            {
+              "source_field": "TPA_FEED_SRC",
+              "source_name": "TPA Feed Source",
+              "source_description": "Feed source tag. Always 'CLAIMSPRO5'."
+            }
+          ],
+          "confidence_score": 1.0,
+          "reasoning": "TPA_FEED_SRC is a direct semantic match for SOURCE_SYSTEM. TRIM applied for data hygiene. No competing source fields found."
+        }
+      ]
+    },
+    {
+      "target_field": "CLAIM_NUMBER",
+      "target_description": "Claim identifier",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_CLM_ID)",
+          "source": [
+            {
+              "source_field": "TPA_CLM_ID",
+              "source_name": "TPA Claim ID",
+              "source_description": "Primary claim ID from ClaimsPro. Always populated."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "TPA_CLM_ID is the primary claim identifier, always populated and directly maps to CLAIM_NUMBER. TRIM applied for data hygiene."
+        },
+        {
+          "rule": "TRIM(TPA_EXT_CLM_NUM)",
+          "source": [
+            {
+              "source_field": "TPA_EXT_CLM_NUM",
+              "source_name": "TPA External Claim Number",
+              "source_description": "External claim number submitted by the provider."
+            }
+          ],
+          "confidence_score": 0.75,
+          "reasoning": "TPA_EXT_CLM_NUM is an external claim number, a secondary identifier. It is populated for ~88% of records. TRIM applied."
+        }
+      ]
+    },
+    {
+      "target_field": "CLAIM_LINE_NUM",
+      "target_description": "Claim line item number",
+      "rules": [
+        {
+          "rule": "CAST(TPA_CLM_LN_SEQ AS INT)",
+          "source": [
+            {
+              "source_field": "TPA_CLM_LN_SEQ",
+              "source_name": "TPA Claim Line Sequence",
+              "source_description": "Claim line sequence number starting at 1."
+            }
+          ],
+          "confidence_score": 1.0,
+          "reasoning": "TPA_CLM_LN_SEQ is a direct semantic match for CLAIM_LINE_NUM. Type cast to INT for compatibility. No competing source fields found."
+        }
+      ]
+    },
+    {
+      "target_field": "MEM_ID",
+      "target_description": "Member identifier",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_MBR_INTERNAL_ID)",
+          "source": [
+            {
+              "source_field": "TPA_MBR_INTERNAL_ID",
+              "source_name": "TPA Member Internal ID",
+              "source_description": "Member ID in ClaimsPro internal system. Always populated."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "TPA_MBR_INTERNAL_ID is a direct, always populated internal member ID. It's a strong candidate for MEM_ID."
+        },
+        {
+          "rule": "CASE WHEN TRIM(TPA_PLAN_CHANGE_IND) = 'Y' AND TO_DATE(TPA_SVC_DT, 'YYYY-MM-DD') < TO_DATE(TPA_PLAN_CHANGE_DT, 'YYYY-MM-DD') THEN TRIM(TPA_PREV_PLAN_MBR_ID) ELSE TRIM(TPA_PAYER_MBR_ID) END",
+          "source": [
+            {
+              "source_field": "TPA_PLAN_CHANGE_IND",
+              "source_name": "TPA Plan Change Indicator",
+              "source_description": "Y = member changed health plans mid-year."
+            },
+            {
+              "source_field": "TPA_SVC_DT",
+              "source_name": "TPA Service Date",
+              "source_description": "Date of service \u2014 single date."
+            },
+            {
+              "source_field": "TPA_PLAN_CHANGE_DT",
+              "source_name": "TPA Plan Change Date",
+              "source_description": "Date the member's plan change became effective."
+            },
+            {
+              "source_field": "TPA_PREV_PLAN_MBR_ID",
+              "source_name": "TPA Previous Plan Member ID",
+              "source_description": "Member ID under the member's PREVIOUS health plan."
+            },
+            {
+              "source_field": "TPA_PAYER_MBR_ID",
+              "source_name": "TPA Payer Member ID",
+              "source_description": "Member ID as assigned by the health plan."
+            }
+          ],
+          "confidence_score": 0.88,
+          "reasoning": "CONFLICT CORRECT RULE: Resolves `TPA_PAYER_MBR_ID` vs `TPA_PREV_PLAN_MBR_ID` using `TPA_PLAN_CHANGE_IND` and `TPA_PLAN_CHANGE_DT` to determine the active member ID at service date."
+        },
+        {
+          "rule": "TRIM(TPA_PAYER_MBR_ID)",
+          "source": [
+            {
+              "source_field": "TPA_PAYER_MBR_ID",
+              "source_name": "TPA Payer Member ID",
+              "source_description": "Member ID as assigned by the health plan."
+            }
+          ],
+          "confidence_score": 0.78,
+          "reasoning": "CONFLICT NAIVE RULE: Uses `TPA_PAYER_MBR_ID` as primary. Correct for ~74% of records (no plan change) and claims after change. Wrong for ~26% of records if claim is for previous plan."
+        }
+      ]
+    },
+    {
+      "target_field": "ENROLL_ID",
+      "target_description": "Enrollment group ID",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_GRP_ID)",
+          "source": [
+            {
+              "source_field": "TPA_GRP_ID",
+              "source_name": "TPA Group ID",
+              "source_description": "Group / employer enrollment ID."
+            }
+          ],
+          "confidence_score": 1.0,
+          "reasoning": "TPA_GRP_ID is a direct semantic match for ENROLL_ID. TRIM applied for data hygiene. No competing source fields found."
+        }
+      ]
+    },
+    {
+      "target_field": "REL_FLAG",
+      "target_description": "Relationship flag",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_REL_TYPE_CD)",
+          "source": [
+            {
+              "source_field": "TPA_REL_TYPE_CD",
+              "source_name": "TPA Relationship Type Code",
+              "source_description": "Relationship code ANSI X12 style (18=Self, 01=Spouse, 19=Child)."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "TPA_REL_TYPE_CD is a direct semantic match, using standard ANSI X12 codes. TRIM applied for data hygiene."
+        },
+        {
+          "rule": "TRIM(TPA_REL_TYPE_TXT)",
+          "source": [
+            {
+              "source_field": "TPA_REL_TYPE_TXT",
+              "source_name": "TPA Relationship Type Text",
+              "source_description": "Relationship as text: SELF, SPOUSE, CHILD. Populated independently."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "TPA_REL_TYPE_TXT is a direct semantic match, providing a text description. TRIM applied for data hygiene."
+        }
+      ]
+    },
+    {
+      "target_field": "MEM_FIRST_NAME",
+      "target_description": "Member first name",
+      "rules": [
+        {
+          "rule": "CASE WHEN TRIM(TPA_NAME_CHANGE_IND) = 'Y' THEN TRIM(TPA_LEGAL_FNAME) ELSE TRIM(TPA_ENR_FNAME) END",
+          "source": [
+            {
+              "source_field": "TPA_NAME_CHANGE_IND",
+              "source_name": "TPA Name Change Indicator",
+              "source_description": "Y = member has an active legal name change on file."
+            },
+            {
+              "source_field": "TPA_LEGAL_FNAME",
+              "source_name": "TPA Legal First Name",
+              "source_description": "Member's CURRENT legal first name as updated."
+            },
+            {
+              "source_field": "TPA_ENR_FNAME",
+              "source_name": "TPA Enrollment First Name",
+              "source_description": "Member first name from enrollment master."
+            }
+          ],
+          "confidence_score": 0.88,
+          "reasoning": "CONFLICT CORRECT RULE: Resolves `TPA_ENR_FNAME` vs `TPA_LEGAL_FNAME` using `TPA_NAME_CHANGE_IND` to get the current legal first name."
+        },
+        {
+          "rule": "TRIM(TPA_ENR_FNAME)",
+          "source": [
+            {
+              "source_field": "TPA_ENR_FNAME",
+              "source_name": "TPA Enrollment First Name",
+              "source_description": "Member first name from enrollment master."
+            }
+          ],
+          "confidence_score": 0.78,
+          "reasoning": "CONFLICT NAIVE RULE: Uses `TPA_ENR_FNAME`. Correct for ~81% of records. Wrong for ~19% where `TPA_LEGAL_FNAME` is the current legal name."
+        },
+        {
+          "rule": "TRIM(TPA_CLM_FNAME)",
+          "source": [
+            {
+              "source_field": "TPA_CLM_FNAME",
+              "source_name": "TPA Claim First Name",
+              "source_description": "Member first name from claim submission. More current, occasional keying errors."
+            }
+          ],
+          "confidence_score": 0.75,
+          "reasoning": "TPA_CLM_FNAME is a direct semantic match, potentially more current but with occasional errors. TRIM applied for data hygiene."
+        }
+      ]
+    },
+    {
+      "target_field": "MEM_LAST_NAME",
+      "target_description": "Member last name",
+      "rules": [
+        {
+          "rule": "CASE WHEN TRIM(TPA_NAME_CHANGE_IND) = 'Y' THEN TRIM(TPA_LEGAL_LNAME) ELSE TRIM(TPA_ENR_LNAME) END",
+          "source": [
+            {
+              "source_field": "TPA_NAME_CHANGE_IND",
+              "source_name": "TPA Name Change Indicator",
+              "source_description": "Y = member has an active legal name change on file."
+            },
+            {
+              "source_field": "TPA_LEGAL_LNAME",
+              "source_name": "TPA Legal Last Name",
+              "source_description": "Member's current legal last name."
+            },
+            {
+              "source_field": "TPA_ENR_LNAME",
+              "source_name": "TPA Enrollment Last Name",
+              "source_description": "Member last name from enrollment master."
+            }
+          ],
+          "confidence_score": 0.88,
+          "reasoning": "CONFLICT CORRECT RULE: Resolves `TPA_ENR_LNAME` vs `TPA_LEGAL_LNAME` using `TPA_NAME_CHANGE_IND` to get the current legal last name."
+        },
+        {
+          "rule": "TRIM(TPA_ENR_LNAME)",
+          "source": [
+            {
+              "source_field": "TPA_ENR_LNAME",
+              "source_name": "TPA Enrollment Last Name",
+              "source_description": "Member last name from enrollment master."
+            }
+          ],
+          "confidence_score": 0.78,
+          "reasoning": "CONFLICT NAIVE RULE: Uses `TPA_ENR_LNAME`. Correct for ~81% of records. Wrong for ~19% where `TPA_LEGAL_LNAME` is the current legal name."
+        },
+        {
+          "rule": "TRIM(TPA_CLM_LNAME)",
+          "source": [
+            {
+              "source_field": "TPA_CLM_LNAME",
+              "source_name": "TPA Claim Last Name",
+              "source_description": "Member last name from claim submission."
+            }
+          ],
+          "confidence_score": 0.75,
+          "reasoning": "TPA_CLM_LNAME is a direct semantic match, potentially more current. TRIM applied for data hygiene."
+        }
+      ]
+    },
+    {
+      "target_field": "GENDER",
+      "target_description": "Member gender",
+      "rules": [
+        {
+          "rule": "CASE WHEN TRIM(TPA_SELF_REPORTED_GENDER) IS NOT NULL AND TRIM(TPA_SELF_REPORTED_GENDER) != TRIM(TPA_GENDER_CD) THEN TRIM(TPA_SELF_REPORTED_GENDER) ELSE TRIM(TPA_GENDER_CD) END",
+          "source": [
+            {
+              "source_field": "TPA_SELF_REPORTED_GENDER",
+              "source_name": "TPA Self-Reported Gender",
+              "source_description": "Gender as self-reported by the member."
+            },
+            {
+              "source_field": "TPA_GENDER_CD",
+              "source_name": "TPA Gender Code",
+              "source_description": "Gender from enrollment: M, F, U."
+            }
+          ],
+          "confidence_score": 0.88,
+          "reasoning": "CONFLICT CORRECT RULE: Prioritizes self-reported gender when available and different from enrollment gender, otherwise uses enrollment gender."
+        },
+        {
+          "rule": "TRIM(TPA_GENDER_CD)",
+          "source": [
+            {
+              "source_field": "TPA_GENDER_CD",
+              "source_name": "TPA Gender Code",
+              "source_description": "Gender from enrollment: M, F, U."
+            }
+          ],
+          "confidence_score": 0.78,
+          "reasoning": "CONFLICT NAIVE RULE: Uses `TPA_GENDER_CD`. Correct for ~89% of records. Wrong for ~11% where self-reported gender differs."
+        },
+        {
+          "rule": "TRIM(TPA_CLM_GENDER_CD)",
+          "source": [
+            {
+              "source_field": "TPA_CLM_GENDER_CD",
+              "source_name": "TPA Claim Gender Code",
+              "source_description": "Gender from claim: M, F, X. Null ~15%."
+            }
+          ],
+          "confidence_score": 0.75,
+          "reasoning": "TPA_CLM_GENDER_CD is a direct semantic match, but less reliable due to nullability and potential inconsistencies. TRIM applied."
+        }
+      ]
+    },
+    {
+      "target_field": "DATE_OF_BIRTH",
+      "target_description": "Member date of birth",
+      "rules": [
+        {
+          "rule": "TO_DATE(TPA_DOB_DT, 'YYYY-MM-DD')",
+          "source": [
+            {
+              "source_field": "TPA_DOB_DT",
+              "source_name": "TPA Date of Birth",
+              "source_description": "Date of birth as Oracle DATE from enrollment."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "TPA_DOB_DT is a direct semantic match with a clean date format. TO_DATE applied for type compatibility."
+        },
+        {
+          "rule": "CASE WHEN LENGTH(TRIM(TPA_DOB_TXT)) = 8 THEN TO_DATE(TRIM(TPA_DOB_TXT), 'yyyyMMdd') WHEN LENGTH(TRIM(TPA_DOB_TXT)) = 10 AND SUBSTRING(TRIM(TPA_DOB_TXT), 3, 1) = '/' THEN TO_DATE(TRIM(TPA_DOB_TXT), 'MM/dd/yyyy') ELSE NULL END",
+          "source": [
+            {
+              "source_field": "TPA_DOB_TXT",
+              "source_name": "TPA DOB Text",
+              "source_description": "DOB as text from claim. Format varies: CCYYMMDD or MM/DD/CCYY."
+            }
+          ],
+          "confidence_score": 0.6,
+          "reasoning": "TPA_DOB_TXT requires conditional parsing due to varying formats. Lower confidence due to complexity and potential parsing errors."
+        }
+      ]
+    },
+    {
+      "target_field": "HOME_PHONE",
+      "target_description": "Home phone number",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_HOME_PH)",
+          "source": [
+            {
+              "source_field": "TPA_HOME_PH",
+              "source_name": "TPA Home Phone",
+              "source_description": "Home phone from enrollment."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "TPA_HOME_PH is a direct semantic match for HOME_PHONE. TRIM applied for data hygiene."
+        },
+        {
+          "rule": "COALESCE(TRIM(TPA_HOME_PH), TRIM(TPA_PRIMARY_PH))",
+          "source": [
+            {
+              "source_field": "TPA_HOME_PH",
+              "source_name": "TPA Home Phone",
+              "source_description": "Home phone from enrollment."
+            },
+            {
+              "source_field": "TPA_PRIMARY_PH",
+              "source_name": "TPA Primary Phone",
+              "source_description": "Primary contact phone \u2014 may be home or mobile."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "COALESCE rule: uses TPA_HOME_PH as primary and falls back to TPA_PRIMARY_PH if home phone is null, improving coverage."
+        },
+        {
+          "rule": "TRIM(TPA_PRIMARY_PH)",
+          "source": [
+            {
+              "source_field": "TPA_PRIMARY_PH",
+              "source_name": "TPA Primary Phone",
+              "source_description": "Primary contact phone \u2014 may be home or mobile."
+            }
+          ],
+          "confidence_score": 0.8,
+          "reasoning": "TPA_PRIMARY_PH is a general contact phone, a viable but less specific alternative for HOME_PHONE. TRIM applied."
+        }
+      ]
+    },
+    {
+      "target_field": "WORK_PHONE",
+      "target_description": "Work phone number",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_WORK_PH)",
+          "source": [
+            {
+              "source_field": "TPA_WORK_PH",
+              "source_name": "TPA Work Phone",
+              "source_description": "Work phone from enrollment. Nullable."
+            }
+          ],
+          "confidence_score": 1.0,
+          "reasoning": "TPA_WORK_PH is a direct semantic match for WORK_PHONE. TRIM applied for data hygiene. No competing source fields found."
+        }
+      ]
+    },
+    {
+      "target_field": "ADDR_LINE1",
+      "target_description": "Address line 1",
+      "rules": [
+        {
+          "rule": "CASE WHEN TRIM(TPA_ADDR_CHANGE_IND) = 'Y' THEN TRIM(TPA_MOVE_ADDR1) ELSE TRIM(TPA_ENR_ADDR1) END",
+          "source": [
+            {
+              "source_field": "TPA_ADDR_CHANGE_IND",
+              "source_name": "TPA Address Change Indicator",
+              "source_description": "Y = member reported a mid-year address change."
+            },
+            {
+              "source_field": "TPA_MOVE_ADDR1",
+              "source_name": "TPA Move Address 1",
+              "source_description": "Street address line 1 after a mid-year address change."
+            },
+            {
+              "source_field": "TPA_ENR_ADDR1",
+              "source_name": "TPA Enrollment Address 1",
+              "source_description": "Street address line 1 from enrollment."
+            }
+          ],
+          "confidence_score": 0.88,
+          "reasoning": "CONFLICT CORRECT RULE: Resolves `TPA_ENR_ADDR1` vs `TPA_MOVE_ADDR1` using `TPA_ADDR_CHANGE_IND` to get the current address line 1."
+        },
+        {
+          "rule": "TRIM(TPA_ENR_ADDR1)",
+          "source": [
+            {
+              "source_field": "TPA_ENR_ADDR1",
+              "source_name": "TPA Enrollment Address 1",
+              "source_description": "Street address line 1 from enrollment."
+            }
+          ],
+          "confidence_score": 0.77,
+          "reasoning": "CONFLICT NAIVE RULE: Uses `TPA_ENR_ADDR1`. Correct for ~77% of records. Wrong for ~23% where `TPA_MOVE_ADDR1` is the current address."
+        },
+        {
+          "rule": "TRIM(TPA_CLM_ADDR1)",
+          "source": [
+            {
+              "source_field": "TPA_CLM_ADDR1",
+              "source_name": "TPA Claim Address 1",
+              "source_description": "Street address from claim. Null ~18%."
+            }
+          ],
+          "confidence_score": 0.75,
+          "reasoning": "TPA_CLM_ADDR1 is a direct semantic match, but less reliable due to nullability. TRIM applied for data hygiene."
+        }
+      ]
+    },
+    {
+      "target_field": "ADDR_LINE2",
+      "target_description": "Address line 2",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_ENR_ADDR2)",
+          "source": [
+            {
+              "source_field": "TPA_ENR_ADDR2",
+              "source_name": "TPA Enrollment Address 2",
+              "source_description": "Address line 2 from enrollment."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "TPA_ENR_ADDR2 is a direct semantic match for ADDR_LINE2. TRIM applied for data hygiene."
+        },
+        {
+          "rule": "COALESCE(TRIM(TPA_ENR_ADDR2), TRIM(TPA_CLM_ADDR2))",
+          "source": [
+            {
+              "source_field": "TPA_ENR_ADDR2",
+              "source_name": "TPA Enrollment Address 2",
+              "source_description": "Address line 2 from enrollment."
+            },
+            {
+              "source_field": "TPA_CLM_ADDR2",
+              "source_name": "TPA Claim Address 2",
+              "source_description": "Address line 2 from claim."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "COALESCE rule: uses TPA_ENR_ADDR2 as primary and falls back to TPA_CLM_ADDR2 if enrollment address is null, improving coverage."
+        },
+        {
+          "rule": "TRIM(TPA_CLM_ADDR2)",
+          "source": [
+            {
+              "source_field": "TPA_CLM_ADDR2",
+              "source_name": "TPA Claim Address 2",
+              "source_description": "Address line 2 from claim."
+            }
+          ],
+          "confidence_score": 0.8,
+          "reasoning": "TPA_CLM_ADDR2 is a direct semantic match, a viable alternative. TRIM applied for data hygiene."
+        }
+      ]
+    },
+    {
+      "target_field": "CITY",
+      "target_description": "City",
+      "rules": [
+        {
+          "rule": "CASE WHEN TRIM(TPA_ADDR_CHANGE_IND) = 'Y' THEN TRIM(TPA_MOVE_CITY) ELSE TRIM(TPA_ENR_CITY) END",
+          "source": [
+            {
+              "source_field": "TPA_ADDR_CHANGE_IND",
+              "source_name": "TPA Address Change Indicator",
+              "source_description": "Y = member reported a mid-year address change."
+            },
+            {
+              "source_field": "TPA_MOVE_CITY",
+              "source_name": "TPA Move City",
+              "source_description": "City after mid-year address change."
+            },
+            {
+              "source_field": "TPA_ENR_CITY",
+              "source_name": "TPA Enrollment City",
+              "source_description": "City from enrollment."
+            }
+          ],
+          "confidence_score": 0.88,
+          "reasoning": "CONFLICT CORRECT RULE: Resolves `TPA_ENR_CITY` vs `TPA_MOVE_CITY` using `TPA_ADDR_CHANGE_IND` to get the current city."
+        },
+        {
+          "rule": "TRIM(TPA_ENR_CITY)",
+          "source": [
+            {
+              "source_field": "TPA_ENR_CITY",
+              "source_name": "TPA Enrollment City",
+              "source_description": "City from enrollment."
+            }
+          ],
+          "confidence_score": 0.77,
+          "reasoning": "CONFLICT NAIVE RULE: Uses `TPA_ENR_CITY`. Correct for ~77% of records. Wrong for ~23% where `TPA_MOVE_CITY` is the current city."
+        },
+        {
+          "rule": "TRIM(TPA_CLM_CITY)",
+          "source": [
+            {
+              "source_field": "TPA_CLM_CITY",
+              "source_name": "TPA Claim City",
+              "source_description": "City from claim submission."
+            }
+          ],
+          "confidence_score": 0.75,
+          "reasoning": "TPA_CLM_CITY is a direct semantic match, a viable alternative. TRIM applied for data hygiene."
+        }
+      ]
+    },
+    {
+      "target_field": "STATE",
+      "target_description": "State",
+      "rules": [
+        {
+          "rule": "CASE WHEN TRIM(TPA_ADDR_CHANGE_IND) = 'Y' THEN TRIM(TPA_MOVE_STATE) ELSE TRIM(TPA_ENR_STATE) END",
+          "source": [
+            {
+              "source_field": "TPA_ADDR_CHANGE_IND",
+              "source_name": "TPA Address Change Indicator",
+              "source_description": "Y = member reported a mid-year address change."
+            },
+            {
+              "source_field": "TPA_MOVE_STATE",
+              "source_name": "TPA Move State",
+              "source_description": "State after mid-year move."
+            },
+            {
+              "source_field": "TPA_ENR_STATE",
+              "source_name": "TPA Enrollment State",
+              "source_description": "State from enrollment."
+            }
+          ],
+          "confidence_score": 0.88,
+          "reasoning": "CONFLICT CORRECT RULE: Resolves `TPA_ENR_STATE` vs `TPA_MOVE_STATE` using `TPA_ADDR_CHANGE_IND` to get the current state."
+        },
+        {
+          "rule": "TRIM(TPA_ENR_STATE)",
+          "source": [
+            {
+              "source_field": "TPA_ENR_STATE",
+              "source_name": "TPA Enrollment State",
+              "source_description": "State from enrollment."
+            }
+          ],
+          "confidence_score": 0.77,
+          "reasoning": "CONFLICT NAIVE RULE: Uses `TPA_ENR_STATE`. Correct for ~77% of records. Wrong for ~23% where `TPA_MOVE_STATE` is the current state."
+        },
+        {
+          "rule": "TRIM(TPA_CLM_STATE)",
+          "source": [
+            {
+              "source_field": "TPA_CLM_STATE",
+              "source_name": "TPA Claim State",
+              "source_description": "State from claim."
+            }
+          ],
+          "confidence_score": 0.75,
+          "reasoning": "TPA_CLM_STATE is a direct semantic match, a viable alternative. TRIM applied for data hygiene."
+        }
+      ]
+    },
+    {
+      "target_field": "ZIP",
+      "target_description": "ZIP code",
+      "rules": [
+        {
+          "rule": "CASE WHEN TRIM(TPA_ADDR_CHANGE_IND) = 'Y' THEN TRIM(TPA_MOVE_ZIP) ELSE TRIM(TPA_ENR_ZIP) END",
+          "source": [
+            {
+              "source_field": "TPA_ADDR_CHANGE_IND",
+              "source_name": "TPA Address Change Indicator",
+              "source_description": "Y = member reported a mid-year address change."
+            },
+            {
+              "source_field": "TPA_MOVE_ZIP",
+              "source_name": "TPA Move ZIP",
+              "source_description": "ZIP after mid-year move."
+            },
+            {
+              "source_field": "TPA_ENR_ZIP",
+              "source_name": "TPA Enrollment ZIP",
+              "source_description": "ZIP from enrollment."
+            }
+          ],
+          "confidence_score": 0.88,
+          "reasoning": "CONFLICT CORRECT RULE: Resolves `TPA_ENR_ZIP` vs `TPA_MOVE_ZIP` using `TPA_ADDR_CHANGE_IND` to get the current ZIP."
+        },
+        {
+          "rule": "TRIM(TPA_ENR_ZIP)",
+          "source": [
+            {
+              "source_field": "TPA_ENR_ZIP",
+              "source_name": "TPA Enrollment ZIP",
+              "source_description": "ZIP from enrollment."
+            }
+          ],
+          "confidence_score": 0.77,
+          "reasoning": "CONFLICT NAIVE RULE: Uses `TPA_ENR_ZIP`. Correct for ~77% of records. Wrong for ~23% where `TPA_MOVE_ZIP` is the current ZIP."
+        },
+        {
+          "rule": "TRIM(TPA_CLM_ZIP)",
+          "source": [
+            {
+              "source_field": "TPA_CLM_ZIP",
+              "source_name": "TPA Claim ZIP",
+              "source_description": "ZIP from claim."
+            }
+          ],
+          "confidence_score": 0.75,
+          "reasoning": "TPA_CLM_ZIP is a direct semantic match, a viable alternative. TRIM applied for data hygiene."
+        }
+      ]
+    },
+    {
+      "target_field": "FULL_ADDRESS",
+      "target_description": "Full address",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_ENR_FULL_ADDR)",
+          "source": [
+            {
+              "source_field": "TPA_ENR_FULL_ADDR",
+              "source_name": "TPA Enrollment Full Address",
+              "source_description": "Pre-concatenated full address from enrollment."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "TPA_ENR_FULL_ADDR is a direct semantic match for FULL_ADDRESS. TRIM applied for data hygiene."
+        },
+        {
+          "rule": "CONCAT_WS(', ', CASE WHEN TRIM(TPA_ADDR_CHANGE_IND) = 'Y' THEN TRIM(TPA_MOVE_ADDR1) ELSE TRIM(TPA_ENR_ADDR1) END, TRIM(TPA_ENR_ADDR2), CASE WHEN TRIM(TPA_ADDR_CHANGE_IND) = 'Y' THEN TRIM(TPA_MOVE_CITY) ELSE TRIM(TPA_ENR_CITY) END, CASE WHEN TRIM(TPA_ADDR_CHANGE_IND) = 'Y' THEN TRIM(TPA_MOVE_STATE) ELSE TRIM(TPA_ENR_STATE) END, CASE WHEN TRIM(TPA_ADDR_CHANGE_IND) = 'Y' THEN TRIM(TPA_MOVE_ZIP) ELSE TRIM(TPA_ENR_ZIP) END)",
+          "source": [
+            {
+              "source_field": "TPA_ADDR_CHANGE_IND",
+              "source_name": "TPA Address Change Indicator",
+              "source_description": "Y = member reported a mid-year address change."
+            },
+            {
+              "source_field": "TPA_MOVE_ADDR1",
+              "source_name": "TPA Move Address 1",
+              "source_description": "Street address line 1 after a mid-year address change."
+            },
+            {
+              "source_field": "TPA_ENR_ADDR1",
+              "source_name": "TPA Enrollment Address 1",
+              "source_description": "Street address line 1 from enrollment."
+            },
+            {
+              "source_field": "TPA_ENR_ADDR2",
+              "source_name": "TPA Enrollment Address 2",
+              "source_description": "Address line 2 from enrollment."
+            },
+            {
+              "source_field": "TPA_MOVE_CITY",
+              "source_name": "TPA Move City",
+              "source_description": "City after mid-year address change."
+            },
+            {
+              "source_field": "TPA_ENR_CITY",
+              "source_name": "TPA Enrollment City",
+              "source_description": "City from enrollment."
+            },
+            {
+              "source_field": "TPA_MOVE_STATE",
+              "source_name": "TPA Move State",
+              "source_description": "State after mid-year move."
+            },
+            {
+              "source_field": "TPA_ENR_STATE",
+              "source_name": "TPA Enrollment State",
+              "source_description": "State from enrollment."
+            },
+            {
+              "source_field": "TPA_MOVE_ZIP",
+              "source_name": "TPA Move ZIP",
+              "source_description": "ZIP after mid-year move."
+            },
+            {
+              "source_field": "TPA_ENR_ZIP",
+              "source_name": "TPA Enrollment ZIP",
+              "source_description": "ZIP from enrollment."
+            }
+          ],
+          "confidence_score": 0.8,
+          "reasoning": "Indirect mapping: constructs full address using current address components, prioritizing moved address if indicator is 'Y'. CONCAT_WS handles nulls."
+        },
+        {
+          "rule": "TRIM(TPA_CLM_FULL_ADDR)",
+          "source": [
+            {
+              "source_field": "TPA_CLM_FULL_ADDR",
+              "source_name": "TPA Claim Full Address",
+              "source_description": "Full address from claim. Null ~17% of records."
+            }
+          ],
+          "confidence_score": 0.75,
+          "reasoning": "TPA_CLM_FULL_ADDR is a direct semantic match, but less reliable due to nullability. TRIM applied for data hygiene."
+        }
+      ]
+    },
+    {
+      "target_field": "CLAIM_TYPE",
+      "target_description": "Claim type",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_CLM_TYPE_CD)",
+          "source": [
+            {
+              "source_field": "TPA_CLM_TYPE_CD",
+              "source_name": "TPA Claim Type Code",
+              "source_description": "Claim type code: INP, OUT, PRO, RX, DME, BH."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "TPA_CLM_TYPE_CD is a direct semantic match, using standard codes. TRIM applied for data hygiene."
+        },
+        {
+          "rule": "TRIM(TPA_CLM_TYPE_LBL)",
+          "source": [
+            {
+              "source_field": "TPA_CLM_TYPE_LBL",
+              "source_name": "TPA Claim Type Label",
+              "source_description": "Claim type label: INPATIENT, OUTPATIENT, PROFESSIONAL etc."
+            }
+          ],
+          "confidence_score": 0.8,
+          "reasoning": "TPA_CLM_TYPE_LBL is a direct semantic match, providing a descriptive label. TRIM applied for data hygiene."
+        }
+      ]
+    },
+    {
+      "target_field": "CLAIM_CATEGORY",
+      "target_description": "Claim category",
+      "rules": [
+        {
+          "rule": "CASE WHEN TRIM(TPA_CLM_TYPE_CD) IN ('INP','OUT') THEN TRIM(TPA_INST_SVC_CAT) WHEN TRIM(TPA_CLM_TYPE_CD) IN ('PRO','RX','DME','BH') THEN TRIM(TPA_PRO_BENEFIT_CAT) ELSE NULL END",
+          "source": [
+            {
+              "source_field": "TPA_CLM_TYPE_CD",
+              "source_name": "TPA Claim Type Code",
+              "source_description": "Claim type code: INP, OUT, PRO, RX, DME, BH."
+            },
+            {
+              "source_field": "TPA_INST_SVC_CAT",
+              "source_name": "TPA Institutional Service Category",
+              "source_description": "Institutional service category; 'PROF-NA' for professional claims."
+            },
+            {
+              "source_field": "TPA_PRO_BENEFIT_CAT",
+              "source_name": "TPA Professional Benefit Category",
+              "source_description": "Professional benefit category; 'INST-NA' for institutional claims."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "MUTEX CORRECT RULE: Selects service category based on claim type, avoiding sentinel values ('PROF-NA', 'INST-NA')."
+        },
+        {
+          "rule": "COALESCE(TRIM(TPA_INST_SVC_CAT), TRIM(TPA_PRO_BENEFIT_CAT))",
+          "source": [
+            {
+              "source_field": "TPA_INST_SVC_CAT",
+              "source_name": "TPA Institutional Service Category",
+              "source_description": "Institutional service category; 'PROF-NA' for professional claims."
+            },
+            {
+              "source_field": "TPA_PRO_BENEFIT_CAT",
+              "source_name": "TPA Professional Benefit Category",
+              "source_description": "Professional benefit category; 'INST-NA' for institutional claims."
+            }
+          ],
+          "confidence_score": 0.62,
+          "reasoning": "MUTEX NAIVE/WRONG RULE: Naive COALESCE fails as `TPA_INST_SVC_CAT` is never null, always picking it, returning 'PROF-NA' for professional claims."
+        }
+      ]
+    },
+    {
+      "target_field": "BILL_TYPE",
+      "target_description": "Bill type",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_BILL_TYPE)",
+          "source": [
+            {
+              "source_field": "TPA_BILL_TYPE",
+              "source_name": "TPA Bill Type",
+              "source_description": "UB-04 Type of Bill code. Null for professional."
+            }
+          ],
+          "confidence_score": 1.0,
+          "reasoning": "TPA_BILL_TYPE is a direct semantic match for BILL_TYPE. TRIM applied for data hygiene. No competing source fields found."
+        }
+      ]
+    },
+    {
+      "target_field": "SERVICE_DATE",
+      "target_description": "Date of service",
+      "rules": [
+        {
+          "rule": "TO_DATE(TPA_SVC_DT, 'YYYY-MM-DD')",
+          "source": [
+            {
+              "source_field": "TPA_SVC_DT",
+              "source_name": "TPA Service Date",
+              "source_description": "Date of service \u2014 single date."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "TPA_SVC_DT is a direct semantic match for SERVICE_DATE. TO_DATE applied for type compatibility."
+        },
+        {
+          "rule": "CASE WHEN TRIM(TPA_RESUBMIT_IND) = 'Y' THEN TO_DATE(TPA_CORRECTED_SVC_DT, 'YYYY-MM-DD') ELSE TO_DATE(TPA_ORIG_SVC_DT, 'YYYY-MM-DD') END",
+          "source": [
+            {
+              "source_field": "TPA_RESUBMIT_IND",
+              "source_name": "TPA Resubmit Indicator",
+              "source_description": "Y = this claim is a resubmission with corrections."
+            },
+            {
+              "source_field": "TPA_CORRECTED_SVC_DT",
+              "source_name": "TPA Corrected Service Date",
+              "source_description": "Corrected service date from claim resubmission."
+            },
+            {
+              "source_field": "TPA_ORIG_SVC_DT",
+              "source_name": "TPA Original Service Date",
+              "source_description": "Original service date as submitted on the initial claim."
+            }
+          ],
+          "confidence_score": 0.88,
+          "reasoning": "CONFLICT CORRECT RULE: Selects corrected service date if resubmitted, otherwise original service date. TO_DATE applied for type compatibility."
+        },
+        {
+          "rule": "CASE WHEN TRIM(TPA_CLM_TYPE_CD) IN ('INP','OUT') THEN TO_DATE(TPA_ADMIT_DT, 'YYYY-MM-DD') WHEN TRIM(TPA_CLM_TYPE_CD) IN ('PRO','RX','DME','BH') THEN TO_DATE(TPA_PROC_DT, 'YYYY-MM-DD') ELSE NULL END",
+          "source": [
+            {
+              "source_field": "TPA_CLM_TYPE_CD",
+              "source_name": "TPA Claim Type Code",
+              "source_description": "Claim type code: INP, OUT, PRO, RX, DME, BH."
+            },
+            {
+              "source_field": "TPA_ADMIT_DT",
+              "source_name": "TPA Admission Date",
+              "source_description": "Admission date for inpatient claims; '1900-01-01' for professional."
+            },
+            {
+              "source_field": "TPA_PROC_DT",
+              "source_name": "TPA Procedure Date",
+              "source_description": "Procedure date for professional claims; '1900-01-01' for institutional."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "MUTEX CORRECT RULE: Selects admission or procedure date based on claim type, avoiding sentinel '1900-01-01'. TO_DATE applied for type compatibility."
+        }
+      ]
+    },
+    {
+      "target_field": "FROM_DATE",
+      "target_description": "Service period start date",
+      "rules": [
+        {
+          "rule": "TO_DATE(TPA_SVC_FROM_DT, 'YYYY-MM-DD')",
+          "source": [
+            {
+              "source_field": "TPA_SVC_FROM_DT",
+              "source_name": "TPA Service From Date",
+              "source_description": "Service period start date. For inpatient = admission date."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "TPA_SVC_FROM_DT is a direct semantic match for FROM_DATE. TO_DATE applied for type compatibility."
+        },
+        {
+          "rule": "TO_DATE(TPA_FROM_DT, 'YYYY-MM-DD')",
+          "source": [
+            {
+              "source_field": "TPA_FROM_DT",
+              "source_name": "TPA From Date",
+              "source_description": "Billing period start date."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "TPA_FROM_DT is a direct semantic match for FROM_DATE. TO_DATE applied for type compatibility."
+        },
+        {
+          "rule": "TO_DATE(TPA_ADMIT_FROM_DT, 'YYYY-MM-DD')",
+          "source": [
+            {
+              "source_field": "TPA_ADMIT_FROM_DT",
+              "source_name": "TPA Admission From Date",
+              "source_description": "Admission-based from date for inpatient."
+            }
+          ],
+          "confidence_score": 0.8,
+          "reasoning": "TPA_ADMIT_FROM_DT is an admission-based from date, a viable alternative for FROM_DATE. TO_DATE applied."
+        }
+      ]
+    },
+    {
+      "target_field": "TO_DATE",
+      "target_description": "Service period end date",
+      "rules": [
+        {
+          "rule": "TO_DATE(TPA_TO_DT, 'YYYY-MM-DD')",
+          "source": [
+            {
+              "source_field": "TPA_TO_DT",
+              "source_name": "TPA To Date",
+              "source_description": "Billing period end date."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "TPA_TO_DT is a direct semantic match for TO_DATE. TO_DATE applied for type compatibility."
+        },
+        {
+          "rule": "COALESCE(TO_DATE(TPA_TO_DT, 'YYYY-MM-DD'), TO_DATE(TPA_DISCH_DT, 'YYYY-MM-DD'))",
+          "source": [
+            {
+              "source_field": "TPA_TO_DT",
+              "source_name": "TPA To Date",
+              "source_description": "Billing period end date."
+            },
+            {
+              "source_field": "TPA_DISCH_DT",
+              "source_name": "TPA Discharge Date",
+              "source_description": "Discharge date for inpatient."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "COALESCE rule: uses TPA_TO_DT as primary and falls back to TPA_DISCH_DT if billing end date is null, improving coverage."
+        },
+        {
+          "rule": "TO_DATE(TPA_DISCH_DT, 'YYYY-MM-DD')",
+          "source": [
+            {
+              "source_field": "TPA_DISCH_DT",
+              "source_name": "TPA Discharge Date",
+              "source_description": "Discharge date for inpatient."
+            }
+          ],
+          "confidence_score": 0.8,
+          "reasoning": "TPA_DISCH_DT is a direct semantic match for TO_DATE for inpatient claims. TO_DATE applied for type compatibility."
+        }
+      ]
+    },
+    {
+      "target_field": "RECEIVED_DATE",
+      "target_description": "Claim received date",
+      "rules": [
+        {
+          "rule": "TO_DATE(TPA_RECV_DT, 'YYYY-MM-DD')",
+          "source": [
+            {
+              "source_field": "TPA_RECV_DT",
+              "source_name": "TPA Received Date",
+              "source_description": "Date claim received."
+            }
+          ],
+          "confidence_score": 1.0,
+          "reasoning": "TPA_RECV_DT is a direct semantic match for RECEIVED_DATE. TO_DATE applied for type compatibility."
+        }
+      ]
+    },
+    {
+      "target_field": "PAID_DATE",
+      "target_description": "Claim paid date",
+      "rules": [
+        {
+          "rule": "TO_DATE(TPA_PAID_DT, 'YYYY-MM-DD')",
+          "source": [
+            {
+              "source_field": "TPA_PAID_DT",
+              "source_name": "TPA Paid Date",
+              "source_description": "Date claim paid."
+            }
+          ],
+          "confidence_score": 1.0,
+          "reasoning": "TPA_PAID_DT is a direct semantic match for PAID_DATE. TO_DATE applied for type compatibility."
+        }
+      ]
+    },
+    {
+      "target_field": "PROVIDER_NPI",
+      "target_description": "Rendering provider NPI",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_NPI_REGISTRY_VAL)",
+          "source": [
+            {
+              "source_field": "TPA_NPI_REGISTRY_VAL",
+              "source_name": "TPA NPI Registry Value",
+              "source_description": "Rendering provider NPI validated against the NPPES registry."
+            }
+          ],
+          "confidence_score": 0.98,
+          "reasoning": "TPA_NPI_REGISTRY_VAL is the validated rendering NPI, making it the most authoritative source. TRIM applied."
+        },
+        {
+          "rule": "TRIM(TPA_RNDR_NPI)",
+          "source": [
+            {
+              "source_field": "TPA_RNDR_NPI",
+              "source_name": "TPA Rendering NPI",
+              "source_description": "Rendering provider NPI."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "TPA_RNDR_NPI is a direct semantic match for PROVIDER_NPI. TRIM applied for data hygiene."
+        },
+        {
+          "rule": "TRIM(TPA_ATND_NPI)",
+          "source": [
+            {
+              "source_field": "TPA_ATND_NPI",
+              "source_name": "TPA Attending NPI",
+              "source_description": "Attending physician NPI for inpatient."
+            }
+          ],
+          "confidence_score": 0.8,
+          "reasoning": "TPA_ATND_NPI is the attending physician NPI, a viable alternative for PROVIDER_NPI, especially for inpatient claims. TRIM applied."
+        }
+      ]
+    },
+    {
+      "target_field": "PROVIDER_NAME",
+      "target_description": "Rendering provider name",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_PROV_DISP_NM)",
+          "source": [
+            {
+              "source_field": "TPA_PROV_DISP_NM",
+              "source_name": "TPA Provider Display Name",
+              "source_description": "Provider display name with title and credentials."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "TPA_PROV_DISP_NM is a direct semantic match for PROVIDER_NAME, providing a formatted display name. TRIM applied."
+        },
+        {
+          "rule": "CASE WHEN TRIM(TPA_NPI_TYPE_CD) = '2' THEN TRIM(TPA_PROV_ORG_NM) ELSE TRIM(TPA_PROV_LEGAL_NM) END",
+          "source": [
+            {
+              "source_field": "TPA_NPI_TYPE_CD",
+              "source_name": "TPA NPI Type Code",
+              "source_description": "NPI type from registry: 1 = Individual, 2 = Organization."
+            },
+            {
+              "source_field": "TPA_PROV_ORG_NM",
+              "source_name": "TPA Provider Organization Name",
+              "source_description": "Organization/group practice name."
+            },
+            {
+              "source_field": "TPA_PROV_LEGAL_NM",
+              "source_name": "TPA Provider Legal Name",
+              "source_description": "Provider legal name from NPI registry."
+            }
+          ],
+          "confidence_score": 0.88,
+          "reasoning": "CONFLICT CORRECT RULE: Selects organization name if NPI type is organizational, otherwise individual legal name, for PROVIDER_NAME."
+        },
+        {
+          "rule": "TRIM(TPA_PROV_LEGAL_NM)",
+          "source": [
+            {
+              "source_field": "TPA_PROV_LEGAL_NM",
+              "source_name": "TPA Provider Legal Name",
+              "source_description": "Provider legal name from NPI registry."
+            }
+          ],
+          "confidence_score": 0.78,
+          "reasoning": "CONFLICT NAIVE RULE: Uses `TPA_PROV_LEGAL_NM`. Correct for solo practitioners. Wrong for group practices where `TPA_PROV_ORG_NM` is correct."
+        }
+      ]
+    },
+    {
+      "target_field": "PROVIDER_FNAME",
+      "target_description": "Rendering provider first name",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_PROV_FNAME)",
+          "source": [
+            {
+              "source_field": "TPA_PROV_FNAME",
+              "source_name": "TPA Provider First Name",
+              "source_description": "Provider first name from NPI registry."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "TPA_PROV_FNAME is a direct semantic match for PROVIDER_FNAME from the NPI registry. TRIM applied."
+        },
+        {
+          "rule": "CASE WHEN TRIM(TPA_CLM_PROV_FNAME) IS NOT NULL AND TRIM(TPA_CLM_PROV_FNAME) != TRIM(TPA_PROV_FNAME) THEN TRIM(TPA_CLM_PROV_FNAME) ELSE TRIM(TPA_PROV_FNAME) END",
+          "source": [
+            {
+              "source_field": "TPA_CLM_PROV_FNAME",
+              "source_name": "TPA Claim Provider First Name",
+              "source_description": "Provider first name from claim. Diff on ~7% (locum tenens)."
+            },
+            {
+              "source_field": "TPA_PROV_FNAME",
+              "source_name": "TPA Provider First Name",
+              "source_description": "Provider first name from NPI registry."
+            }
+          ],
+          "confidence_score": 0.88,
+          "reasoning": "CONFLICT CORRECT RULE: Prioritizes claim provider first name if different, otherwise NPI registry first name, for PROVIDER_FNAME."
+        },
+        {
+          "rule": "TRIM(TPA_CLM_PROV_FNAME)",
+          "source": [
+            {
+              "source_field": "TPA_CLM_PROV_FNAME",
+              "source_name": "TPA Claim Provider First Name",
+              "source_description": "Provider first name from claim. Diff on ~7% (locum tenens)."
+            }
+          ],
+          "confidence_score": 0.83,
+          "reasoning": "CONFLICT NAIVE RULE: Uses `TPA_CLM_PROV_FNAME`. Correct for ~7% of records. Wrong for ~93% where NPI registry name is primary."
+        }
+      ]
+    },
+    {
+      "target_field": "PROVIDER_LNAME",
+      "target_description": "Rendering provider last name",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_PROV_LNAME)",
+          "source": [
+            {
+              "source_field": "TPA_PROV_LNAME",
+              "source_name": "TPA Provider Last Name",
+              "source_description": "Provider last name from NPI registry."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "TPA_PROV_LNAME is a direct semantic match for PROVIDER_LNAME from the NPI registry. TRIM applied."
+        },
+        {
+          "rule": "CASE WHEN TRIM(TPA_CLM_PROV_LNAME) IS NOT NULL AND TRIM(TPA_CLM_PROV_LNAME) != TRIM(TPA_PROV_LNAME) THEN TRIM(TPA_CLM_PROV_LNAME) ELSE TRIM(TPA_PROV_LNAME) END",
+          "source": [
+            {
+              "source_field": "TPA_CLM_PROV_LNAME",
+              "source_name": "TPA Claim Provider Last Name",
+              "source_description": "Provider last name from claim."
+            },
+            {
+              "source_field": "TPA_PROV_LNAME",
+              "source_name": "TPA Provider Last Name",
+              "source_description": "Provider last name from NPI registry."
+            }
+          ],
+          "confidence_score": 0.88,
+          "reasoning": "CONFLICT CORRECT RULE: Prioritizes claim provider last name if different, otherwise NPI registry last name, for PROVIDER_LNAME."
+        },
+        {
+          "rule": "TRIM(TPA_CLM_PROV_LNAME)",
+          "source": [
+            {
+              "source_field": "TPA_CLM_PROV_LNAME",
+              "source_name": "TPA Claim Provider Last Name",
+              "source_description": "Provider last name from claim."
+            }
+          ],
+          "confidence_score": 0.83,
+          "reasoning": "CONFLICT NAIVE RULE: Uses `TPA_CLM_PROV_LNAME`. Correct for ~7% of records. Wrong for ~93% where NPI registry name is primary."
+        }
+      ]
+    },
+    {
+      "target_field": "BILLING_NPI",
+      "target_description": "Billing provider NPI",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_BILL_NPI)",
+          "source": [
+            {
+              "source_field": "TPA_BILL_NPI",
+              "source_name": "TPA Billing NPI",
+              "source_description": "Billing provider NPI."
+            }
+          ],
+          "confidence_score": 1.0,
+          "reasoning": "TPA_BILL_NPI is a direct semantic match for BILLING_NPI. TRIM applied for data hygiene. No competing source fields found."
+        }
+      ]
+    },
+    {
+      "target_field": "BILLING_NAME",
+      "target_description": "Billing provider name",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_BILL_ORG_NM)",
+          "source": [
+            {
+              "source_field": "TPA_BILL_ORG_NM",
+              "source_name": "TPA Billing Organization Name",
+              "source_description": "Billing org legal name."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "TPA_BILL_ORG_NM is a direct semantic match for BILLING_NAME. TRIM applied for data hygiene."
+        },
+        {
+          "rule": "COALESCE(TRIM(TPA_BILL_ORG_NM), TRIM(TPA_BILL_DBA_NM))",
+          "source": [
+            {
+              "source_field": "TPA_BILL_ORG_NM",
+              "source_name": "TPA Billing Organization Name",
+              "source_description": "Billing org legal name."
+            },
+            {
+              "source_field": "TPA_BILL_DBA_NM",
+              "source_name": "TPA Billing DBA Name",
+              "source_description": "Billing DBA name. Populated ~58% of records."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "COALESCE rule: uses TPA_BILL_ORG_NM as primary and falls back to TPA_BILL_DBA_NM if organization name is null, improving coverage."
+        },
+        {
+          "rule": "TRIM(TPA_BILL_DBA_NM)",
+          "source": [
+            {
+              "source_field": "TPA_BILL_DBA_NM",
+              "source_name": "TPA Billing DBA Name",
+              "source_description": "Billing DBA name. Populated ~58% of records."
+            }
+          ],
+          "confidence_score": 0.8,
+          "reasoning": "TPA_BILL_DBA_NM is a direct semantic match, a viable alternative. TRIM applied for data hygiene."
+        }
+      ]
+    },
+    {
+      "target_field": "SPEC_CODE",
+      "target_description": "Specialty code",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_SPEC_CD)",
+          "source": [
+            {
+              "source_field": "TPA_SPEC_CD",
+              "source_name": "TPA Specialty Code",
+              "source_description": "Specialty taxonomy code from provider master."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "TPA_SPEC_CD is a direct semantic match for SPEC_CODE from the provider master. TRIM applied."
+        },
+        {
+          "rule": "CASE WHEN TRIM(TPA_CLM_SPEC_CD) IS NOT NULL AND TRIM(TPA_CLM_SPEC_CD) != TRIM(TPA_SPEC_CD) THEN TRIM(TPA_CLM_SPEC_CD) ELSE TRIM(TPA_SPEC_CD) END",
+          "source": [
+            {
+              "source_field": "TPA_CLM_SPEC_CD",
+              "source_name": "TPA Claim Specialty Code",
+              "source_description": "Specialty as declared on claim. Differs from TPA_SPEC_CD on ~8% of claims."
+            },
+            {
+              "source_field": "TPA_SPEC_CD",
+              "source_name": "TPA Specialty Code",
+              "source_description": "Specialty taxonomy code from provider master."
+            }
+          ],
+          "confidence_score": 0.88,
+          "reasoning": "CONFLICT CORRECT RULE: Prioritizes claim specialty code if different, otherwise provider master specialty code, for SPEC_CODE."
+        },
+        {
+          "rule": "TRIM(TPA_CLM_SPEC_CD)",
+          "source": [
+            {
+              "source_field": "TPA_CLM_SPEC_CD",
+              "source_name": "TPA Claim Specialty Code",
+              "source_description": "Specialty as declared on claim. Differs from TPA_SPEC_CD on ~8% of claims."
+            }
+          ],
+          "confidence_score": 0.82,
+          "reasoning": "CONFLICT NAIVE RULE: Uses `TPA_CLM_SPEC_CD`. Correct for ~8% of records. Wrong for ~92% where provider master specialty is primary."
+        }
+      ]
+    },
+    {
+      "target_field": "SPEC_DESC",
+      "target_description": "Specialty description",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_SPEC_DESC)",
+          "source": [
+            {
+              "source_field": "TPA_SPEC_DESC",
+              "source_name": "TPA Specialty Description",
+              "source_description": "Specialty description for TPA_SPEC_CD."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "TPA_SPEC_DESC is a direct semantic match for SPEC_DESC from the provider master. TRIM applied."
+        },
+        {
+          "rule": "CASE WHEN TRIM(TPA_CLM_SPEC_DESC) IS NOT NULL AND TRIM(TPA_CLM_SPEC_DESC) != TRIM(TPA_SPEC_DESC) THEN TRIM(TPA_CLM_SPEC_DESC) ELSE TRIM(TPA_SPEC_DESC) END",
+          "source": [
+            {
+              "source_field": "TPA_CLM_SPEC_DESC",
+              "source_name": "TPA Claim Specialty Description",
+              "source_description": "Specialty description for TPA_CLM_SPEC_CD."
+            },
+            {
+              "source_field": "TPA_SPEC_DESC",
+              "source_name": "TPA Specialty Description",
+              "source_description": "Specialty description for TPA_SPEC_CD."
+            }
+          ],
+          "confidence_score": 0.88,
+          "reasoning": "CONFLICT CORRECT RULE: Prioritizes claim specialty description if different, otherwise provider master specialty description, for SPEC_DESC."
+        },
+        {
+          "rule": "TRIM(TPA_CLM_SPEC_DESC)",
+          "source": [
+            {
+              "source_field": "TPA_CLM_SPEC_DESC",
+              "source_name": "TPA Claim Specialty Description",
+              "source_description": "Specialty description for TPA_CLM_SPEC_CD."
+            }
+          ],
+          "confidence_score": 0.82,
+          "reasoning": "CONFLICT NAIVE RULE: Uses `TPA_CLM_SPEC_DESC`. Correct for ~8% of records. Wrong for ~92% where provider master specialty is primary."
+        }
+      ]
+    },
+    {
+      "target_field": "DIAG_CODE",
+      "target_description": "Primary diagnosis code",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_DX_PRIN_CD)",
+          "source": [
+            {
+              "source_field": "TPA_DX_PRIN_CD",
+              "source_name": "TPA Principal Diagnosis Code",
+              "source_description": "Principal/primary diagnosis ICD-10-CM code from adjudication."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "TPA_DX_PRIN_CD is a direct semantic match for DIAG_CODE (primary diagnosis). TRIM applied for data hygiene."
+        }
+      ]
+    },
+    {
+      "target_field": "DIAG_DESC",
+      "target_description": "Primary diagnosis description",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_DX_PRIN_DESC)",
+          "source": [
+            {
+              "source_field": "TPA_DX_PRIN_DESC",
+              "source_name": "TPA Principal Diagnosis Description",
+              "source_description": "Principal diagnosis description."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "TPA_DX_PRIN_DESC is a direct semantic match for DIAG_DESC (primary diagnosis description). TRIM applied."
+        }
+      ]
+    },
+    {
+      "target_field": "FIRST_DIAG_CODE",
+      "target_description": "First diagnosis code",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_DX_PRIN_CD)",
+          "source": [
+            {
+              "source_field": "TPA_DX_PRIN_CD",
+              "source_name": "TPA Principal Diagnosis Code",
+              "source_description": "Principal/primary diagnosis ICD-10-CM code from adjudication."
+            }
+          ],
+          "confidence_score": 1.0,
+          "reasoning": "TPA_DX_PRIN_CD is a direct semantic match for FIRST_DIAG_CODE. TRIM applied for data hygiene."
+        }
+      ]
+    },
+    {
+      "target_field": "FIRST_DIAG_DESC",
+      "target_description": "First diagnosis description",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_DX_PRIN_DESC)",
+          "source": [
+            {
+              "source_field": "TPA_DX_PRIN_DESC",
+              "source_name": "TPA Principal Diagnosis Description",
+              "source_description": "Principal diagnosis description."
+            }
+          ],
+          "confidence_score": 1.0,
+          "reasoning": "TPA_DX_PRIN_DESC is a direct semantic match for FIRST_DIAG_DESC. TRIM applied for data hygiene."
+        }
+      ]
+    },
+    {
+      "target_field": "SECOND_DIAG_CODE",
+      "target_description": "Second diagnosis code",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_DX2_CD)",
+          "source": [
+            {
+              "source_field": "TPA_DX2_CD",
+              "source_name": "TPA Secondary Diagnosis Code",
+              "source_description": "Secondary diagnosis code."
+            }
+          ],
+          "confidence_score": 1.0,
+          "reasoning": "TPA_DX2_CD is a direct semantic match for SECOND_DIAG_CODE. TRIM applied for data hygiene."
+        }
+      ]
+    },
+    {
+      "target_field": "SECOND_DIAG_DESC",
+      "target_description": "Second diagnosis description",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_DX2_DESC)",
+          "source": [
+            {
+              "source_field": "TPA_DX2_DESC",
+              "source_name": "TPA Secondary Diagnosis Description",
+              "source_description": "Secondary diagnosis description."
+            }
+          ],
+          "confidence_score": 1.0,
+          "reasoning": "TPA_DX2_DESC is a direct semantic match for SECOND_DIAG_DESC. TRIM applied for data hygiene."
+        }
+      ]
+    },
+    {
+      "target_field": "THIRD_DIAG_CODE",
+      "target_description": "Third diagnosis code",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_DX3_CD)",
+          "source": [
+            {
+              "source_field": "TPA_DX3_CD",
+              "source_name": "TPA Third Diagnosis Code",
+              "source_description": "Third diagnosis code."
+            }
+          ],
+          "confidence_score": 1.0,
+          "reasoning": "TPA_DX3_CD is a direct semantic match for THIRD_DIAG_CODE. TRIM applied for data hygiene."
+        }
+      ]
+    },
+    {
+      "target_field": "THIRD_DIAG_DESC",
+      "target_description": "Third diagnosis description",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_DX3_DESC)",
+          "source": [
+            {
+              "source_field": "TPA_DX3_DESC",
+              "source_name": "TPA Third Diagnosis Description",
+              "source_description": "Third diagnosis description."
+            }
+          ],
+          "confidence_score": 1.0,
+          "reasoning": "TPA_DX3_DESC is a direct semantic match for THIRD_DIAG_DESC. TRIM applied for data hygiene."
+        }
+      ]
+    },
+    {
+      "target_field": "DRG_CODE",
+      "target_description": "DRG code",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_DRG_CD)",
+          "source": [
+            {
+              "source_field": "TPA_DRG_CD",
+              "source_name": "TPA DRG Code",
+              "source_description": "DRG code. Null for professional."
+            }
+          ],
+          "confidence_score": 1.0,
+          "reasoning": "TPA_DRG_CD is a direct semantic match for DRG_CODE. TRIM applied for data hygiene."
+        }
+      ]
+    },
+    {
+      "target_field": "BILLED_AMOUNT",
+      "target_description": "Billed amount",
+      "rules": [
+        {
+          "rule": "TPA_SUBMITTED_AMT",
+          "source": [
+            {
+              "source_field": "TPA_SUBMITTED_AMT",
+              "source_name": "TPA Submitted Amount",
+              "source_description": "Total charge as submitted by provider."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "TPA_SUBMITTED_AMT is a direct semantic match for BILLED_AMOUNT. No transformation needed for numeric type."
+        },
+        {
+          "rule": "TPA_COVERED_CHG_AMT",
+          "source": [
+            {
+              "source_field": "TPA_COVERED_CHG_AMT",
+              "source_name": "TPA Covered Charges Amount",
+              "source_description": "Covered charges only. Equals TPA_SUBMITTED_AMT ~74% of records."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "TPA_COVERED_CHG_AMT is a related amount, representing covered charges. It's a viable, but less direct, alternative for BILLED_AMOUNT."
+        }
+      ]
+    },
+    {
+      "target_field": "ALLOWED_AMOUNT",
+      "target_description": "Allowed amount",
+      "rules": [
+        {
+          "rule": "TPA_ALLOWED_AMT",
+          "source": [
+            {
+              "source_field": "TPA_ALLOWED_AMT",
+              "source_name": "TPA Allowed Amount",
+              "source_description": "Allowed amount after applying the contracted fee schedule."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "TPA_ALLOWED_AMT is a direct semantic match for ALLOWED_AMOUNT. No transformation needed for numeric type."
+        },
+        {
+          "rule": "CASE WHEN TRIM(TPA_REPRICE_IND) = 'Y' THEN TPA_REPRICED_AMT ELSE TPA_ALLOWED_AMT END",
+          "source": [
+            {
+              "source_field": "TPA_REPRICE_IND",
+              "source_name": "TPA Reprice Indicator",
+              "source_description": "Y = repricing was applied to this claim."
+            },
+            {
+              "source_field": "TPA_REPRICED_AMT",
+              "source_name": "TPA Repriced Amount",
+              "source_description": "Repriced amount \u2014 result of a secondary repricing process."
+            },
+            {
+              "source_field": "TPA_ALLOWED_AMT",
+              "source_name": "TPA Allowed Amount",
+              "source_description": "Allowed amount after applying the contracted fee schedule."
+            }
+          ],
+          "confidence_score": 0.88,
+          "reasoning": "CONFLICT CORRECT RULE: Selects repriced amount if repricing occurred, otherwise the standard allowed amount, for ALLOWED_AMOUNT."
+        },
+        {
+          "rule": "TPA_REPRICED_AMT",
+          "source": [
+            {
+              "source_field": "TPA_REPRICED_AMT",
+              "source_name": "TPA Repriced Amount",
+              "source_description": "Repriced amount \u2014 result of a secondary repricing process."
+            }
+          ],
+          "confidence_score": 0.75,
+          "reasoning": "CONFLICT NAIVE RULE: Uses `TPA_REPRICED_AMT`. Correct for ~32% of repriced claims. For others, it's identical to `TPA_ALLOWED_AMT`."
+        }
+      ]
+    },
+    {
+      "target_field": "PAID_AMOUNT",
+      "target_description": "Paid amount",
+      "rules": [
+        {
+          "rule": "TPA_NET_PAID_AMT",
+          "source": [
+            {
+              "source_field": "TPA_NET_PAID_AMT",
+              "source_name": "TPA Net Paid Amount",
+              "source_description": "Net amount paid after patient cost-sharing deductions."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "TPA_NET_PAID_AMT is a direct semantic match for PAID_AMOUNT. No transformation needed for numeric type."
+        },
+        {
+          "rule": "CASE WHEN TRIM(TPA_CLM_TYPE_CD) IN ('INP','OUT') THEN TPA_DRG_PAYMENT_AMT WHEN TRIM(TPA_CLM_TYPE_CD) IN ('PRO','RX','DME','BH') THEN TPA_FFS_PAYMENT_AMT ELSE NULL END",
+          "source": [
+            {
+              "source_field": "TPA_CLM_TYPE_CD",
+              "source_name": "TPA Claim Type Code",
+              "source_description": "Claim type code: INP, OUT, PRO, RX, DME, BH."
+            },
+            {
+              "source_field": "TPA_DRG_PAYMENT_AMT",
+              "source_name": "TPA DRG Payment Amount",
+              "source_description": "DRG-based flat payment amount; 0.00 for professional."
+            },
+            {
+              "source_field": "TPA_FFS_PAYMENT_AMT",
+              "source_name": "TPA FFS Payment Amount",
+              "source_description": "Fee-for-service payment amount; 0.00 for inpatient."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "MUTEX CORRECT RULE: Selects DRG or FFS payment based on claim type, avoiding 0.00 sentinel values, for PAID_AMOUNT."
+        },
+        {
+          "rule": "TPA_GROSS_PAID_AMT",
+          "source": [
+            {
+              "source_field": "TPA_GROSS_PAID_AMT",
+              "source_name": "TPA Gross Paid Amount",
+              "source_description": "Gross paid before patient deductions."
+            }
+          ],
+          "confidence_score": 0.8,
+          "reasoning": "TPA_GROSS_PAID_AMT is a related amount, representing gross paid. It's a viable, but less direct, alternative for PAID_AMOUNT."
+        }
+      ]
+    },
+    {
+      "target_field": "COPAY_AMOUNT",
+      "target_description": "Copay amount",
+      "rules": [
+        {
+          "rule": "TPA_COPAY_AMT",
+          "source": [
+            {
+              "source_field": "TPA_COPAY_AMT",
+              "source_name": "TPA Copay Amount",
+              "source_description": "Copay amount."
+            }
+          ],
+          "confidence_score": 1.0,
+          "reasoning": "TPA_COPAY_AMT is a direct semantic match for COPAY_AMOUNT. No transformation needed for numeric type."
+        }
+      ]
+    },
+    {
+      "target_field": "DEDUCTIBLE_AMT",
+      "target_description": "Deductible amount",
+      "rules": [
+        {
+          "rule": "TPA_DEDUCT_AMT",
+          "source": [
+            {
+              "source_field": "TPA_DEDUCT_AMT",
+              "source_name": "TPA Deductible Amount",
+              "source_description": "Deductible applied."
+            }
+          ],
+          "confidence_score": 1.0,
+          "reasoning": "TPA_DEDUCT_AMT is a direct semantic match for DEDUCTIBLE_AMT. No transformation needed for numeric type."
+        }
+      ]
+    },
+    {
+      "target_field": "COINSURANCE_AMT",
+      "target_description": "Coinsurance amount",
+      "rules": [
+        {
+          "rule": "TPA_COINS_AMT",
+          "source": [
+            {
+              "source_field": "TPA_COINS_AMT",
+              "source_name": "TPA Coinsurance Amount",
+              "source_description": "Coinsurance patient share."
+            }
+          ],
+          "confidence_score": 1.0,
+          "reasoning": "TPA_COINS_AMT is a direct semantic match for COINSURANCE_AMT. No transformation needed for numeric type."
+        }
+      ]
+    },
+    {
+      "target_field": "COB_AMOUNT",
+      "target_description": "COB amount",
+      "rules": [
+        {
+          "rule": "TPA_COB_AMT",
+          "source": [
+            {
+              "source_field": "TPA_COB_AMT",
+              "source_name": "TPA COB Amount",
+              "source_description": "COB other payer paid."
+            }
+          ],
+          "confidence_score": 1.0,
+          "reasoning": "TPA_COB_AMT is a direct semantic match for COB_AMOUNT. No transformation needed for numeric type."
+        }
+      ]
+    },
+    {
+      "target_field": "CURRENCY_CODE",
+      "target_description": "Currency code",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_CURRENCY)",
+          "source": [
+            {
+              "source_field": "TPA_CURRENCY",
+              "source_name": "TPA Currency Code",
+              "source_description": "Currency code ISO 4217."
+            }
+          ],
+          "confidence_score": 1.0,
+          "reasoning": "TPA_CURRENCY is a direct semantic match for CURRENCY_CODE. TRIM applied for data hygiene."
+        }
+      ]
+    },
+    {
+      "target_field": "POS_CODE",
+      "target_description": "Place of service code",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_POS_CD)",
+          "source": [
+            {
+              "source_field": "TPA_POS_CD",
+              "source_name": "TPA POS Code",
+              "source_description": "CMS Place of Service code (2-digit). Null ~28% overall."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "TPA_POS_CD is a direct semantic match for POS_CODE. TRIM applied for data hygiene."
+        },
+        {
+          "rule": "COALESCE(TRIM(TPA_POS_CD), TRIM(TPA_INST_POS_CD))",
+          "source": [
+            {
+              "source_field": "TPA_POS_CD",
+              "source_name": "TPA POS Code",
+              "source_description": "CMS Place of Service code (2-digit). Null ~28% overall."
+            },
+            {
+              "source_field": "TPA_INST_POS_CD",
+              "source_name": "TPA Institutional POS Code",
+              "source_description": "Derived POS code for institutional claims; '00' for professional."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "COALESCE rule: uses TPA_POS_CD as primary and falls back to TPA_INST_POS_CD if POS code is null, improving coverage."
+        },
+        {
+          "rule": "TRIM(TPA_INST_POS_CD)",
+          "source": [
+            {
+              "source_field": "TPA_INST_POS_CD",
+              "source_name": "TPA Institutional POS Code",
+              "source_description": "Derived POS code for institutional claims; '00' for professional."
+            }
+          ],
+          "confidence_score": 0.8,
+          "reasoning": "TPA_INST_POS_CD is a direct semantic match for institutional POS. TRIM applied for data hygiene."
+        }
+      ]
+    },
+    {
+      "target_field": "POS_DESC",
+      "target_description": "Place of service description",
+      "rules": [
+        {
+          "rule": "TRIM(TPA_POS_DESC)",
+          "source": [
+            {
+              "source_field": "TPA_POS_DESC",
+              "source_name": "TPA POS Description",
+              "source_description": "POS description for TPA_POS_CD."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "TPA_POS_DESC is a direct semantic match for POS_DESC. TRIM applied for data hygiene."
+        },
+        {
+          "rule": "COALESCE(TRIM(TPA_POS_DESC), TRIM(TPA_FACIL_TYPE_DESC))",
+          "source": [
+            {
+              "source_field": "TPA_POS_DESC",
+              "source_name": "TPA POS Description",
+              "source_description": "POS description for TPA_POS_CD."
+            },
+            {
+              "source_field": "TPA_FACIL_TYPE_DESC",
+              "source_name": "TPA Facility Type Description",
+              "source_description": "Facility type description for TPA_FACIL_TYPE_CD."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "COALESCE rule: uses TPA_POS_DESC as primary and falls back to TPA_FACIL_TYPE_DESC if POS description is null, improving coverage."
+        },
+        {
+          "rule": "TRIM(TPA_FACIL_TYPE_DESC)",
+          "source": [
+            {
+              "source_field": "TPA_FACIL_TYPE_DESC",
+              "source_name": "TPA Facility Type Description",
+              "source_description": "Facility type description for TPA_FACIL_TYPE_CD."
+            }
+          ],
+          "confidence_score": 0.8,
+          "reasoning": "TPA_FACIL_TYPE_DESC is a related description, a viable alternative for POS_DESC. TRIM applied for data hygiene."
+        }
+      ]
+    }
+  ],
+  "joins": [],
+  "primary_table_name": "",
+  "primary_table_alias": "",
+  "filter_condition": "",
+  "total_mappings": 53,
+  "reasoning": "",
+  "transformation_type": "flat"
+}

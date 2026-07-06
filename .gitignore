@@ -11,3 +11,5 @@ Thumbs.db
 *.swo
 *~
 .vscode/
+
+.obsidian/graph.json

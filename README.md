@@ -1,1 +1,0 @@
-# masterknowledgebasecompiler-llmwiki

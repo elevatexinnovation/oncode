@@ -1,0 +1,972 @@
+{
+  "sample_data": {
+    "sample_data_path": "",
+    "profiler": {}
+  },
+  "data_format": null,
+  "delimiter": null,
+  "data_dictionary": [
+    {
+      "table_name": "Claims",
+      "category": "medical",
+      "x-identifier-key": null,
+      "x-identifier-value": null,
+      "columns": {
+        "type": "object",
+        "description": "Argha standard Claims schema",
+        "properties": {
+          "sn": {
+            "type": "number",
+            "description": "Unique identifier for each row. Sequential number, auto-incremented; used as primary key for internal tracking.",
+            "name": "sn",
+            "maxLength": null,
+            "x-datatype": "NUMBER",
+            "x-pos": 0
+          },
+          "payer_name": {
+            "type": "string",
+            "description": "Payer Names like 'HUMANA', 'ANTHEM', 'AETNA' etc. Insurance payer name; critical for adjudication rules, reporting, and eligibility validation.",
+            "name": "payer_name",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 1
+          },
+          "claim_number": {
+            "type": "string",
+            "description": "Claim Number which uniquely identifies a claim. Unique identifier for the claim; tracks lifecycle across submission, adjudication, and payment.",
+            "name": "claim_number",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 2
+          },
+          "claim_line_number": {
+            "type": "number",
+            "description": "Claim line number. Identifies individual service lines within a claim; important for line-level adjudication and auditing.",
+            "name": "claim_line_number",
+            "maxLength": null,
+            "x-datatype": "NUMBER",
+            "x-pos": 3
+          },
+          "claim_type": {
+            "type": "string",
+            "description": "Type of claim,e.g. 'MEDICAL', 'DENTAL', 'VISION', 'SHORT TERM DISABILITY' etc.. Determines applicable benefit rules and adjudication logic.",
+            "name": "claim_type",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 4
+          },
+          "member_id": {
+            "type": "string",
+            "description": "Member identification number. Unique per member; used for eligibility verification and claim matching.",
+            "name": "member_id",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 5
+          },
+          "subscriber_id": {
+            "type": "string",
+            "description": "Subscriber ID/SSN. Links dependents to subscriber; sensitive field requiring HIPAA compliance.",
+            "name": "subscriber_id",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 6
+          },
+          "relationship": {
+            "type": "string",
+            "description": "Relationship flag to identify member as Employee, Spouse or Dependent.. Used in coverage hierarchy and benefit determination.",
+            "name": "relationship",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 7
+          },
+          "member_firstname": {
+            "type": "string",
+            "description": "Member's first name. Used for identity matching and correspondence.",
+            "name": "member_firstname",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 8
+          },
+          "member_lastname": {
+            "type": "string",
+            "description": "Member's last name. Often combined with DOB and gender for member matching.",
+            "name": "member_lastname",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 9
+          },
+          "member_gender": {
+            "type": "string",
+            "description": "Member's gender. Standard values: M, F, U; aligns with HL7/FHIR gender codes.",
+            "name": "member_gender",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 10
+          },
+          "member_dob": {
+            "type": "string",
+            "format": "date",
+            "description": "Member's Date of Birth. Used for age-based eligibility rules (e.g., pediatric, Medicare).",
+            "name": "member_dob",
+            "maxLength": null,
+            "x-datatype": "DATE",
+            "x-dateFormat": "YYYY-MM-DD",
+            "x-pos": 11
+          },
+          "address1": {
+            "type": "string",
+            "description": "Member's Primary Address. Required for correspondence and provider network assignment.",
+            "name": "address1",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 12
+          },
+          "address2": {
+            "type": "string",
+            "description": "Member's Secondary Address. Optional; used for mailing or alternate contact.",
+            "name": "address2",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 13
+          },
+          "city": {
+            "type": "string",
+            "description": "Member's City. Supports geographic eligibility and provider matching.",
+            "name": "city",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 14
+          },
+          "state": {
+            "type": "string",
+            "description": "Member's State. Must be 2-character USPS code; important for regulatory compliance.",
+            "name": "state",
+            "maxLength": 2,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 15
+          },
+          "zip": {
+            "type": "string",
+            "description": "Member's Zipcode. Used for regional eligibility, actuarial risk scoring, and provider assignment; must follow USPS formatting.",
+            "name": "zip",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 16
+          },
+          "home_phone": {
+            "type": "string",
+            "description": "Member's Residential phone number. Primary contact; used for outreach and identity verification; stored in (XXX)XXX-XXXX format.",
+            "name": "home_phone",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 17
+          },
+          "work_phone": {
+            "type": "string",
+            "description": "Member's Official phone number. Secondary contact; often used in employer-sponsored plans; same formatting rules as HOME_PHONE.",
+            "name": "work_phone",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 18
+          },
+          "service_date": {
+            "type": "string",
+            "format": "date",
+            "description": "Date from which medical service starts. Start date of medical service; used for adjudication and benefit determination.",
+            "name": "service_date",
+            "maxLength": null,
+            "x-datatype": "DATE",
+            "x-dateFormat": "YYYY-MM-DD",
+            "x-pos": 19
+          },
+          "discharge_date": {
+            "type": "string",
+            "format": "date",
+            "description": "Date from which medical service ends. End date of service; important for inpatient claims and length-of-stay calculations.",
+            "name": "discharge_date",
+            "maxLength": null,
+            "x-datatype": "DATE",
+            "x-dateFormat": "YYYY-MM-DD",
+            "x-pos": 20
+          },
+          "paid_date": {
+            "type": "string",
+            "format": "date",
+            "description": "Date on which claim was paid. Used for financial reconciliation and reporting.",
+            "name": "paid_date",
+            "maxLength": null,
+            "x-datatype": "DATE",
+            "x-dateFormat": "YYYY-MM-DD",
+            "x-pos": 21
+          },
+          "place_of_service": {
+            "type": "string",
+            "description": "Place of service code (HCFA-compatible). HCFA-compatible code (e.g., 11=Office, 21=Inpatient Hospital).",
+            "name": "place_of_service",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 22
+          },
+          "place_of_service_desc": {
+            "type": "string",
+            "description": "Place of service description. Human-readable description of place of service.",
+            "name": "place_of_service_desc",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 23
+          },
+          "specialty_code": {
+            "type": "string",
+            "description": "Specialty code of the provider. Used for reimbursement rules and network validation.",
+            "name": "specialty_code",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 24
+          },
+          "specialty_desc": {
+            "type": "string",
+            "description": "Specialty description of the provider. Human-readable provider specialty (e.g., Cardiology, Pediatrics).",
+            "name": "specialty_desc",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 25
+          },
+          "diagnosis_code": {
+            "type": "string",
+            "description": "Primary/First Diagnosis code. ICD code; critical for medical necessity and reimbursement.",
+            "name": "diagnosis_code",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 26
+          },
+          "diagnosis_desc": {
+            "type": "string",
+            "description": "Primary/First Diagnosis description. Provides clinical context for primary diagnosis.",
+            "name": "diagnosis_desc",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 27
+          },
+          "diagnosis_code2": {
+            "type": "string",
+            "description": "Second diagnosis code. Capture comorbidities and additional conditions.",
+            "name": "diagnosis_code2",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 28
+          },
+          "diagnosis_desc2": {
+            "type": "string",
+            "description": "Second diagnosis description. Provide clinical detail for comorbidities.",
+            "name": "diagnosis_desc2",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 29
+          },
+          "diagnosis_code3": {
+            "type": "string",
+            "description": "Third diagnosis code. Capture comorbidities and additional conditions.",
+            "name": "diagnosis_code3",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 30
+          },
+          "diagnosis_desc3": {
+            "type": "string",
+            "description": "Third diagnosis description. Provide clinical detail for comorbidities.",
+            "name": "diagnosis_desc3",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 31
+          },
+          "diagnosis_code4": {
+            "type": "string",
+            "description": "Fourth diagnosis code. Capture comorbidities and additional conditions.",
+            "name": "diagnosis_code4",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 32
+          },
+          "diagnosis_desc4": {
+            "type": "string",
+            "description": "Fourth diagnosis description. Provide clinical detail for comorbidities.",
+            "name": "diagnosis_desc4",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 33
+          },
+          "diagnosis_code5": {
+            "type": "string",
+            "description": "Fifth diagnosis code. Capture comorbidities and additional conditions.",
+            "name": "diagnosis_code5",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 34
+          },
+          "diagnosis_desc5": {
+            "type": "string",
+            "description": "Fifth diagnosis description. Provide clinical detail for comorbidities.",
+            "name": "diagnosis_desc5",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 35
+          },
+          "diagnosis_code6": {
+            "type": "string",
+            "description": "Sixth diagnosis code. Capture comorbidities and additional conditions.",
+            "name": "diagnosis_code6",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 36
+          },
+          "diagnosis_desc6": {
+            "type": "string",
+            "description": "Sixth diagnosis description. Provide clinical detail for comorbidities.",
+            "name": "diagnosis_desc6",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 37
+          },
+          "diagnosis_code7": {
+            "type": "string",
+            "description": "Seventh diagnosis code. Capture comorbidities and additional conditions.",
+            "name": "diagnosis_code7",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 38
+          },
+          "diagnosis_desc7": {
+            "type": "string",
+            "description": "Seventh diagnosis description. Provide clinical detail for comorbidities.",
+            "name": "diagnosis_desc7",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 39
+          },
+          "diagnosis_code8": {
+            "type": "string",
+            "description": "Eighth diagnosis code. Capture comorbidities and additional conditions.",
+            "name": "diagnosis_code8",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 40
+          },
+          "diagnosis_desc8": {
+            "type": "string",
+            "description": "Eigth diagnosis description. Provide clinical detail for comorbidities.",
+            "name": "diagnosis_desc8",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 41
+          },
+          "diagnosis_code9": {
+            "type": "string",
+            "description": "Ninth diagnosis code. Capture comorbidities and additional conditions.",
+            "name": "diagnosis_code9",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 42
+          },
+          "diagnosis_desc9": {
+            "type": "string",
+            "description": "Ninth diagnosis description. Provide clinical detail for comorbidities.",
+            "name": "diagnosis_desc9",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 43
+          },
+          "diagnosis_code10": {
+            "type": "string",
+            "description": "Tenth diagnosis code. Capture comorbidities and additional conditions.",
+            "name": "diagnosis_code10",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 44
+          },
+          "diagnosis_desc10": {
+            "type": "string",
+            "description": "Tenth diagnosis description. Provide clinical detail for comorbidities.",
+            "name": "diagnosis_desc10",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 45
+          },
+          "procedure_type": {
+            "type": "string",
+            "description": "Procedure type, e.g. 'CPT', 'HCPCS', 'REV', 'ICDOPROC', 'DRG' etc.. Determines coding system used for procedures.",
+            "name": "procedure_type",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 46
+          },
+          "procedure_code": {
+            "type": "string",
+            "description": "Primary procedure code. Used for reimbursement and clinical validation.",
+            "name": "procedure_code",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 47
+          },
+          "procedure_desc": {
+            "type": "string",
+            "description": "Primary procedure description. Provides context for adjudication.",
+            "name": "procedure_desc",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 48
+          },
+          "revenue_code": {
+            "type": "string",
+            "description": "Praimary/First Revenue code. Indicate hospital department or service type; used in UB-04 billing.",
+            "name": "revenue_code",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 49
+          },
+          "revenue_code2": {
+            "type": "string",
+            "description": "Second Revenue code. Indicate hospital department or service type; used in UB-04 billing.",
+            "name": "revenue_code2",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 50
+          },
+          "revenue_code3": {
+            "type": "string",
+            "description": "Third Revenue code. Indicate hospital department or service type; used in UB-04 billing.",
+            "name": "revenue_code3",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 51
+          },
+          "revenue_code4": {
+            "type": "string",
+            "description": "Fourth Revenue code. Indicate hospital department or service type; used in UB-04 billing.",
+            "name": "revenue_code4",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 52
+          },
+          "revenue_code5": {
+            "type": "string",
+            "description": "Fifth Revenue code. Indicate hospital department or service type; used in UB-04 billing.",
+            "name": "revenue_code5",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 53
+          },
+          "drg_code": {
+            "type": "string",
+            "description": "Diagnosis-related group (DRG) codes indicates the diagnostic related group to which a hospital claim belongs for prospective payment purposes. Groups hospital claims for prospective payment.",
+            "name": "drg_code",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 54
+          },
+          "modifier_code": {
+            "type": "string",
+            "description": "Primary/First Procedure modifier code. Provide additional detail about services performed.",
+            "name": "modifier_code",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 55
+          },
+          "modifier_desc": {
+            "type": "string",
+            "description": "Primary/First Procedure modifier description. Provide additional detail about services performed.",
+            "name": "modifier_desc",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 56
+          },
+          "modifier_code2": {
+            "type": "string",
+            "description": "Second Modifier codes. Provide additional detail about services performed.",
+            "name": "modifier_code2",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 57
+          },
+          "modifier_code3": {
+            "type": "string",
+            "description": "Third Modifier codes. Provide additional detail about services performed.",
+            "name": "modifier_code3",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 58
+          },
+          "modifier_code4": {
+            "type": "string",
+            "description": "Fourth Modifier codes. Provide additional detail about services performed.",
+            "name": "modifier_code4",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 59
+          },
+          "cpt4_code1": {
+            "type": "string",
+            "description": "Primary/First CPT code. Used for reimbursement and clinical validation.",
+            "name": "cpt4_code1",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 60
+          },
+          "cpt4_code2": {
+            "type": "string",
+            "description": "Second CPT code. Used for reimbursement and clinical validation.",
+            "name": "cpt4_code2",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 61
+          },
+          "cpt4_code3": {
+            "type": "string",
+            "description": "Third CPT code. Used for reimbursement and clinical validation.",
+            "name": "cpt4_code3",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 62
+          },
+          "hcpcs": {
+            "type": "string",
+            "description": "HCPCS code. Used in outpatient and ancillary claims.",
+            "name": "hcpcs",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 63
+          },
+          "icd_procedure_code1": {
+            "type": "string",
+            "description": "Primary/First ICD proc code. Legacy coding system for inpatient procedures.",
+            "name": "icd_procedure_code1",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 64
+          },
+          "icd_procedure_code2": {
+            "type": "string",
+            "description": "Second ICD proc code. Legacy coding system for inpatient procedures.",
+            "name": "icd_procedure_code2",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 65
+          },
+          "icd_procedure_code3": {
+            "type": "string",
+            "description": "Third ICD proc code. Legacy coding system for inpatient procedures.",
+            "name": "icd_procedure_code3",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 66
+          },
+          "icd_procedure_code4": {
+            "type": "string",
+            "description": "Fourth ICD proc code. Legacy coding system for inpatient procedures.",
+            "name": "icd_procedure_code4",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 67
+          },
+          "icd_procedure_code5": {
+            "type": "string",
+            "description": "Fifth ICD proc code. Legacy coding system for inpatient procedures.",
+            "name": "icd_procedure_code5",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 68
+          },
+          "discharge_status": {
+            "type": "string",
+            "description": "Discharge Status. Patient discharge status (e.g., home, transferred, expired).",
+            "name": "discharge_status",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 69
+          },
+          "type_of_bill": {
+            "type": "string",
+            "description": "Bill Type code. UB-04 bill type code; identifies facility type and bill frequency.",
+            "name": "type_of_bill",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 70
+          },
+          "adjudication_code": {
+            "type": "string",
+            "description": "Status of claim - Paid, Denied or Reversed. Used for financial reconciliation.",
+            "name": "adjudication_code",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 71
+          },
+          "provider_id": {
+            "type": "string",
+            "description": "Provider ID. Internal provider identifier; links claims to provider master.",
+            "name": "provider_id",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 72
+          },
+          "provider_name": {
+            "type": "string",
+            "description": "Provider Name. Used for reporting and correspondence.",
+            "name": "provider_name",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 73
+          },
+          "provider_npi": {
+            "type": "string",
+            "description": "Provider NPI. National Provider Identifier; required for HIPAA compliance.",
+            "name": "provider_npi",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 74
+          },
+          "provider_zip": {
+            "type": "string",
+            "description": "Provider ZIP code. Used for geographic network validation.",
+            "name": "provider_zip",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 75
+          },
+          "network_id": {
+            "type": "string",
+            "description": "Network ID. Identifier for provider network.",
+            "name": "network_id",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 76
+          },
+          "network_name": {
+            "type": "string",
+            "description": "Network Name. Provides context for adjudication.",
+            "name": "network_name",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 77
+          },
+          "in_network": {
+            "type": "string",
+            "description": "Participating (IN)/Non-participating (OUT) network. Impacts reimbursement rates.",
+            "name": "in_network",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 78
+          },
+          "service_units": {
+            "type": "number",
+            "description": "Number of units associated with the claim. Units billed (e.g., visits, procedures).",
+            "name": "service_units",
+            "maxLength": null,
+            "x-datatype": "NUMBER",
+            "x-pos": 79
+          },
+          "paid_amount": {
+            "type": "number",
+            "description": "Total Paid amount. Total amount paid by payer.",
+            "name": "paid_amount",
+            "maxLength": null,
+            "x-datatype": "DECIMAL(12,2)",
+            "x-pos": 80
+          },
+          "billed_amount": {
+            "type": "number",
+            "description": "Total billed amount. Total billed by provider.",
+            "name": "billed_amount",
+            "maxLength": null,
+            "x-datatype": "DECIMAL(12,2)",
+            "x-pos": 81
+          },
+          "allowed_amount": {
+            "type": "number",
+            "description": "Total allowed amount. Amount allowed by payer; basis for reimbursement.",
+            "name": "allowed_amount",
+            "maxLength": null,
+            "x-datatype": "DECIMAL(12,2)",
+            "x-pos": 82
+          },
+          "ppo_saving_amount": {
+            "type": "number",
+            "description": "Saving Amount from PPO network. Savings from PPO network discounts.",
+            "name": "ppo_saving_amount",
+            "maxLength": null,
+            "x-datatype": "DECIMAL(12,2)",
+            "x-pos": 83
+          },
+          "employee_paid_amount": {
+            "type": "number",
+            "description": "Amount paid by employee. Includes copays and coinsurance.",
+            "name": "employee_paid_amount",
+            "maxLength": null,
+            "x-datatype": "DECIMAL(12,2)",
+            "x-pos": 84
+          },
+          "coinsurance_amount": {
+            "type": "number",
+            "description": "Coinsurance amount. Member’s share of cost.",
+            "name": "coinsurance_amount",
+            "maxLength": null,
+            "x-datatype": "DECIMAL(12,2)",
+            "x-pos": 85
+          },
+          "copay_amount": {
+            "type": "number",
+            "description": "Copay amount. Fixed member payment.",
+            "name": "copay_amount",
+            "maxLength": null,
+            "x-datatype": "DECIMAL(12,2)",
+            "x-pos": 86
+          },
+          "deductible_amount": {
+            "type": "number",
+            "description": "Deductible amount. Member’s responsibility before coverage applies.",
+            "name": "deductible_amount",
+            "maxLength": null,
+            "x-datatype": "DECIMAL(12,2)",
+            "x-pos": 87
+          },
+          "not_allowed_amount": {
+            "type": "number",
+            "description": "Not allowed amount. Amount not allowed by payer.",
+            "name": "not_allowed_amount",
+            "maxLength": null,
+            "x-datatype": "DECIMAL(12,2)",
+            "x-pos": 88
+          },
+          "cob_amount": {
+            "type": "number",
+            "description": "Coordination of Benefits amount. Used when multiple payers are involved.",
+            "name": "cob_amount",
+            "maxLength": null,
+            "x-datatype": "DECIMAL(12,2)",
+            "x-pos": 89
+          },
+          "sic_code": {
+            "type": "string",
+            "description": "Standard Industrial Classification (SIC) code of Industry. Numeric code identifying employer industry; e.g., 8011=Offices of Doctors of Medicine.",
+            "name": "sic_code",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 90
+          },
+          "sic_desc": {
+            "type": "string",
+            "description": "Standard Industrial Classification (SIC) description of Industry. Human-readable description of SIC code; e.g., “General Medical & Surgical Hospitals.”",
+            "name": "sic_desc",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 91
+          },
+          "plan_name": {
+            "type": "string",
+            "description": "Name of the plan. Example: “HMO Gold Plan”; used for benefit determination.",
+            "name": "plan_name",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 92
+          },
+          "population_type": {
+            "type": "string",
+            "description": "Population Type - Commercial, Medicare, Medicaid. Determines regulatory rules and reporting.",
+            "name": "population_type",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 93
+          },
+          "referring_provider_id": {
+            "type": "string",
+            "description": "Referring Provider ID. Identifies provider who referred patient.",
+            "name": "referring_provider_id",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 94
+          },
+          "referring_provider_name": {
+            "type": "string",
+            "description": "Referring Provider Name. Identifies provider who referred patient.",
+            "name": "referring_provider_name",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 95
+          },
+          "billing_provider_id": {
+            "type": "string",
+            "description": "Billing Provider ID. Identifies provider who billed claim.",
+            "name": "billing_provider_id",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 96
+          },
+          "billing_provider_name": {
+            "type": "string",
+            "description": "Billing Provider Name. Identifies provider who billed claim.",
+            "name": "billing_provider_name",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 97
+          },
+          "servicing_provider_id": {
+            "type": "string",
+            "description": "Servicing Provider ID. Identifies provider who performed service.",
+            "name": "servicing_provider_id",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 98
+          },
+          "servicing_provider_name": {
+            "type": "string",
+            "description": "Servicing Provider Name. Identifies provider who performed service.",
+            "name": "servicing_provider_name",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 99
+          },
+          "attending_provider_id": {
+            "type": "string",
+            "description": "Attending Provider ID. Identifies attending provider for inpatient claims.",
+            "name": "attending_provider_id",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 100
+          },
+          "attending_provider_name": {
+            "type": "string",
+            "description": "Attending Provider Name. Identifies attending provider for inpatient claims.",
+            "name": "attending_provider_name",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 101
+          },
+          "operating_provider_id": {
+            "type": "string",
+            "description": "Operating Provider ID. Identifies operating provider for surgical claims.",
+            "name": "operating_provider_id",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 102
+          },
+          "operating_provider_name": {
+            "type": "string",
+            "description": "Operating Provider Name. Identifies operating provider for surgical claims.",
+            "name": "operating_provider_name",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 103
+          },
+          "received_date": {
+            "type": "string",
+            "format": "date",
+            "description": "Source file received date. Used for audit trails.",
+            "name": "received_date",
+            "maxLength": null,
+            "x-datatype": "DATE",
+            "x-dateFormat": "YYYY-MM-DD",
+            "x-pos": 104
+          },
+          "file_load_date": {
+            "type": "string",
+            "format": "date",
+            "description": "Date and time the file was loaded in the system. Useful for audit trails and ETL processing.",
+            "name": "file_load_date",
+            "maxLength": null,
+            "x-datatype": "DATE",
+            "x-dateFormat": "YYYY-MM-DD",
+            "x-pos": 105
+          },
+          "file_name": {
+            "type": "string",
+            "description": "Source file name. Helps trace back to original feed.",
+            "name": "file_name",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 106
+          },
+          "client_defined_1": {
+            "type": "string",
+            "description": "Placeholder for User Defined Field. Custom attributes (e.g., employer group, wellness program flags).",
+            "name": "client_defined_1",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 107
+          },
+          "client_defined_2": {
+            "type": "string",
+            "description": "Placeholder for User Defined Field. Custom attributes (e.g., employer group, wellness program flags).",
+            "name": "client_defined_2",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 108
+          },
+          "client_defined_3": {
+            "type": "string",
+            "description": "Placeholder for User Defined Field. Custom attributes (e.g., employer group, wellness program flags).",
+            "name": "client_defined_3",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 109
+          },
+          "client_defined_4": {
+            "type": "string",
+            "description": "Placeholder for User Defined Field. Custom attributes (e.g., employer group, wellness program flags).",
+            "name": "client_defined_4",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 110
+          },
+          "client_defined_5": {
+            "type": "string",
+            "description": "Placeholder for User Defined Field. Custom attributes (e.g., employer group, wellness program flags).",
+            "name": "client_defined_5",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 111
+          },
+          "client_defined_6": {
+            "type": "string",
+            "description": "Placeholder for User Defined Field. Custom attributes (e.g., employer group, wellness program flags).",
+            "name": "client_defined_6",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 112
+          },
+          "client_defined_7": {
+            "type": "string",
+            "description": "Placeholder for User Defined Field. Custom attributes (e.g., employer group, wellness program flags).",
+            "name": "client_defined_7",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 113
+          },
+          "client_defined_8": {
+            "type": "string",
+            "description": "Placeholder for User Defined Field. Custom attributes (e.g., employer group, wellness program flags).",
+            "name": "client_defined_8",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 114
+          },
+          "client_defined_9": {
+            "type": "string",
+            "description": "Placeholder for User Defined Field. Custom attributes (e.g., employer group, wellness program flags).",
+            "name": "client_defined_9",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 115
+          },
+          "client_defined_10": {
+            "type": "string",
+            "description": "Placeholder for User Defined Field. Custom attributes (e.g., employer group, wellness program flags).",
+            "name": "client_defined_10",
+            "maxLength": null,
+            "x-datatype": "VARCHAR2",
+            "x-pos": 116
+          }
+        }
+      }
+    }
+  ],
+  "reference_datasets": [],
+  "other_information": []
+}

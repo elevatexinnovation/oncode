@@ -1,0 +1,113 @@
+{
+  "transformation": [
+    {
+      "$addFields": {
+        "_source_system_stg": {"$trim": {"input": "$TPA_FEED_SRC"}},
+        "_claim_number_stg": {"$trim": {"input": "$TPA_CLM_ID"}},
+        "_claim_number_alt_stg": {"$trim": {"input": "$TPA_EXT_CLM_NUM"}},
+        "_member_id_stg": {"$trim": {"input": "$TPA_MEMBER_ID"}},
+        "_member_lastname_stg": {"$trim": {"input": "$TPA_ENR_LAST_NM"}},
+        "_member_firstname_stg": {"$trim": {"input": "$TPA_ENR_FIRST_NM"}},
+        "_member_dob_stg": {"$trim": {"input": "$TPA_DOB_DT"}},
+        "_gender_stg": {"$trim": {"input": "$TPA_GENDER"}},
+        "_relationship_stg": {"$trim": {"input": "$TPA_REL_CD"}},
+        "_billed_stg": {"$toDouble": "$TPA_SUBMITTED_AMT"},
+        "_allowed_stg": {"$toDouble": "$TPA_ALLOW_AMT"},
+        "_paid_stg": {"$toDouble": "$TPA_PAID_AMT"},
+        "_copay_stg": {"$toDouble": "$TPA_COPAY_AMT"},
+        "_coins_stg": {"$toDouble": "$TPA_COINS_AMT"},
+        "_deduct_stg": {"$toDouble": "$TPA_DEDUCT_AMT"},
+        "_cob_stg": {"$toDouble": "$TPA_COB_AMT"},
+        "_service_date_stg": {"$trim": {"input": "$TPA_SERVICE_DATE"}},
+        "_from_date_stg": {"$trim": {"input": "$TPA_FROM_DATE"}},
+        "_to_date_stg": {"$trim": {"input": "$TPA_THRU_DATE"}},
+        "_paid_date_stg": {"$trim": {"input": "$TPA_PAID_DT"}},
+        "_received_date_stg": {"$trim": {"input": "$TPA_RECV_DT"}},
+        "_pos_code_stg": {"$trim": {"input": "$TPA_POS_CD"}},
+        "_pos_desc_stg": {"$trim": {"input": "$TPA_POS_DESC"}},
+        "_drg_code_stg": {"$trim": {"input": "$TPA_DRG_CD"}},
+        "_claim_type_stg": {"$trim": {"input": "$TPA_CLM_TYPE_CD"}},
+        "_type_of_bill_stg": {"$trim": {"input": "$TPA_TOB_CD"}},
+        "_billing_npi_stg": {"$trim": {"input": "$TPA_BILL_NPI"}},
+        "_billing_name_stg": {"$trim": {"input": {"$ifNull": ["$TPA_BILL_ORG_NM", "$TPA_PROV_DISP_NM"]}}},
+        "_diagnosis_code_1_stg": {"$trim": {"input": "$TPA_DX_PRIN_CD"}},
+        "_diagnosis_code_2_stg": {"$trim": {"input": "$TPA_DX_CD_2"}},
+        "_diagnosis_code_3_stg": {"$trim": {"input": "$TPA_DX_CD_3"}},
+        "_diagnosis_code_4_stg": {"$trim": {"input": "$TPA_DX_CD_4"}},
+        "_diagnosis_code_5_stg": {"$trim": {"input": "$TPA_DX_CD_5"}},
+        "_diagnosis_code_6_stg": {"$trim": {"input": "$TPA_DX_CD_6"}},
+        "_diagnosis_code_7_stg": {"$trim": {"input": "$TPA_DX_CD_7"}},
+        "_diagnosis_code_8_stg": {"$trim": {"input": "$TPA_DX_CD_8"}},
+        "_diagnosis_code_9_stg": {"$trim": {"input": "$TPA_DX_CD_9"}},
+        "_diagnosis_code_10_stg": {"$trim": {"input": "$TPA_DX_CD_10"}},
+        "_procedure_code_1_stg": {"$trim": {"input": "$TPA_PROC_CD_1"}},
+        "_procedure_code_2_stg": {"$trim": {"input": "$TPA_PROC_CD_2"}},
+        "_procedure_code_3_stg": {"$trim": {"input": "$TPA_PROC_CD_3"}},
+        "_provider_npi_stg": {"$trim": {"input": "$TPA_NPI_REGISTRY_VAL"}},
+        "_provider_name_stg": {"$trim": {"input": "$TPA_PROV_DISP_NM"}},
+        "_provider_zip_stg": {"$trim": {"input": "$TPA_PROV_ZIP"}},
+        "_specialty_code_stg": {"$trim": {"input": "$TPA_PROV_SPEC_CD"}},
+        "_subscriber_id_stg": {"$trim": {"input": "$TPA_SSN"}},
+        "_plan_name_stg": {"$trim": {"input": "$TPA_PLAN_NAME"}},
+        "_network_id_stg": {"$trim": {"input": "$TPA_NETWORK_ID"}},
+        "_claim_number_obj_stg": {"$cond": {
+          "if": {"$ne": [{"$trim": {"input": {"$toString": {"$ifNull": ["$_claim_number_stg", ""]}}}}, ""]},
+          "then": "$_claim_number_stg",
+          "else": {"$cond": {
+            "if": {"$ne": [{"$trim": {"input": {"$toString": {"$ifNull": ["$_claim_number_alt_stg", ""]}}}}, ""]},
+            "then": "$_claim_number_alt_stg",
+            "else": "$$REMOVE"
+          }}
+        }}
+      }
+    },
+    {
+      "$addFields": {
+        "_member_name_stg": {"$trim": {"input": {"$concat": [
+          {"$ifNull": ["$_member_firstname_stg", ""]},
+          " ",
+          {"$ifNull": ["$_member_lastname_stg", ""]}
+        ]}}},
+        "_service_date_final_stg": {"$ifNull": ["$_service_date_stg", "$_from_date_stg"]},
+        "_diagnosis_codes_stg": {"$filter": {
+          "input": [
+            {"code": "$_diagnosis_code_1_stg", "rank": 1},
+            {"code": "$_diagnosis_code_2_stg", "rank": 2},
+            {"code": "$_diagnosis_code_3_stg", "rank": 3},
+            {"code": "$_diagnosis_code_4_stg", "rank": 4},
+            {"code": "$_diagnosis_code_5_stg", "rank": 5},
+            {"code": "$_diagnosis_code_6_stg", "rank": 6},
+            {"code": "$_diagnosis_code_7_stg", "rank": 7},
+            {"code": "$_diagnosis_code_8_stg", "rank": 8},
+            {"code": "$_diagnosis_code_9_stg", "rank": 9},
+            {"code": "$_diagnosis_code_10_stg", "rank": 10}
+          ],
+          "as": "dx",
+          "cond": {"$ne": [{"$trim": {"input": {"$toString": {"$ifNull": ["$$dx.code", ""]}}}}, ""]}
+        }},
+        "_procedure_codes_stg": {"$filter": {
+          "input": [
+            {"code": "$_procedure_code_1_stg", "rank": 1},
+            {"code": "$_procedure_code_2_stg", "rank": 2},
+            {"code": "$_procedure_code_3_stg", "rank": 3}
+          ],
+          "as": "proc",
+          "cond": {"$ne": [{"$trim": {"input": {"$toString": {"$ifNull": ["$$proc.code", ""]}}}}, ""]}
+        }}
+      }
+    }
+  ],
+  "reasoning": {
+    "Q1_filter": "NO — no query filter specified; all records included",
+    "Q2_join": "NO — single source collection (TPA_Claims_Feed_ClaimsPro_v5); no external lookups",
+    "Q3_array": "NO — source is flat; arrays constructed in $addFields for diagnosis/procedure fanout",
+    "Q4_aggregation": "NO — no grouping or summarization; row-per-claim output",
+    "Q5_facet": "NO — single result set",
+    "Q6_addFields": "YES — 3 stages (L0: raw field extraction + type coercion, L1: field construction + array building, L2: diagnosis/procedure code arrays)",
+    "Q7_sort_limit": "NO — no ordering specified",
+    "Q8_persist": "NO — output returned without explicit persistence",
+    "stages_used": ["$addFields", "$addFields", "$addFields", "$project"]
+  },
+  "status": "json_transformation_complete",
+  "error": null
+}

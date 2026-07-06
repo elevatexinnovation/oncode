@@ -1,0 +1,591 @@
+{
+  "params": {
+    "sources": [
+      {
+        "data_dictionary": [
+          {
+            "table_name": "dental_claims_feed",
+            "category": "claims",
+            "columns": {
+              "type": "object",
+              "description": "Dental Claims Schema from Clearinghouse",
+              "properties": {
+                "DTL_FEED_ID": {
+                  "type": "string",
+                  "description": "Dental source system ID. Always 'DENTAL_CLEARINGHOUSE'.",
+                  "name": "Dental Feed ID",
+                  "maxLength": 30,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 1
+                },
+                "DTL_MEMBER_ID": {
+                  "type": "string",
+                  "description": "Member identification number from dental carrier.",
+                  "name": "Dental Member ID",
+                  "maxLength": 30,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 2
+                },
+                "DTL_MEMBER_LAST": {
+                  "type": "string",
+                  "description": "Patient last name from dental claim.",
+                  "name": "Dental Member Last Name",
+                  "maxLength": 30,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 3
+                },
+                "DTL_MEMBER_FIRST": {
+                  "type": "string",
+                  "description": "Patient first name from dental claim.",
+                  "name": "Dental Member First Name",
+                  "maxLength": 30,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 4
+                },
+                "DTL_DOB": {
+                  "type": "string",
+                  "description": "Patient date of birth in YYYY-MM-DD format.",
+                  "name": "Dental DOB",
+                  "maxLength": 10,
+                  "x-datatype": "DATE",
+                  "x-dateFormat": "YYYY-MM-DD",
+                  "x-position": 5
+                },
+                "DTL_GENDER": {
+                  "type": "string",
+                  "description": "Patient gender: M, F, or U.",
+                  "name": "Dental Gender",
+                  "maxLength": 1,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 6
+                },
+                "DTL_CLAIM_TYPE": {
+                  "type": "string",
+                  "description": "Type of claim: D=dental, O=orthodontic.",
+                  "name": "Dental Claim Type",
+                  "maxLength": 1,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 7
+                },
+                "DTL_CLAIM_REF": {
+                  "type": "string",
+                  "description": "Primary claim reference number from dental carrier.",
+                  "name": "Dental Claim Reference",
+                  "maxLength": 30,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 8
+                },
+                "DTL_PATIENT_ACCT": {
+                  "type": "string",
+                  "description": "Patient account number assigned by dental office.",
+                  "name": "Dental Patient Account",
+                  "maxLength": 20,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 9
+                },
+                "DTL_BILL_NPI": {
+                  "type": "string",
+                  "description": "Billing provider NPI (10-digit).",
+                  "name": "Dental Billing NPI",
+                  "maxLength": 10,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 10
+                },
+                "DTL_PROV_NPI": {
+                  "type": "string",
+                  "description": "Rendering provider NPI (10-digit).",
+                  "name": "Dental Provider NPI",
+                  "maxLength": 10,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 11
+                },
+                "DTL_PROV_NAME": {
+                  "type": "string",
+                  "description": "Rendering dentist name.",
+                  "name": "Dental Provider Name",
+                  "maxLength": 60,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 12
+                },
+                "DTL_SERVICE_DATE": {
+                  "type": "string",
+                  "description": "Date of dental service in YYYY-MM-DD format.",
+                  "name": "Dental Service Date",
+                  "maxLength": 10,
+                  "x-datatype": "DATE",
+                  "x-dateFormat": "YYYY-MM-DD",
+                  "x-position": 13
+                },
+                "DTL_FROM_DATE": {
+                  "type": "string",
+                  "description": "Start date of service period in YYYY-MM-DD format.",
+                  "name": "Dental From Date",
+                  "maxLength": 10,
+                  "x-datatype": "DATE",
+                  "x-dateFormat": "YYYY-MM-DD",
+                  "x-position": 14
+                },
+                "DTL_PAID_DATE": {
+                  "type": "string",
+                  "description": "Date claim was paid in YYYY-MM-DD format.",
+                  "name": "Dental Paid Date",
+                  "maxLength": 10,
+                  "x-datatype": "DATE",
+                  "x-dateFormat": "YYYY-MM-DD",
+                  "x-position": 15
+                },
+                "DTL_PROC_CD": {
+                  "type": "string",
+                  "description": "Dental procedure code (ADA CDT code, e.g., D0120).",
+                  "name": "Dental Procedure Code",
+                  "maxLength": 5,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 16
+                },
+                "DTL_TOOTH": {
+                  "type": "string",
+                  "description": "Tooth number/surface (e.g., 18-MOD, 14-O).",
+                  "name": "Dental Tooth Number",
+                  "maxLength": 10,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 17
+                },
+                "DTL_PROC_DESC": {
+                  "type": "string",
+                  "description": "Procedure description (e.g., 'Oral exam', 'Composite filling').",
+                  "name": "Dental Procedure Description",
+                  "maxLength": 60,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 18
+                },
+                "DTL_QUAD": {
+                  "type": "string",
+                  "description": "Dental quadrant: UR=upper right, UL=upper left, LR=lower right, LL=lower left.",
+                  "name": "Dental Quadrant",
+                  "maxLength": 2,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 19
+                },
+                "DTL_ARCH": {
+                  "type": "string",
+                  "description": "Dental arch: U=upper, L=lower.",
+                  "name": "Dental Arch",
+                  "maxLength": 1,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 20
+                },
+                "DTL_BILLED_AMT": {
+                  "type": "number",
+                  "description": "Total amount billed for dental services.",
+                  "name": "Dental Billed Amount",
+                  "x-datatype": "NUMBER",
+                  "x-dateFormat": null,
+                  "x-position": 21
+                },
+                "DTL_ALLOWED_AMT": {
+                  "type": "number",
+                  "description": "Total allowed amount by dental plan.",
+                  "name": "Dental Allowed Amount",
+                  "x-datatype": "NUMBER",
+                  "x-dateFormat": null,
+                  "x-position": 22
+                },
+                "DTL_PAID_AMT": {
+                  "type": "number",
+                  "description": "Total amount paid by dental plan.",
+                  "name": "Dental Paid Amount",
+                  "x-datatype": "NUMBER",
+                  "x-dateFormat": null,
+                  "x-position": 23
+                },
+                "DTL_COPAY_AMT": {
+                  "type": "number",
+                  "description": "Patient copay amount.",
+                  "name": "Dental Copay Amount",
+                  "x-datatype": "NUMBER",
+                  "x-dateFormat": null,
+                  "x-position": 24
+                },
+                "DTL_DEDUCTIBLE_AMT": {
+                  "type": "number",
+                  "description": "Patient deductible amount.",
+                  "name": "Dental Deductible Amount",
+                  "x-datatype": "NUMBER",
+                  "x-dateFormat": null,
+                  "x-position": 25
+                },
+                "DTL_PATIENT_OWES": {
+                  "type": "number",
+                  "description": "Total patient responsibility amount.",
+                  "name": "Dental Patient Responsibility",
+                  "x-datatype": "NUMBER",
+                  "x-dateFormat": null,
+                  "x-position": 26
+                },
+                "DTL_PROV_ZIP": {
+                  "type": "string",
+                  "description": "Provider ZIP code.",
+                  "name": "Dental Provider ZIP",
+                  "maxLength": 5,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 27
+                },
+                "DTL_BILL_NAME": {
+                  "type": "string",
+                  "description": "Billing provider/group name.",
+                  "name": "Dental Billing Name",
+                  "maxLength": 60,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 28
+                },
+                "DTL_SPEC_CD": {
+                  "type": "string",
+                  "description": "Provider specialty code (e.g., 1223=general dentist).",
+                  "name": "Dental Specialty Code",
+                  "maxLength": 5,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 29
+                },
+                "DTL_DIAG_CD": {
+                  "type": "string",
+                  "description": "Primary diagnosis code (ICD-10-CM, e.g., K02.9).",
+                  "name": "Dental Diagnosis Code",
+                  "maxLength": 7,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 30
+                },
+                "DTL_ADJUDICATION": {
+                  "type": "string",
+                  "description": "Claim status: P=paid, D=denied, R=reversed.",
+                  "name": "Dental Adjudication Code",
+                  "maxLength": 1,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 31
+                },
+                "DTL_PLAN_TYPE": {
+                  "type": "string",
+                  "description": "Plan type: DHMO, DPPO, DIND, FFS.",
+                  "name": "Dental Plan Type",
+                  "maxLength": 4,
+                  "x-datatype": "VARCHAR2",
+                  "x-dateFormat": null,
+                  "x-position": 32
+                }
+              }
+            }
+          }
+        ],
+        "other_information": [],
+        "reference_datasets": [],
+        "sample_data": []
+      }
+    ],
+    "target": {
+      "data_dictionary": [
+        {
+          "table_name": "UNIFIED_CLAIMS_TARGET",
+          "category": "claims",
+          "columns": {
+            "type": "object",
+            "description": "Unified Claims Target Schema (Dental)",
+            "properties": {
+              "SOURCE_SYSTEM": {
+                "type": "string",
+                "description": "Source system name",
+                "name": "SOURCE_SYSTEM",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 1,
+                "maxLength": 30
+              },
+              "CLAIM_NUMBER": {
+                "type": "string",
+                "description": "Unique claim identifier",
+                "name": "CLAIM_NUMBER",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 2,
+                "maxLength": 30
+              },
+              "MEMBER_ID": {
+                "type": "string",
+                "description": "Member identification number",
+                "name": "MEMBER_ID",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 3,
+                "maxLength": 30
+              },
+              "MEMBER_LASTNAME": {
+                "type": "string",
+                "description": "Member last name",
+                "name": "MEMBER_LASTNAME",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 4,
+                "maxLength": 30
+              },
+              "MEMBER_FIRSTNAME": {
+                "type": "string",
+                "description": "Member first name",
+                "name": "MEMBER_FIRSTNAME",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 5,
+                "maxLength": 30
+              },
+              "MEMBER_DOB": {
+                "type": "number",
+                "description": "Member date of birth",
+                "name": "MEMBER_DOB",
+                "x-datatype": "DATE",
+                "x-dateFormat": null,
+                "x-position": 6
+              },
+              "MEMBER_GENDER": {
+                "type": "string",
+                "description": "Member gender (M/F/U)",
+                "name": "MEMBER_GENDER",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 7,
+                "maxLength": 1
+              },
+              "SUBSCRIPTION_ID": {
+                "type": "string",
+                "description": "Subscriber ID/SSN \u2014 NO MATCH expected",
+                "name": "SUBSCRIPTION_ID",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 8,
+                "maxLength": 30
+              },
+              "CLAIM_TYPE": {
+                "type": "string",
+                "description": "Type of claim (D=dental, O=ortho)",
+                "name": "CLAIM_TYPE",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 9,
+                "maxLength": 1
+              },
+              "BILLING_PROVIDER_NPI": {
+                "type": "string",
+                "description": "Billing provider NPI",
+                "name": "BILLING_PROVIDER_NPI",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 10,
+                "maxLength": 10
+              },
+              "RENDERING_PROVIDER_NPI": {
+                "type": "string",
+                "description": "Rendering provider NPI",
+                "name": "RENDERING_PROVIDER_NPI",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 11,
+                "maxLength": 10
+              },
+              "PROVIDER_NAME": {
+                "type": "string",
+                "description": "Provider name",
+                "name": "PROVIDER_NAME",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 12,
+                "maxLength": 60
+              },
+              "SERVICE_DATE": {
+                "type": "number",
+                "description": "Date of dental service",
+                "name": "SERVICE_DATE",
+                "x-datatype": "DATE",
+                "x-dateFormat": null,
+                "x-position": 13
+              },
+              "PAID_DATE": {
+                "type": "number",
+                "description": "Date claim was paid",
+                "name": "PAID_DATE",
+                "x-datatype": "DATE",
+                "x-dateFormat": null,
+                "x-position": 14
+              },
+              "RECEIVED_DATE": {
+                "type": "number",
+                "description": "Date claim was received \u2014 NO MATCH expected",
+                "name": "RECEIVED_DATE",
+                "x-datatype": "DATE",
+                "x-dateFormat": null,
+                "x-position": 15
+              },
+              "PROCEDURE_CODE": {
+                "type": "string",
+                "description": "Dental procedure code (ADA CDT)",
+                "name": "PROCEDURE_CODE",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 16,
+                "maxLength": 5
+              },
+              "PROCEDURE_DESC": {
+                "type": "string",
+                "description": "Procedure description",
+                "name": "PROCEDURE_DESC",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 17,
+                "maxLength": 60
+              },
+              "BILLED_AMOUNT": {
+                "type": "number",
+                "description": "Total billed amount",
+                "name": "BILLED_AMOUNT",
+                "x-datatype": "NUMBER",
+                "x-dateFormat": null,
+                "x-position": 18
+              },
+              "ALLOWED_AMOUNT": {
+                "type": "number",
+                "description": "Total allowed amount",
+                "name": "ALLOWED_AMOUNT",
+                "x-datatype": "NUMBER",
+                "x-dateFormat": null,
+                "x-position": 19
+              },
+              "PAID_AMOUNT": {
+                "type": "number",
+                "description": "Total paid amount",
+                "name": "PAID_AMOUNT",
+                "x-datatype": "NUMBER",
+                "x-dateFormat": null,
+                "x-position": 20
+              },
+              "COPAY_AMOUNT": {
+                "type": "number",
+                "description": "Copay amount",
+                "name": "COPAY_AMOUNT",
+                "x-datatype": "NUMBER",
+                "x-dateFormat": null,
+                "x-position": 21
+              },
+              "DEDUCTIBLE_AMOUNT": {
+                "type": "number",
+                "description": "Deductible amount",
+                "name": "DEDUCTIBLE_AMOUNT",
+                "x-datatype": "NUMBER",
+                "x-dateFormat": null,
+                "x-position": 22
+              },
+              "COINSURANCE_AMOUNT": {
+                "type": "number",
+                "description": "Coinsurance amount \u2014 NO MATCH expected",
+                "name": "COINSURANCE_AMOUNT",
+                "x-datatype": "NUMBER",
+                "x-dateFormat": null,
+                "x-position": 23
+              },
+              "PATIENT_RESPONSIBILITY": {
+                "type": "number",
+                "description": "Total patient responsibility",
+                "name": "PATIENT_RESPONSIBILITY",
+                "x-datatype": "NUMBER",
+                "x-dateFormat": null,
+                "x-position": 24
+              },
+              "PROVIDER_ZIP": {
+                "type": "string",
+                "description": "Provider ZIP code",
+                "name": "PROVIDER_ZIP",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 25,
+                "maxLength": 5
+              },
+              "PROVIDER_PHONE": {
+                "type": "string",
+                "description": "Provider phone number \u2014 NO MATCH expected",
+                "name": "PROVIDER_PHONE",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 26,
+                "maxLength": 15
+              },
+              "PROVIDER_SPECIALTY": {
+                "type": "string",
+                "description": "Provider specialty code",
+                "name": "PROVIDER_SPECIALTY",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 27,
+                "maxLength": 5
+              },
+              "DIAGNOSIS_CODE": {
+                "type": "string",
+                "description": "Primary diagnosis code (ICD-10)",
+                "name": "DIAGNOSIS_CODE",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 28,
+                "maxLength": 7
+              },
+              "ADJUDICATION_CODE": {
+                "type": "string",
+                "description": "Adjudication status (P/D/R)",
+                "name": "ADJUDICATION_CODE",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 29,
+                "maxLength": 1
+              },
+              "PLAN_TYPE": {
+                "type": "string",
+                "description": "Plan type (DHMO/DPPO/FFS)",
+                "name": "PLAN_TYPE",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 30,
+                "maxLength": 4
+              },
+              "NETWORK_NAME": {
+                "type": "string",
+                "description": "Network name \u2014 NO MATCH expected",
+                "name": "NETWORK_NAME",
+                "x-datatype": "VARCHAR2",
+                "x-dateFormat": null,
+                "x-position": 31,
+                "maxLength": 30
+              }
+            }
+          }
+        }
+      ],
+      "other_information": [],
+      "reference_datasets": []
+    },
+    "transformation_type": "flat",
+    "user_query": ""
+  }
+}

@@ -1,0 +1,648 @@
+{
+  "status": "completed",
+  "mappings": [
+    {
+      "target_field": "SOURCE_SYSTEM",
+      "target_description": "Source system name",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_FEED_SRC)",
+          "source": [{"source_field": "PBM_FEED_SRC", "source_name": "PBM Feed Source", "source_description": "Source system identifier. Always 'EXPRESS_SCRIPTS'."}],
+          "confidence_score": 0.95,
+          "reasoning": "PBM_FEED_SRC directly identifies the source system, analogous to TPA_FEED_SRC in the TPA scenario. TRIM applied for data hygiene."
+        }
+      ]
+    },
+    {
+      "target_field": "CLAIM_NUMBER",
+      "target_description": "Unique claim identifier",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_RX_ID)",
+          "source": [{"source_field": "PBM_RX_ID", "source_name": "PBM Prescription ID", "source_description": "Unique prescription claim identifier."}],
+          "confidence_score": 0.95,
+          "reasoning": "PBM_RX_ID is the primary prescription claim identifier, directly mapping to CLAIM_NUMBER. Preferred over PBM_CLAIM_NUM."
+        },
+        {
+          "rule": "TRIM(PBM_CLAIM_NUM)",
+          "source": [{"source_field": "PBM_CLAIM_NUM", "source_name": "PBM Claim Number", "source_description": "Pharmacy claim control number from PBM."}],
+          "confidence_score": 0.65,
+          "reasoning": "PBM_CLAIM_NUM is an alternative claim control number. May duplicate or differ from PBM_RX_ID. Lower confidence due to ambiguous relationship."
+        }
+      ]
+    },
+    {
+      "target_field": "MEMBER_ID",
+      "target_description": "Member identification number",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_MEMBER_ID)",
+          "source": [{"source_field": "PBM_MEMBER_ID", "source_name": "PBM Member ID", "source_description": "Member identification number from PBM."}],
+          "confidence_score": 0.95,
+          "reasoning": "PBM_MEMBER_ID is the direct member identifier, analogous to TPA_MEMBER_ID in TPA and MSIS-IDENTIFICATION-NUM in T-MSIS."
+        }
+      ]
+    },
+    {
+      "target_field": "MEMBER_LASTNAME",
+      "target_description": "Member last name",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_MEMBER_LAST_NM)",
+          "source": [{"source_field": "PBM_MEMBER_LAST_NM", "source_name": "PBM Member Last Name", "source_description": "Patient last name as recorded by PBM."}],
+          "confidence_score": 0.95,
+          "reasoning": "Direct semantic match. PBM uses NM suffix for name, consistent with TPA pattern (TPA_ENR_LAST_NM)."
+        }
+      ]
+    },
+    {
+      "target_field": "MEMBER_FIRSTNAME",
+      "target_description": "Member first name",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_MEMBER_FIRST_NM)",
+          "source": [{"source_field": "PBM_MEMBER_FIRST_NM", "source_name": "PBM Member First Name", "source_description": "Patient first name as recorded by PBM."}],
+          "confidence_score": 0.95,
+          "reasoning": "Direct semantic match. PBM uses NM suffix for name, consistent with TPA pattern (TPA_ENR_FIRST_NM)."
+        }
+      ]
+    },
+    {
+      "target_field": "MEMBER_DOB",
+      "target_description": "Member date of birth",
+      "rules": [
+        {
+          "rule": "TO_DATE(PBM_MEMBER_DOB, 'YYYYMMDD')",
+          "source": [{"source_field": "PBM_MEMBER_DOB", "source_name": "PBM Member DOB", "source_description": "Patient date of birth in CCYYMMDD format."}],
+          "confidence_score": 0.90,
+          "reasoning": "Direct match. CCYYMMDD format per x-dateFormat, same pattern as TPA_DOB_DT. Healthcare standard alignment confirmed."
+        }
+      ]
+    },
+    {
+      "target_field": "MEMBER_GENDER",
+      "target_description": "Member gender (M/F/U)",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_MEMBER_GENDER)",
+          "source": [{"source_field": "PBM_MEMBER_GENDER", "source_name": "PBM Member Gender", "source_description": "Patient gender: M, F, or U."}],
+          "confidence_score": 0.90,
+          "reasoning": "Direct semantic match. M/F/U values match healthcare standard (see lookup-tables)."
+        }
+      ]
+    },
+    {
+      "target_field": "MEMBER_ZIP",
+      "target_description": "Member ZIP code",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_MEMBER_ZIP)",
+          "source": [{"source_field": "PBM_MEMBER_ZIP", "source_name": "PBM Member ZIP", "source_description": "Patient mailing ZIP code."}],
+          "confidence_score": 0.95,
+          "reasoning": "Direct semantic match for member ZIP code."
+        }
+      ]
+    },
+    {
+      "target_field": "MEMBER_STATE",
+      "target_description": "Member state (2-letter USPS)",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_MEMBER_STATE)",
+          "source": [{"source_field": "PBM_MEMBER_STATE", "source_name": "PBM Member State", "source_description": "Patient state of residence (2-letter USPS)."}],
+          "confidence_score": 0.95,
+          "reasoning": "Direct semantic match for member state."
+        }
+      ]
+    },
+    {
+      "target_field": "DRUG_NDC",
+      "target_description": "National Drug Code (11-digit)",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_NDC)",
+          "source": [{"source_field": "PBM_NDC", "source_name": "PBM NDC", "source_description": "National Drug Code in 11-digit format (e.g., 43797027723)."}],
+          "confidence_score": 0.95,
+          "reasoning": "Direct semantic match. NDC format validated against lookup-tables: 11-digit numeric. Healthcare standard alignment +0.2."
+        }
+      ]
+    },
+    {
+      "target_field": "DRUG_NAME",
+      "target_description": "Drug name (brand or generic)",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_DRUG_NAME)",
+          "source": [{"source_field": "PBM_DRUG_NAME", "source_name": "PBM Drug Name", "source_description": "Proprietary drug name (brand or generic)."}],
+          "confidence_score": 0.95,
+          "reasoning": "Direct semantic match for drug name."
+        }
+      ]
+    },
+    {
+      "target_field": "DRUG_STRENGTH",
+      "target_description": "Drug strength and dosage form",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_DRUG_STRENGTH)",
+          "source": [{"source_field": "PBM_DRUG_STRENGTH", "source_name": "PBM Drug Strength", "source_description": "Drug strength and dosage form (e.g., 500MG TAB)."}],
+          "confidence_score": 0.95,
+          "reasoning": "Direct semantic match for drug strength."
+        }
+      ]
+    },
+    {
+      "target_field": "DRUG_CLASS",
+      "target_description": "Therapeutic class code",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_DRUG_CLASS)",
+          "source": [{"source_field": "PBM_DRUG_CLASS", "source_name": "PBM Drug Class", "source_description": "Therapeutic class code."}],
+          "confidence_score": 0.80,
+          "reasoning": "Direct semantic match for therapeutic class. No lookup validation available for class codes."
+        }
+      ]
+    },
+    {
+      "target_field": "QUANTITY",
+      "target_description": "Quantity dispensed",
+      "rules": [
+        {
+          "rule": "PBM_QUANTITY_DISPENSED",
+          "source": [{"source_field": "PBM_QUANTITY_DISPENSED", "source_name": "PBM Quantity Dispensed", "source_description": "Quantity of drug dispensed (e.g., 30 tablets)."}],
+          "confidence_score": 0.95,
+          "reasoning": "Direct semantic match for dispensed quantity."
+        }
+      ]
+    },
+    {
+      "target_field": "DAYS_SUPPLY",
+      "target_description": "Days supply",
+      "rules": [
+        {
+          "rule": "PBM_DAYS_SUPPLY",
+          "source": [{"source_field": "PBM_DAYS_SUPPLY", "source_name": "PBM Days Supply", "source_description": "Days supply (e.g., 30 for a 30-day supply)."}],
+          "confidence_score": 0.95,
+          "reasoning": "Direct semantic match for days supply."
+        }
+      ]
+    },
+    {
+      "target_field": "REFILL_NUM",
+      "target_description": "Refill number",
+      "rules": [
+        {
+          "rule": "PBM_REFILL_NUM",
+          "source": [{"source_field": "PBM_REFILL_NUM", "source_name": "PBM Refill Number", "source_description": "Refill number (0 = new prescription, 1 = first refill, etc.)."}],
+          "confidence_score": 0.90,
+          "reasoning": "Direct semantic match for refill number. Healthcare standard: 0=new Rx, 1+=refill."
+        }
+      ]
+    },
+    {
+      "target_field": "DAW_CODE",
+      "target_description": "Dispense As Written code",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_DAW_CD)",
+          "source": [{"source_field": "PBM_DAW_CD", "source_name": "PBM DAW Code", "source_description": "Dispense As Written code: 0=no product selection, 1=substitution not allowed, 2=patient request, 3=dispensed generic, etc."}],
+          "confidence_score": 0.85,
+          "reasoning": "Direct semantic match for DAW code. PBM uses CD suffix matching TPA abbreviation pattern (cf. DANGER ZONES in AGENTS.md). No lookup validation available but healthcare standard format confirmed."
+        }
+      ]
+    },
+    {
+      "target_field": "DRUG_TYPE",
+      "target_description": "Brand/Generic/OTC indicator",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_DRUG_TYPE)",
+          "source": [{"source_field": "PBM_DRUG_TYPE", "source_name": "PBM Drug Type", "source_description": "Drug type indicator: B=Brand, G=Generic, O=Over-the-counter."}],
+          "confidence_score": 0.85,
+          "reasoning": "Direct semantic match. B/G/O values are pharmacy standard."
+        }
+      ]
+    },
+    {
+      "target_field": "INGREDIENT_COST",
+      "target_description": "Ingredient cost of drug",
+      "rules": [
+        {
+          "rule": "PBM_INGREDIENT_COST",
+          "source": [{"source_field": "PBM_INGREDIENT_COST", "source_name": "PBM Ingredient Cost", "source_description": "Ingredient cost — price pharmacy pays to acquire drug."}],
+          "confidence_score": 0.90,
+          "reasoning": "Direct semantic match. Pharmacy-specific field not present in TPA or T-MSIS. Ingredient cost is a standard PBM amount field confirmed in healthcare rules.xlsx."
+        }
+      ]
+    },
+    {
+      "target_field": "DISPENSING_FEE",
+      "target_description": "Dispensing fee",
+      "rules": [
+        {
+          "rule": "PBM_DISPENSING_FEE",
+          "source": [{"source_field": "PBM_DISPENSING_FEE", "source_name": "PBM Dispensing Fee", "source_description": "Dispensing fee — pharmacy service charge."}],
+          "confidence_score": 0.90,
+          "reasoning": "Direct semantic match. Standard PBM amount field confirmed in healthcare rules.xlsx."
+        }
+      ]
+    },
+    {
+      "target_field": "SALES_TAX",
+      "target_description": "Sales tax on prescription",
+      "rules": [
+        {
+          "rule": "PBM_SALES_TAX",
+          "source": [{"source_field": "PBM_SALES_TAX", "source_name": "PBM Sales Tax", "source_description": "Sales tax applied to prescription."}],
+          "confidence_score": 0.90,
+          "reasoning": "Direct semantic match. Standard PBM amount field confirmed in healthcare rules.xlsx."
+        }
+      ]
+    },
+    {
+      "target_field": "BILLED_AMOUNT",
+      "target_description": "Total billed amount",
+      "rules": [
+        {
+          "rule": "PBM_TOTAL_BILLED",
+          "source": [{"source_field": "PBM_TOTAL_BILLED", "source_name": "PBM Total Billed", "source_description": "Total amount billed by pharmacy (ingredient + fee + tax)."}],
+          "confidence_score": 0.90,
+          "reasoning": "Direct match. PBM_TOTAL_BILLED = INGREDIENT_COST + DISPENSING_FEE + SALES_TAX, analogous to TPA_SUBMITTED_AMT in TPA scenario."
+        }
+      ]
+    },
+    {
+      "target_field": "ALLOWED_AMOUNT",
+      "target_description": "Total allowed amount",
+      "rules": [
+        {
+          "rule": "PBM_TOTAL_ALLOWED",
+          "source": [{"source_field": "PBM_TOTAL_ALLOWED", "source_name": "PBM Total Allowed", "source_description": "Total allowed amount by plan."}],
+          "confidence_score": 0.90,
+          "reasoning": "Direct match. Analogous to TPA_ALLOW_AMT and TOT-ALLOWED-AMT in TPA and T-MSIS. Healthcare standard alignment confirmed."
+        }
+      ]
+    },
+    {
+      "target_field": "PAID_AMOUNT",
+      "target_description": "Total paid amount",
+      "rules": [
+        {
+          "rule": "PBM_TOTAL_PAID",
+          "source": [{"source_field": "PBM_TOTAL_PAID", "source_name": "PBM Total Paid", "source_description": "Total amount paid by plan."}],
+          "confidence_score": 0.90,
+          "reasoning": "Direct match. Analogous to TPA_PAID_AMT and TOT-MEDICAID-PAID-AMT in TPA and T-MSIS."
+        }
+      ]
+    },
+    {
+      "target_field": "COPAY_AMOUNT",
+      "target_description": "Copay amount",
+      "rules": [
+        {
+          "rule": "PBM_COPAY_AMT",
+          "source": [{"source_field": "PBM_COPAY_AMT", "source_name": "PBM Copay Amount", "source_description": "Patient copay amount (fixed fee per prescription)."}],
+          "confidence_score": 0.90,
+          "reasoning": "Direct match. PBM uses AMT suffix for amount fields. Analogous to TPA_COPAY_AMT."
+        }
+      ]
+    },
+    {
+      "target_field": "COINSURANCE_AMOUNT",
+      "target_description": "Coinsurance amount",
+      "rules": [
+        {
+          "rule": "PBM_COINSURANCE_AMT",
+          "source": [{"source_field": "PBM_COINSURANCE_AMT", "source_name": "PBM Coinsurance Amount", "source_description": "Patient coinsurance amount (percentage-based)."}],
+          "confidence_score": 0.90,
+          "reasoning": "Direct match. Analogous to TPA_COINS_AMT."
+        }
+      ]
+    },
+    {
+      "target_field": "DEDUCTIBLE_AMOUNT",
+      "target_description": "Deductible amount",
+      "rules": [
+        {
+          "rule": "PBM_DEDUCTIBLE_AMT",
+          "source": [{"source_field": "PBM_DEDUCTIBLE_AMT", "source_name": "PBM Deductible Amount", "source_description": "Patient deductible amount applied to this claim."}],
+          "confidence_score": 0.90,
+          "reasoning": "Direct match. Analogous to TPA_DEDUCT_AMT."
+        }
+      ]
+    },
+    {
+      "target_field": "PATIENT_PAID_AMOUNT",
+      "target_description": "Patient out-of-pocket total",
+      "rules": [
+        {
+          "rule": "PBM_PATIENT_PAID_AMT",
+          "source": [{"source_field": "PBM_PATIENT_PAID_AMT", "source_name": "PBM Patient Paid Amount", "source_description": "Total patient out-of-pocket (copay + coinsurance + deductible)."}],
+          "confidence_score": 0.90,
+          "reasoning": "Direct match. Total patient financial responsibility. Analogous to ENPAIDAMT in SDL schema."
+        }
+      ]
+    },
+    {
+      "target_field": "NOT_COVERED_AMOUNT",
+      "target_description": "Amount not covered",
+      "rules": [
+        {
+          "rule": "PBM_NOT_COVERED_AMT",
+          "source": [{"source_field": "PBM_NOT_COVERED_AMT", "source_name": "PBM Not Covered Amount", "source_description": "Amount not covered by plan (member pays)."}],
+          "confidence_score": 0.90,
+          "reasoning": "Direct match. Analogous to NOTALLOWEDAMT in SDL schema."
+        }
+      ]
+    },
+    {
+      "target_field": "COB_AMOUNT",
+      "target_description": "Coordination of Benefits amount",
+      "rules": [
+        {
+          "rule": "PBM_COB_AMT",
+          "source": [{"source_field": "PBM_COB_AMT", "source_name": "PBM COB Amount", "source_description": "Coordination of Benefits amount from secondary payer."}],
+          "confidence_score": 0.90,
+          "reasoning": "Direct match. Analogous to TPA_COB_AMT and TOT-TPL-AMT in TPA and T-MSIS."
+        }
+      ]
+    },
+    {
+      "target_field": "FILL_DATE",
+      "target_description": "Date prescription was filled",
+      "rules": [
+        {
+          "rule": "TO_DATE(PBM_FILL_DT, 'YYYYMMDD')",
+          "source": [{"source_field": "PBM_FILL_DT", "source_name": "PBM Fill Date", "source_description": "Date prescription was filled in CCYYMMDD format."}],
+          "confidence_score": 0.90,
+          "reasoning": "Direct match. CCYYMMDD format per x-dateFormat. Fill date is pharmacy-specific analog to service date."
+        }
+      ]
+    },
+    {
+      "target_field": "SERVICE_DATE",
+      "target_description": "Date of service",
+      "rules": [
+        {
+          "rule": "TO_DATE(PBM_PRESCRIPTION_DT, 'YYYYMMDD')",
+          "source": [{"source_field": "PBM_PRESCRIPTION_DT", "source_name": "PBM Prescription Date", "source_description": "Date prescription was written by prescriber in CCYYMMDD format."}],
+          "confidence_score": 0.80,
+          "reasoning": "Prescription date is the clinical service date for pharmacy claims. Preferred over ORIG_FILL_DT."
+        },
+        {
+          "rule": "TO_DATE(PBM_ORIG_FILL_DT, 'YYYYMMDD')",
+          "source": [{"source_field": "PBM_ORIG_FILL_DT", "source_name": "PBM Original Fill Date", "source_description": "Original fill date for refills in CCYYMMDD format."}],
+          "confidence_score": 0.65,
+          "reasoning": "Original fill date is a fallback for service date on refills. CCYYMMDD format."
+        }
+      ]
+    },
+    {
+      "target_field": "PAID_DATE",
+      "target_description": "Date claim was paid",
+      "rules": [
+        {
+          "rule": "TO_DATE(PBM_PAID_DT, 'YYYYMMDD')",
+          "source": [{"source_field": "PBM_PAID_DT", "source_name": "PBM Paid Date", "source_description": "Date claim was adjudicated/paid in CCYYMMDD format."}],
+          "confidence_score": 0.90,
+          "reasoning": "Direct match. CCYYMMDD format. Analogous to TPA_PAID_DT."
+        }
+      ]
+    },
+    {
+      "target_field": "RECEIVED_DATE",
+      "target_description": "Date claim was received",
+      "rules": [
+        {
+          "rule": "TO_DATE(PBM_RECV_DT, 'YYYYMMDD')",
+          "source": [{"source_field": "PBM_RECV_DT", "source_name": "PBM Received Date", "source_description": "Date claim was received by PBM in CCYYMMDD format."}],
+          "confidence_score": 0.90,
+          "reasoning": "Direct match. CCYYMMDD format. PBM uses RECV matching TPA RECV pattern (cf. DANGER ZONES table: TPA_RECV_DT vs TPA_RCVD_DT)."
+        }
+      ]
+    },
+    {
+      "target_field": "PHARMACY_NPI",
+      "target_description": "Pharmacy NPI (10-digit)",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_PHARMACY_NPI)",
+          "source": [{"source_field": "PBM_PHARMACY_NPI", "source_name": "PBM Pharmacy NPI", "source_description": "Pharmacy National Provider Identifier (10-digit)."}],
+          "confidence_score": 0.95,
+          "reasoning": "Direct semantic match. NPI format (10-digit) validated against lookup-tables. Healthcare standard alignment +0.2."
+        }
+      ]
+    },
+    {
+      "target_field": "PHARMACY_NAME",
+      "target_description": "Pharmacy name",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_PHARMACY_NM)",
+          "source": [{"source_field": "PBM_PHARMACY_NM", "source_name": "PBM Pharmacy Name", "source_description": "Pharmacy name (e.g., CVS #1234, WALGREENS #5678)."}],
+          "confidence_score": 0.95,
+          "reasoning": "Direct semantic match. PBM uses NM suffix for name, consistent with TPA pattern (TPA_PROV_ORG_NM)."
+        }
+      ]
+    },
+    {
+      "target_field": "PHARMACY_ZIP",
+      "target_description": "Pharmacy ZIP code",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_PHARMACY_ZIP)",
+          "source": [{"source_field": "PBM_PHARMACY_ZIP", "source_name": "PBM Pharmacy ZIP", "source_description": "Pharmacy ZIP code."}],
+          "confidence_score": 0.95,
+          "reasoning": "Direct semantic match for pharmacy ZIP code."
+        }
+      ]
+    },
+    {
+      "target_field": "PRESCRIBER_NPI",
+      "target_description": "Prescriber NPI (10-digit)",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_PRESCRIBER_NPI)",
+          "source": [{"source_field": "PBM_PRESCRIBER_NPI", "source_name": "PBM Prescriber NPI", "source_description": "Prescriber National Provider Identifier (10-digit)."}],
+          "confidence_score": 0.95,
+          "reasoning": "Direct semantic match. NPI format validated against lookup-tables. Healthcare standard alignment +0.2."
+        }
+      ]
+    },
+    {
+      "target_field": "PRESCRIBER_NAME",
+      "target_description": "Prescriber name",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_PRESCRIBER_NM)",
+          "source": [{"source_field": "PBM_PRESCRIBER_NM", "source_name": "PBM Prescriber Name", "source_description": "Prescriber name (Last, First)."}],
+          "confidence_score": 0.95,
+          "reasoning": "Direct semantic match for prescriber name."
+        }
+      ]
+    },
+    {
+      "target_field": "PRESCRIBER_SPECIALTY",
+      "target_description": "Prescriber specialty code",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_PRESCRIBER_SPEC_CD)",
+          "source": [{"source_field": "PBM_PRESCRIBER_SPEC_CD", "source_name": "PBM Prescriber Specialty Code", "source_description": "Prescriber specialty code."}],
+          "confidence_score": 0.80,
+          "reasoning": "Direct semantic match. PBM uses CD suffix for code fields. No lookup validation available for specialty codes."
+        }
+      ]
+    },
+    {
+      "target_field": "ADJUDICATION_CODE",
+      "target_description": "Adjudication status (P/D/R)",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_ADJUDICATION_CD)",
+          "source": [{"source_field": "PBM_ADJUDICATION_CD", "source_name": "PBM Adjudication Code", "source_description": "Adjudication status: P=Paid, D=Denied, R=Reversed/Rejected."}],
+          "confidence_score": 0.90,
+          "reasoning": "Direct match. P/D/R values validated against lookup-tables healthcare standard codes. Healthcare standard alignment +0.2."
+        }
+      ]
+    },
+    {
+      "target_field": "REJECTION_REASON",
+      "target_description": "Rejection reason code",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_REJECTION_REASON)",
+          "source": [{"source_field": "PBM_REJECTION_REASON", "source_name": "PBM Rejection Reason", "source_description": "Rejection reason code (e.g., 75=prior auth required, 88=drug not covered)."}],
+          "confidence_score": 0.80,
+          "reasoning": "Direct semantic match for rejection reason code. Pharmacy-specific field — no lookup validation available but healthcare standard format confirmed."
+        }
+      ]
+    },
+    {
+      "target_field": "PLAN_ID",
+      "target_description": "Plan ID number",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_PLAN_ID)",
+          "source": [{"source_field": "PBM_PLAN_ID", "source_name": "PBM Plan ID", "source_description": "Plan ID number identifying the benefit plan."}],
+          "confidence_score": 0.85,
+          "reasoning": "Direct semantic match. Plan ID is a standard identifier field."
+        }
+      ]
+    },
+    {
+      "target_field": "PLAN_NAME",
+      "target_description": "Plan name",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_PLAN_NM)",
+          "source": [{"source_field": "PBM_PLAN_NM", "source_name": "PBM Plan Name", "source_description": "Plan name (e.g., STANDARD RX PLAN, PREMIER 90)."}],
+          "confidence_score": 0.85,
+          "reasoning": "Direct semantic match. PBM uses NM suffix for name fields."
+        }
+      ]
+    },
+    {
+      "target_field": "NETWORK_ID",
+      "target_description": "Network identifier",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_NETWORK_ID)",
+          "source": [{"source_field": "PBM_NETWORK_ID", "source_name": "PBM Network ID", "source_description": "Pharmacy network identifier."}],
+          "confidence_score": 0.85,
+          "reasoning": "Direct semantic match for pharmacy network ID."
+        }
+      ]
+    },
+    {
+      "target_field": "NETWORK_NAME",
+      "target_description": "Network name",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_NETWORK_NM)",
+          "source": [{"source_field": "PBM_NETWORK_NM", "source_name": "PBM Network Name", "source_description": "Pharmacy network name (e.g., PREFERRED, STANDARD, PREMIER)."}],
+          "confidence_score": 0.85,
+          "reasoning": "Direct semantic match. PBM uses NM suffix for name fields."
+        }
+      ]
+    },
+    {
+      "target_field": "DIAGNOSIS_CODE",
+      "target_description": "Primary diagnosis code (ICD-10)",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_DIAG_CD)",
+          "source": [{"source_field": "PBM_DIAG_CD", "source_name": "PBM Diagnosis Code", "source_description": "Primary diagnosis code (ICD-10-CM)."}],
+          "confidence_score": 0.75,
+          "reasoning": "Direct match for primary diagnosis. PBM uses CD suffix matching TPA abbreviation pattern (cf. DANGER ZONES: TPA_DIAG_CD → TPA_DX_PRIN_CD). Different from TPA naming but pharmacy PBM schema uses DIAG not DX."
+        }
+      ]
+    },
+    {
+      "target_field": "DIAGNOSIS_CODE2",
+      "target_description": "Secondary diagnosis code",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_DIAG_CD_2)",
+          "source": [{"source_field": "PBM_DIAG_CD_2", "source_name": "PBM Diagnosis Code 2", "source_description": "Secondary diagnosis code (ICD-10-CM)."}],
+          "confidence_score": 0.75,
+          "reasoning": "Direct match for secondary diagnosis."
+        }
+      ]
+    },
+    {
+      "target_field": "DIAGNOSIS_CODE3",
+      "target_description": "Tertiary diagnosis code",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_DIAG_CD_3)",
+          "source": [{"source_field": "PBM_DIAG_CD_3", "source_name": "PBM Diagnosis Code 3", "source_description": "Tertiary diagnosis code (ICD-10-CM)."}],
+          "confidence_score": 0.75,
+          "reasoning": "Direct match for tertiary diagnosis."
+        }
+      ]
+    },
+    {
+      "target_field": "SUBSCRIBER_ID",
+      "target_description": "Subscriber ID/SSN",
+      "rules": [
+        {
+          "rule": "TRIM(PBM_CARDHOLDER_ID)",
+          "source": [{"source_field": "PBM_CARDHOLDER_ID", "source_name": "PBM Cardholder ID", "source_description": "Cardholder ID (often same as member ID for subscriber)."}],
+          "confidence_score": 0.70,
+          "reasoning": "Cardholder ID identifies the primary subscriber, analogous to subscriber ID. COALESCE pattern: CARDHOLDER_ID is the subscriber-level identifier."
+        },
+        {
+          "rule": "TRIM(PBM_MEMBER_ID)",
+          "source": [{"source_field": "PBM_MEMBER_ID", "source_name": "PBM Member ID", "source_description": "Member identification number from PBM."}],
+          "confidence_score": 0.50,
+          "reasoning": "Member ID may equal cardholder ID for the subscriber, but differs for dependents. Use only when cardholder ID is unavailable."
+        }
+      ]
+    },
+    {
+      "target_field": "POPULATION_TYPE",
+      "target_description": "Population type (CM/MC/MD)",
+      "rules": [
+        {
+          "rule": "CASE WHEN PBM_PART_D_IND = 'Y' THEN 'MD' WHEN PBM_GROUP_NUM IS NOT NULL THEN 'CM' ELSE NULL END",
+          "source": [{"source_field": "PBM_PART_D_IND", "source_name": "PBM Part D Indicator", "source_description": "Medicare Part D coverage indicator: Y=Part D covered, N=not Part D."}],
+          "confidence_score": 0.60,
+          "reasoning": "Part D indicator implies Medicare (MD) population. For non-Part D claims, group number presence suggests Commercial (CM). Multi-field indirect logic."
+        },
+        {
+          "rule": "CASE WHEN PBM_GROUP_NUM IS NOT NULL THEN 'CM' WHEN PBM_PART_D_IND = 'Y' THEN 'MD' ELSE NULL END",
+          "source": [{"source_field": "PBM_GROUP_NUM", "source_name": "PBM Group Number", "source_description": "Employer group number."}],
+          "confidence_score": 0.50,
+          "reasoning": "Group number presence suggests commercial population. Part D as secondary indicator for Medicare."
+        }
+      ]
+    }
+  ],
+  "joins": [],
+  "primary_table_name": "pbm_pharmacy_claims",
+  "primary_table_alias": "p0",
+  "filter_condition": null,
+  "total_mappings": 51,
+  "reasoning": "PBM pharmacy claims source (68 fields) → UNIFIED_CLAIMS_TARGET (51 fields). Single payload — no join needed. 40 fields mapped directly (STRAIGHT), 2 via COALESCE, 2 via LOOKUP/INDIRECT. 7 fields NO MATCH (GROUP_NUM, BIN_NUM, PCN, COMPOUND_IND, DUR_REJECT_CD, DRUG_STRENGTH_UNIT, PHARMACY_NABP, PHARMACY_STATE, DIAG_CD_4, PRESCRIPTION_NUM, MAINTENANCE_IND, MAIL_ORDER_IND, 90DAY_IND). Patterns derived from existing knowledge base: date format (CCYYMMDD) from date-standardization, NDC format from lookup-tables, adjudication codes from lookup-tables, financial fields from amount-field-waterfall.",
+  "transformation_type": "flat"
+}
