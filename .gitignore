@@ -13,3 +13,11 @@ Thumbs.db
 .vscode/
 
 .obsidian/graph.json
+
+# Environment
+.env
+
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
