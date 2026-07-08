@@ -15,7 +15,7 @@ sources: [complex_map_input_payload.json, complex_mapping_corresponding_output.j
 
 ## Overview
 
-A Medicaid T-MSIS IP (Inpatient) claims source with ~150 header-level fields (CIP_002_*) and ~40 line-level fields (CIP_003_*), organized into two payload segments. Uses opaque CMS field codes (`CIP_002_<number>`) rather than semantic names. This is the standardized CMS format used by all states for Medicaid/CHIP institutional claims reporting (UB-04 / 837I).
+A Medicaid T-MSIS IP (Inpatient) claims source with ~150 header-level fields (CIP_002_*) and ~40 line-level fields (CIP_003_*) (complex_map_input_payload.json, 2026), organized into two payload segments. Initial mapping attempt documented in `complex_mapping_corresponding_output.json` (2026). Uses opaque CMS field codes (`CIP_002_<number>`) rather than semantic names (complex_map_input_payload.json, 2026). This is the standardized CMS format used by all states for Medicaid/CHIP institutional claims reporting (UB-04 / 837I).
 
 ## Key Characteristics
 

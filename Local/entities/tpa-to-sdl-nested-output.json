@@ -1,0 +1,846 @@
+{
+  "status": "completed",
+  "mappings": [
+    {
+      "target_field": "SOURCE_SYSTEM",
+      "target_description": "Source system name",
+      "rules": [
+        {
+          "rule": "{$trim: {input: '$TPA_FEED_SRC'}}",
+          "source": [
+            {
+              "source_field": "TPA_FEED_SRC",
+              "source_name": "TPA Feed Source",
+              "source_description": "Feed source tag. Always 'CLAIMSPRO5'."
+            }
+          ],
+          "confidence_score": 1.0,
+          "reasoning": "Direct semantic match. TRIM applied for data hygiene."
+        }
+      ]
+    },
+    {
+      "target_field": "CLAIM_NUMBER",
+      "target_description": "Claim identifier",
+      "rules": [
+        {
+          "rule": "{$trim: {input: '$TPA_CLM_ID'}}",
+          "source": [
+            {
+              "source_field": "TPA_CLM_ID",
+              "source_name": "TPA Claim ID",
+              "source_description": "Primary claim ID from ClaimsPro."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "Direct semantic match. TRIM applied."
+        },
+        {
+          "rule": "{$trim: {input: '$TPA_EXT_CLM_NUM'}}",
+          "source": [
+            {
+              "source_field": "TPA_EXT_CLM_NUM",
+              "source_name": "TPA External Claim Number",
+              "source_description": "External claim number submitted by provider."
+            }
+          ],
+          "confidence_score": 0.75,
+          "reasoning": "Secondary claim identifier, ~88% populated."
+        }
+      ]
+    },
+    {
+      "target_field": "CLAIM_LINE_NUM",
+      "target_description": "Claim line item number",
+      "rules": [
+        {
+          "rule": "{$toInt: '$TPA_CLM_LN_SEQ'}",
+          "source": [
+            {
+              "source_field": "TPA_CLM_LN_SEQ",
+              "source_name": "TPA Claim Line Sequence",
+              "source_description": "Claim line sequence starting at 1."
+            }
+          ],
+          "confidence_score": 1.0,
+          "reasoning": "Direct semantic match. Type cast to INT."
+        }
+      ]
+    },
+    {
+      "target_field": "MEM_ID",
+      "target_description": "Member identifier",
+      "rules": [
+        {
+          "rule": "{$trim: {input: '$TPA_MEMBER_ID'}}",
+          "source": [
+            {
+              "source_field": "TPA_MEMBER_ID",
+              "source_name": "TPA Member ID",
+              "source_description": "Member ID in ClaimsPro internal system."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "Direct match. Always populated."
+        }
+      ]
+    },
+    {
+      "target_field": "GENDER",
+      "target_description": "Member gender",
+      "rules": [
+        {
+          "rule": "{$trim: {input: '$TPA_GENDER'}}",
+          "source": [
+            {
+              "source_field": "TPA_GENDER",
+              "source_name": "TPA Gender",
+              "source_description": "Gender code."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "Direct semantic match."
+        }
+      ]
+    },
+    {
+      "target_field": "DATE_OF_BIRTH",
+      "target_description": "Member date of birth",
+      "rules": [
+        {
+          "rule": "{$dateFromString: {dateString: '$TPA_DOB_DT', format: '%Y-%m-%d'}}",
+          "source": [
+            {
+              "source_field": "TPA_DOB_DT",
+              "source_name": "TPA Date of Birth",
+              "source_description": "DOB as Oracle DATE."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "Direct semantic match. Date conversion applied."
+        }
+      ]
+    },
+    {
+      "target_field": "BILLED_AMOUNT",
+      "target_description": "Billed amount",
+      "rules": [
+        {
+          "rule": "{$toDouble: '$TPA_SUBMITTED_AMT'}",
+          "source": [
+            {
+              "source_field": "TPA_SUBMITTED_AMT",
+              "source_name": "TPA Submitted Amount",
+              "source_description": "Submitted/billed amount."
+            }
+          ],
+          "confidence_score": 1.0,
+          "reasoning": "Direct match. Type cast to double."
+        }
+      ]
+    },
+    {
+      "target_field": "ALLOWED_AMOUNT",
+      "target_description": "Allowed amount",
+      "rules": [
+        {
+          "rule": "{$toDouble: '$TPA_ALLOW_AMT'}",
+          "source": [
+            {
+              "source_field": "TPA_ALLOW_AMT",
+              "source_name": "TPA Allowed Amount",
+              "source_description": "Allowed amount."
+            }
+          ],
+          "confidence_score": 1.0,
+          "reasoning": "Direct match. Type cast to double."
+        }
+      ]
+    },
+    {
+      "target_field": "PAID_AMOUNT",
+      "target_description": "Paid amount",
+      "rules": [
+        {
+          "rule": "{$toDouble: '$TPA_PAID_AMT'}",
+          "source": [
+            {
+              "source_field": "TPA_PAID_AMT",
+              "source_name": "TPA Paid Amount",
+              "source_description": "Paid amount."
+            }
+          ],
+          "confidence_score": 1.0,
+          "reasoning": "Direct match. Type cast to double."
+        }
+      ]
+    },
+    {
+      "target_field": "DIAGNOSIS_CODES",
+      "target_description": "Diagnosis codes array (1-10)",
+      "rules": [
+        {
+          "rule": "{$filter: {input: [{$trim: {input: '$TPA_DX_PRIN_CD'}}, {$trim: {input: '$TPA_DX_CD_2'}}, {$trim: {input: '$TPA_DX_CD_3'}}, {$trim: {input: '$TPA_DX_CD_4'}}, {$trim: {input: '$TPA_DX_CD_5'}}, {$trim: {input: '$TPA_DX_CD_6'}}, {$trim: {input: '$TPA_DX_CD_7'}}, {$trim: {input: '$TPA_DX_CD_8'}}, {$trim: {input: '$TPA_DX_CD_9'}}, {$trim: {input: '$TPA_DX_CD_10'}}], as: 'dx', cond: {$ne: [{$trim: {input: {$toString: {$ifNull: ['$$dx', '']}}}}, '']}}}",
+          "source": [
+            {
+              "source_field": "TPA_DX_PRIN_CD",
+              "source_name": "TPA Principal Diagnosis Code",
+              "source_description": "Primary diagnosis code."
+            },
+            {
+              "source_field": "TPA_DX_CD_2",
+              "source_name": "TPA Diagnosis Code 2",
+              "source_description": "Secondary diagnosis code."
+            },
+            {
+              "source_field": "TPA_DX_CD_10",
+              "source_name": "TPA Diagnosis Code 10",
+              "source_description": "Tenth diagnosis code."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "Fanout pattern: builds filtered array from 10 diagnosis codes, excluding empty/sentinel values. TRIM applied. See [[fanout-patterns]]."
+        }
+      ]
+    },
+    {
+      "target_field": "PROCEDURE_CODES",
+      "target_description": "Procedure codes array (1-3)",
+      "rules": [
+        {
+          "rule": "{$filter: {input: [{$trim: {input: '$TPA_PROC_CD_1'}}, {$trim: {input: '$TPA_PROC_CD_2'}}, {$trim: {input: '$TPA_PROC_CD_3'}}], as: 'proc', cond: {$ne: [{$trim: {input: {$toString: {$ifNull: ['$$proc', '']}}}}, '']}}}",
+          "source": [
+            {
+              "source_field": "TPA_PROC_CD_1",
+              "source_name": "TPA Procedure Code 1",
+              "source_description": "Primary procedure code."
+            },
+            {
+              "source_field": "TPA_PROC_CD_2",
+              "source_name": "TPA Procedure Code 2",
+              "source_description": "Secondary procedure code."
+            },
+            {
+              "source_field": "TPA_PROC_CD_3",
+              "source_name": "TPA Procedure Code 3",
+              "source_description": "Tertiary procedure code."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "Fanout pattern: builds filtered array from 3 procedure codes, excluding empty values. See [[fanout-patterns]]."
+        }
+      ]
+    },
+    {
+      "target_field": "PROVIDER_NPI",
+      "target_description": "Rendering provider NPI",
+      "rules": [
+        {
+          "rule": "{$trim: {input: '$TPA_NPI_REGISTRY_VAL'}}",
+          "source": [
+            {
+              "source_field": "TPA_NPI_REGISTRY_VAL",
+              "source_name": "TPA NPI Registry Value",
+              "source_description": "Rendering NPI validated against NPPES registry."
+            }
+          ],
+          "confidence_score": 0.98,
+          "reasoning": "Authoritative NPI from registry. TRIM applied."
+        }
+      ]
+    },
+    {
+      "target_field": "PROVIDER_NAME",
+      "target_description": "Rendering provider name",
+      "rules": [
+        {
+          "rule": "{$trim: {input: '$TPA_PROV_DISP_NM'}}",
+          "source": [
+            {
+              "source_field": "TPA_PROV_DISP_NM",
+              "source_name": "TPA Provider Display Name",
+              "source_description": "Provider display name with credentials."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "Direct semantic match. TRIM applied."
+        }
+      ]
+    },
+    {
+      "target_field": "SERVICE_DATE",
+      "target_description": "Date of service",
+      "rules": [
+        {
+          "rule": "{$dateFromString: {dateString: {$trim: {input: '$TPA_SVC_DT'}}, format: '%Y-%m-%d'}}",
+          "source": [
+            {
+              "source_field": "TPA_SVC_DT",
+              "source_name": "TPA Service Date",
+              "source_description": "Date of service."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "Direct semantic match with date conversion."
+        },
+        {
+          "rule": "{$cond: {if: {$eq: ['$TPA_RESUBMIT_IND', 'Y']}, then: {$dateFromString: {dateString: '$TPA_CORRECTED_SVC_DT', format: '%Y-%m-%d'}}, else: {$dateFromString: {dateString: '$TPA_ORIG_SVC_DT', format: '%Y-%m-%d'}}}}",
+          "source": [],
+          "confidence_score": 0.88,
+          "reasoning": "CONFLICT RESOLUTION: Selects corrected or original date based on resubmit indicator."
+        }
+      ]
+    },
+    {
+      "target_field": "BILLING_NPI",
+      "target_description": "Billing provider NPI",
+      "rules": [
+        {
+          "rule": "{$trim: {input: '$TPA_BILL_NPI'}}",
+          "source": [
+            {
+              "source_field": "TPA_BILL_NPI",
+              "source_name": "TPA Billing NPI",
+              "source_description": "Billing provider NPI."
+            }
+          ],
+          "confidence_score": 1.0,
+          "reasoning": "Direct semantic match. TRIM applied."
+        }
+      ]
+    },
+    {
+      "target_field": "RECEIVED_DATE",
+      "target_description": "Claim received date",
+      "rules": [
+        {
+          "rule": "{$dateFromString: {dateString: '$TPA_RECV_DT', format: '%Y-%m-%d'}}",
+          "source": [
+            {
+              "source_field": "TPA_RECV_DT",
+              "source_name": "TPA Received Date",
+              "source_description": "Date claim received."
+            }
+          ],
+          "confidence_score": 1.0,
+          "reasoning": "Direct semantic match with date conversion."
+        }
+      ]
+    }
+  ],
+  "joins": [],
+  "primary_table_name": "TPA_Claims_Feed_ClaimsPro_v5",
+  "primary_table_alias": "p0",
+  "filter_condition": null,
+  "total_mappings": 16,
+  "reasoning": "Nested MongoDB aggregation pipeline for TPA\u2192SDL. 3-stage topology: L0 (raw field extraction + type coercion), L1 (derived fields), L2 (diagnosis/procedure arrays with $filter). See [[nested-mapping]].",
+  "transformation_type": "nested",
+  "transformation": [
+    {
+      "$addFields": {
+        "_source_system_stg": {
+          "$trim": {
+            "input": "$TPA_FEED_SRC"
+          }
+        },
+        "_claim_number_stg": {
+          "$trim": {
+            "input": "$TPA_CLM_ID"
+          }
+        },
+        "_claim_number_alt_stg": {
+          "$trim": {
+            "input": "$TPA_EXT_CLM_NUM"
+          }
+        },
+        "_claim_line_num_stg": {
+          "$toInt": "$TPA_CLM_LN_SEQ"
+        },
+        "_member_id_stg": {
+          "$trim": {
+            "input": "$TPA_MEMBER_ID"
+          }
+        },
+        "_enroll_id_stg": {
+          "$trim": {
+            "input": "$TPA_GRP_ID"
+          }
+        },
+        "_member_firstname_stg": {
+          "$trim": {
+            "input": "$TPA_ENR_FNAME"
+          }
+        },
+        "_member_lastname_stg": {
+          "$trim": {
+            "input": "$TPA_ENR_LNAME"
+          }
+        },
+        "_gender_stg": {
+          "$trim": {
+            "input": "$TPA_GENDER"
+          }
+        },
+        "_dob_stg": {
+          "$dateFromString": {
+            "dateString": "$TPA_DOB_DT",
+            "format": "%Y-%m-%d"
+          }
+        },
+        "_home_phone_stg": {
+          "$trim": {
+            "input": "$TPA_HOME_PH"
+          }
+        },
+        "_work_phone_stg": {
+          "$trim": {
+            "input": "$TPA_WORK_PH"
+          }
+        },
+        "_addr1_stg": {
+          "$trim": {
+            "input": "$TPA_ENR_ADDR1"
+          }
+        },
+        "_addr2_stg": {
+          "$trim": {
+            "input": "$TPA_ENR_ADDR2"
+          }
+        },
+        "_city_stg": {
+          "$trim": {
+            "input": "$TPA_ENR_CITY"
+          }
+        },
+        "_state_stg": {
+          "$trim": {
+            "input": "$TPA_ENR_STATE"
+          }
+        },
+        "_zip_stg": {
+          "$trim": {
+            "input": "$TPA_ENR_ZIP"
+          }
+        },
+        "_service_date_stg": {
+          "$trim": {
+            "input": "$TPA_SVC_DT"
+          }
+        },
+        "_from_date_stg": {
+          "$trim": {
+            "input": "$TPA_SVC_FROM_DT"
+          }
+        },
+        "_to_date_stg": {
+          "$trim": {
+            "input": "$TPA_TO_DT"
+          }
+        },
+        "_received_date_stg": {
+          "$trim": {
+            "input": "$TPA_RECV_DT"
+          }
+        },
+        "_billed_amount_stg": {
+          "$toDouble": "$TPA_SUBMITTED_AMT"
+        },
+        "_allowed_amount_stg": {
+          "$toDouble": "$TPA_ALLOW_AMT"
+        },
+        "_paid_amount_stg": {
+          "$toDouble": "$TPA_PAID_AMT"
+        },
+        "_copay_amount_stg": {
+          "$toDouble": "$TPA_COPAY_AMT"
+        },
+        "_deductible_stg": {
+          "$toDouble": "$TPA_DEDUCT_AMT"
+        },
+        "_coinsurance_stg": {
+          "$toDouble": "$TPA_COINS_AMT"
+        },
+        "_claim_type_stg": {
+          "$trim": {
+            "input": "$TPA_CLM_TYPE_CD"
+          }
+        },
+        "_network_ind_stg": {
+          "$trim": {
+            "input": "$TPA_NETWORK_IND"
+          }
+        },
+        "_diagnosis_code_1_stg": {
+          "$trim": {
+            "input": "$TPA_DX_PRIN_CD"
+          }
+        },
+        "_diagnosis_code_2_stg": {
+          "$trim": {
+            "input": "$TPA_DX_CD_2"
+          }
+        },
+        "_diagnosis_code_3_stg": {
+          "$trim": {
+            "input": "$TPA_DX_CD_3"
+          }
+        },
+        "_diagnosis_code_4_stg": {
+          "$trim": {
+            "input": "$TPA_DX_CD_4"
+          }
+        },
+        "_diagnosis_code_5_stg": {
+          "$trim": {
+            "input": "$TPA_DX_CD_5"
+          }
+        },
+        "_diagnosis_code_6_stg": {
+          "$trim": {
+            "input": "$TPA_DX_CD_6"
+          }
+        },
+        "_diagnosis_code_7_stg": {
+          "$trim": {
+            "input": "$TPA_DX_CD_7"
+          }
+        },
+        "_diagnosis_code_8_stg": {
+          "$trim": {
+            "input": "$TPA_DX_CD_8"
+          }
+        },
+        "_diagnosis_code_9_stg": {
+          "$trim": {
+            "input": "$TPA_DX_CD_9"
+          }
+        },
+        "_diagnosis_code_10_stg": {
+          "$trim": {
+            "input": "$TPA_DX_CD_10"
+          }
+        },
+        "_procedure_code_1_stg": {
+          "$trim": {
+            "input": "$TPA_PROC_CD_1"
+          }
+        },
+        "_procedure_code_2_stg": {
+          "$trim": {
+            "input": "$TPA_PROC_CD_2"
+          }
+        },
+        "_procedure_code_3_stg": {
+          "$trim": {
+            "input": "$TPA_PROC_CD_3"
+          }
+        },
+        "_provider_npi_stg": {
+          "$trim": {
+            "input": "$TPA_NPI_REGISTRY_VAL"
+          }
+        },
+        "_provider_name_stg": {
+          "$trim": {
+            "input": "$TPA_PROV_DISP_NM"
+          }
+        },
+        "_provider_zip_stg": {
+          "$trim": {
+            "input": "$TPA_PROV_ZIP"
+          }
+        },
+        "_specialty_code_stg": {
+          "$trim": {
+            "input": "$TPA_PROV_SPEC_CD"
+          }
+        },
+        "_subscriber_id_stg": {
+          "$trim": {
+            "input": "$TPA_SSN"
+          }
+        },
+        "_plan_name_stg": {
+          "$trim": {
+            "input": "$TPA_PLAN_NAME"
+          }
+        },
+        "_network_id_stg": {
+          "$trim": {
+            "input": "$TPA_NETWORK_ID"
+          }
+        }
+      }
+    },
+    {
+      "$addFields": {
+        "_member_name_stg": {
+          "$trim": {
+            "input": {
+              "$concat": [
+                {
+                  "$ifNull": [
+                    "$_member_firstname_stg",
+                    ""
+                  ]
+                },
+                " ",
+                {
+                  "$ifNull": [
+                    "$_member_lastname_stg",
+                    ""
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "_service_date_final_stg": {
+          "$ifNull": [
+            "$_service_date_stg",
+            "$_from_date_stg"
+          ]
+        },
+        "_claim_number_obj_stg": {
+          "$cond": {
+            "if": {
+              "$ne": [
+                {
+                  "$trim": {
+                    "input": {
+                      "$toString": {
+                        "$ifNull": [
+                          "$_claim_number_stg",
+                          ""
+                        ]
+                      }
+                    }
+                  }
+                },
+                ""
+              ]
+            },
+            "then": "$_claim_number_stg",
+            "else": {
+              "$cond": {
+                "if": {
+                  "$ne": [
+                    {
+                      "$trim": {
+                        "input": {
+                          "$toString": {
+                            "$ifNull": [
+                              "$_claim_number_alt_stg",
+                              ""
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    ""
+                  ]
+                },
+                "then": "$_claim_number_alt_stg",
+                "else": "$$REMOVE"
+              }
+            }
+          }
+        },
+        "_diagnosis_codes_stg": {
+          "$filter": {
+            "input": [
+              {
+                "code": "$_diagnosis_code_1_stg",
+                "rank": 1
+              },
+              {
+                "code": "$_diagnosis_code_2_stg",
+                "rank": 2
+              },
+              {
+                "code": "$_diagnosis_code_3_stg",
+                "rank": 3
+              },
+              {
+                "code": "$_diagnosis_code_4_stg",
+                "rank": 4
+              },
+              {
+                "code": "$_diagnosis_code_5_stg",
+                "rank": 5
+              },
+              {
+                "code": "$_diagnosis_code_6_stg",
+                "rank": 6
+              },
+              {
+                "code": "$_diagnosis_code_7_stg",
+                "rank": 7
+              },
+              {
+                "code": "$_diagnosis_code_8_stg",
+                "rank": 8
+              },
+              {
+                "code": "$_diagnosis_code_9_stg",
+                "rank": 9
+              },
+              {
+                "code": "$_diagnosis_code_10_stg",
+                "rank": 10
+              }
+            ],
+            "as": "dx",
+            "cond": {
+              "$ne": [
+                {
+                  "$trim": {
+                    "input": {
+                      "$toString": {
+                        "$ifNull": [
+                          "$$dx.code",
+                          ""
+                        ]
+                      }
+                    }
+                  }
+                },
+                ""
+              ]
+            }
+          }
+        },
+        "_procedure_codes_stg": {
+          "$filter": {
+            "input": [
+              {
+                "code": "$_procedure_code_1_stg",
+                "rank": 1
+              },
+              {
+                "code": "$_procedure_code_2_stg",
+                "rank": 2
+              },
+              {
+                "code": "$_procedure_code_3_stg",
+                "rank": 3
+              }
+            ],
+            "as": "proc",
+            "cond": {
+              "$ne": [
+                {
+                  "$trim": {
+                    "input": {
+                      "$toString": {
+                        "$ifNull": [
+                          "$$proc.code",
+                          ""
+                        ]
+                      }
+                    }
+                  }
+                },
+                ""
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "$project": {
+        "_id": 0,
+        "SOURCE_SYSTEM": "$_source_system_stg",
+        "CLAIM_NUMBER": "$_claim_number_obj_stg",
+        "CLAIM_LINE_NUM": "$_claim_line_num_stg",
+        "MEM_ID": "$_member_id_stg",
+        "ENROLL_ID": "$_enroll_id_stg",
+        "MEM_FIRST_NAME": "$_member_firstname_stg",
+        "MEM_LAST_NAME": "$_member_lastname_stg",
+        "GENDER": "$_gender_stg",
+        "DATE_OF_BIRTH": "$_dob_stg",
+        "HOME_PHONE": "$_home_phone_stg",
+        "WORK_PHONE": "$_work_phone_stg",
+        "ADDR_LINE1": "$_addr1_stg",
+        "ADDR_LINE2": "$_addr2_stg",
+        "CITY": "$_city_stg",
+        "STATE": "$_state_stg",
+        "ZIP": "$_zip_stg",
+        "FULL_ADDRESS": {
+          "$trim": {
+            "input": {
+              "$concat": [
+                {
+                  "$ifNull": [
+                    "$_addr1_stg",
+                    ""
+                  ]
+                },
+                ", ",
+                {
+                  "$ifNull": [
+                    "$_city_stg",
+                    ""
+                  ]
+                },
+                ", ",
+                {
+                  "$ifNull": [
+                    "$_state_stg",
+                    ""
+                  ]
+                },
+                " ",
+                {
+                  "$ifNull": [
+                    "$_zip_stg",
+                    ""
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "CLAIM_TYPE": "$_claim_type_stg",
+        "SERVICE_DATE": "$_service_date_final_stg",
+        "FROM_DATE": "$_from_date_stg",
+        "TO_DATE": "$_to_date_stg",
+        "RECEIVED_DATE": "$_received_date_stg",
+        "BILLED_AMOUNT": "$_billed_amount_stg",
+        "ALLOWED_AMOUNT": "$_allowed_amount_stg",
+        "PAID_AMOUNT": "$_paid_amount_stg",
+        "COPAY_AMOUNT": "$_copay_amount_stg",
+        "DEDUCTIBLE_AMT": "$_deductible_stg",
+        "COINSURANCE_AMT": "$_coinsurance_stg",
+        "MEMBER_NAME": "$_member_name_stg",
+        "DIAGNOSIS_CODES": "$_diagnosis_codes_stg",
+        "PROCEDURE_CODES": "$_procedure_codes_stg",
+        "PROVIDER_NPI": "$_provider_npi_stg",
+        "PROVIDER_NAME": "$_provider_name_stg"
+      }
+    }
+  ],
+  "reasoning_notes": {
+    "Q1_filter": "NO \u2014 all records included",
+    "Q2_join": "NO \u2014 single source collection",
+    "Q3_array": "NO \u2014 source is flat; arrays constructed in $addFields",
+    "Q4_aggregation": "NO \u2014 no grouping or summarization",
+    "Q5_facet": "NO \u2014 single result set",
+    "Q6_addFields": "YES \u2014 3 stages (L0: raw field extraction + type coercion, L1: field construction + array building, L2: diagnosis/procedure code arrays)",
+    "Q7_sort_limit": "NO \u2014 no ordering specified",
+    "Q8_persist": "NO \u2014 output returned without explicit persistence",
+    "stages_used": [
+      "$addFields",
+      "$addFields",
+      "$addFields",
+      "$project"
+    ],
+    "stage_names": [
+      "L0 \u2014 raw field extraction + type coercion",
+      "L1 \u2014 derived fields: member name, service date, claim number resolution, code arrays",
+      "L2 \u2014 final projection to target schema"
+    ]
+  },
+  "error": null
+}

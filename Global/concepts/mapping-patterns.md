@@ -8,7 +8,9 @@ sources: [FLAT_MAPPING_SYSTEM_PROMPT.md, direct_output.json, complex_mapping_cor
 
 # Mapping Patterns
 
-There are **7 mapping strategies**. Each produces a distinct rule type with its own confidence score range, source field requirements, and SQL expression pattern.
+There are **7 mapping strategies** (FLAT_MAPPING_SYSTEM_PROMPT.md, 2026). Each produces a distinct rule type with its own confidence score range, source field requirements, and SQL expression pattern.
+
+Source evidence drawn from `direct_output.json` and `complex_mapping_corresponding_output.json` (2026).
 
 ## 1. STRAIGHT MAPPING
 - **When**: Direct semantic equivalence between target and source
@@ -38,6 +40,10 @@ There are **7 mapping strategies**. Each produces a distinct rule type with its 
 - **Example**: `COALESCE(TPA_HOME_PH, TPA_PRIMARY_PH)` for HOME_PHONE
 
 ## 5. MUTEX MAPPING (Mutually Exclusive)
+
+Refer to [[tpa-claims-source]], [[tmsis-source]], [[argha-target-schema]], and [[sdl-med-claims-schema]] for field-level application of this pattern across all source and target schemas.
+
+
 - **When**: Two+ source fields represent the same concept but each is valid ONLY for a specific record subset, AND the wrong field contains a sentinel/placeholder
 - **Critical**: COALESCE cannot resolve — both are always non-null, one has sentinel
 - **Rule**: `CASE WHEN discriminator THEN field_A ELSE field_B`
@@ -82,6 +88,10 @@ For every target field, ask these 5 questions before moving on:
 - **Hard cap**: Max 3 rules per target field
 - **Relative pruning**: Drop any rule whose confidence is >0.25 below the top score
 - **Order**: Generate all → sort → cap → prune → emit
+
+## Coverage Across Source Schemas
+
+All 7 strategies apply across the [[tpa-claims-source]] (TPA), [[tmsis-source]] (T-MSIS Medicaid), [[argha-target-schema]] (Argha client), and [[sdl-med-claims-schema]] (canonical SDL) schemas. Each entity page documents field-specific strategy selection via [[mapping-decision-trees]].
 
 ## Relationship to Other Concepts
 

@@ -3,10 +3,10 @@ title: Mapping Gap Catalog
 type: concept
 created: 2026-07-06
 updated: 2026-07-06
-sources: [tmsis-to-argha-mapping-output.json, complex_map_input_payload.json, argha_claims.json, tmsis-source.md]
+sources: [complex_map_input_payload.json, argha_claims.json, tmsis-source.md, tmsis-to-sdl-crosswalk.md]
 ---
 
-# Mapping Gap Catalog
+# Mapping Gap Catalog ((direct_map_input_payload.json, 2026), (complex_map_input_payload.json, 2026))
 
 This page catalogs every **NO MATCH** field across all mapping scenarios, with root cause analysis and resolution strategy. Gaps are grouped by root cause to identify systemic patterns.
 
@@ -161,14 +161,14 @@ See [[provider-role-hierarchy]] for role definitions.
 
 **Fields affected**:
 
-| # | Target Field | Root Cause |
-|---|---|---|
-| 1 | `SN` | Auto-increment row number — not in source |
-| 2 | `FILE_LOAD_DATE` | ETL system timestamp — not in source |
-| 3 | `RECEIVED_DATE` | File receipt timestamp — not in source |
-| 4 | `FILE_NAME` | Source file name — metadata, not data |
-| 5 | `SIC_CODE` | Employer classification — not in claims |
-| 6 | `SIC_DESC` | SIC description — not in claims |
+| #   | Target Field     | Root Cause                                |
+| --- | ---------------- | ----------------------------------------- |
+| 1   | `SN`             | Auto-increment row number — not in source |
+| 2   | `FILE_LOAD_DATE` | ETL system timestamp — not in source      |
+| 3   | `RECEIVED_DATE`  | File receipt timestamp — not in source    |
+| 4   | `FILE_NAME`      | Source file name — metadata, not data     |
+| 5   | `SIC_CODE`       | Employer classification — not in claims   |
+| 6   | `SIC_DESC`       | SIC description — not in claims           |
 
 **Resolution**: Populated by ETL pipeline or platform, not by mapping.
 
@@ -194,7 +194,7 @@ See [[provider-role-hierarchy]] for role definitions.
 ## Related Pages
 
 - [[tmsis-cip004-segment]] — Missing CIP.004 diagnosis segment
-- [[tmsis-to-argha-mapping-output.json]] — Current mapping output
+- [[tmsis-to-sdl-crosswalk]] — T-MSIS→SDL/Argha crosswalk with gap analysis
 - [[tmsis-source]] — T-MSIS entity page with field inventory
 - [[fanout-patterns]] — Repeat group expansion patterns
 - [[provider-role-hierarchy]] — Provider role definitions

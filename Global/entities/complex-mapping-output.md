@@ -6,7 +6,7 @@ updated: 2026-07-05
 sources: [complex_mapping_corresponding_output.json, complex_map_input_payload.json, argha_claims.json]
 ---
 
-# Complex Mapping Output
+# Complex Mapping Output ((complex_mapping_corresponding_output.json, 2026), (complex_map_input_payload.json, 2026))
 
 **Source**: [[tmsis-source]] → [[argha-target-schema]]  
 **Engine**: FLAT_MAPPING_SYSTEM_PROMPT (Spark SQL)  

@@ -6,7 +6,7 @@ updated: 2026-07-05
 sources: [FLAT_MAPPING_SYSTEM_PROMPT.md, NESTED_MAPPING_SYSTEM_PROMPT.md, JOIN_PLANNER_SYSTEM_PROMPT.md]
 ---
 
-# Mapping Workflow
+# Mapping Workflow ((AGENTS.md, 2026), (FLAT_MAPPING_SYSTEM_PROMPT.md, 2026), (direct_output.json, 2026))
 
 The end-to-end pipeline from source ingestion to target output, composed of 8 sequential stages. See [[system-overview]] for the three engines this workflow orchestrates.
 

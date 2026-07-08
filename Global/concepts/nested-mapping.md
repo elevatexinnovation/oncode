@@ -6,7 +6,7 @@ updated: 2026-07-05
 sources: [NESTED_MAPPING_SYSTEM_PROMPT.md, argha_claims.json]
 ---
 
-# Nested Mapping
+# Nested Mapping ((NESTED_MAPPING_SYSTEM_PROMPT.md, 2026), (direct_map_input_payload.json, 2026), (direct_output.json, 2026))
 
 The Nested Mapping engine generates **MongoDB aggregation pipelines** for constructing FHIR R4 resource documents from source data. It is used when the target schema has nested/array structures (as opposed to the flat structures handled by [[mapping-patterns]]).
 

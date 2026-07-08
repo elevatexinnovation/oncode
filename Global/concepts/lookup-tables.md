@@ -6,7 +6,7 @@ updated: 2026-07-06
 sources: [healthcare rules.xlsx, sdl-med-claims.csv]
 ---
 
-# Lookup Tables & Reference Data
+# Lookup Tables & Reference Data ((healthcare rules.xlsx, 2026), (sdl-med-claims.csv, 2026), (direct_output.json, 2026))
 
 This page catalogs every lookup table, reference dataset, and value set definition used across the knowledge base. These definitions support [[mapping-patterns#lookup-mapping]] and inform [[confidence-scoring]] adjustments for healthcare standard alignment.
 

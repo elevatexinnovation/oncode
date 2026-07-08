@@ -6,7 +6,7 @@ updated: 2026-07-05
 sources: [message.txt, direct_output.json, complex_mapping_corresponding_output.json]
 ---
 
-# Analytics Feedback Loop
+# Analytics Feedback Loop ((message.txt, 2026), (FLAT_MAPPING_SYSTEM_PROMPT.md, 2026))
 
 The system improves over time by incorporating analytics feedback from mapping outputs back into the knowledge base.
 

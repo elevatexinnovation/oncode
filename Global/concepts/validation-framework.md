@@ -6,7 +6,7 @@ updated: 2026-07-05
 sources: [direct_output.json, complex_mapping_corresponding_output.json, AGENTS.md]
 ---
 
-# Validation Framework
+# Validation Framework ((AGENTS.md, 2026), (direct_output.json, 2026))
 
 Every mapping output must be validated against the source data, target schema, and business rules.
 

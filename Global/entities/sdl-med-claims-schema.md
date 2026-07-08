@@ -6,7 +6,7 @@ updated: 2026-07-05
 sources: [sdl-med-claims.csv]
 ---
 
-# SDL Med-Claims Schema
+# SDL Med-Claims Schema ((sdl-med-claims.csv, 2026))
 
 The SDL Med-Claims canonical schema defines 178 fields organized into 25 functional categories. It is the target output schema used by the Knowledge Base Compiler for medical claim data ingestion and mapping from source systems such as [[tpa-claims-source]] and [[tmsis-source]].
 
@@ -414,3 +414,4 @@ The financial block includes: PAIDAMT, BILLEDAMT, ALLOWEDAMT, PPOSAVINGAMT, ENPA
 - [[mapping-patterns]] — Mapping strategies (STRAIGHT, LOOKUP, INDIRECT, etc.)
 - [[mapping-decision-trees]] — Routing decisions for field-level mapping
 - [[flat-vs-nested-mapping]] — Structural comparison between SDL flat and Argha nested schemas
+- `raw/patients_csv_schema_template.csv` — Patient schema template (empty) related to SDL member demographic fields

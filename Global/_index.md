@@ -41,20 +41,16 @@ sources: [AGENTS.md, direct_map_input_payload.json, complex_map_input_payload.js
 | [[tpa-claims-source]] | TPA Claims Feed — ~120 fields across 11 groups, commercial claims | 2 |
 | [[tmsis-source]] | T-MSIS Medicaid — ~140+ CIP_002_* fields, 2 payloads with join chain | 2 |
 | [[tmsis-cip004-segment]] | T-MSIS CIP.004 Diagnosis Segment — missing from current payload | 0 |
-| [[pbm-pharmacy-source]] | PBM Pharmacy Claims — 68 fields, pharmacy-specific (new domain) | 0 |
-| [[dental-claims-source]] | Dental Claims — 32 fields, ADA codes, tests all 3 rule scenarios | 0 |
-| [[argha-target-schema]] | Argha standard Claims schema — 117 fields with flex fields 1-10 | 1 |
+| [[argha-target-schema]] | Argha standard Claims schema — 117 fields, 22 groups, flex fields 1-10 | 6 |
 | [[sdl-med-claims-schema]] | SDL Med-Claims canonical output — 178 fields across 25 categories | 1 |
 | [[tpa-to-sdl-mapping]] | Complete TPA→SDL 53-field rule catalog with MUTEX/CONFLICT/COALESCE | 3 |
 | [[tmsis-to-sdl-crosswalk]] | Proposed T-MSIS→SDL/Argha field-level crosswalk with gap analysis | 4 |
 | [[direct-mapping-output]] | Example direct mapping: TPA source → unified target, 28 mapped fields | 1 |
 | [[complex-mapping-output]] | Example complex mapping: T-MSIS source → Argha target, 100% NO MATCH | 1 |
+| [[argha-to-sdl-mapping]] | Argha→SDL field-level crosswalk — 30 fields mapped directly | 2 |
 | **Output files** | |
-| `tpa-to-sdl-mapping-output.json` | TPA→SDL flat mapping output — 53 fields, 53/53 ground truth match | — |
-| `tmsis-to-argha-mapping-output.json` | T-MSIS→Argha flat mapping output — 46/117 mapped, 71 NO MATCH | — |
-| `tpa-to-sdl-nested-output.json` | TPA→SDL nested MongoDB aggregation pipeline — topology staged | — |
-| `pbm-to-unified-mapping-output.json` | PBM→UNIFIED pharmacy mapping output — 51/51 fields, 0 bad refs | — |
-| `dental-to-unified-mapping-output.json` | Dental→UNIFIED — 19 1-rule, 7 2-rule, 5 NO MATCH, all 3 scenarios proven | — |
+| `tpa-to-argha-mapping-output.json` | TPA→Argha flat mapping output — 62/117 mapped, 55 NO MATCH | — |
+
 
 ## Comparisons
 | Page | Summary | Sources |

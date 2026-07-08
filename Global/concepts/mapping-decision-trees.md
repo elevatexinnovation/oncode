@@ -6,7 +6,7 @@ updated: 2026-07-05
 sources: [direct_output.json, FLAT_MAPPING_SYSTEM_PROMPT.md, NESTED_MAPPING_SYSTEM_PROMPT.md]
 ---
 
-# Mapping Decision Trees
+# Mapping Decision Trees ((FLAT_MAPPING_SYSTEM_PROMPT.md, 2026), (direct_output.json, 2026), (complex_mapping_corresponding_output.json, 2026))
 
 This page documents the decision logic for selecting between the 7 mapping strategies: **STRAIGHT**, **LOOKUP**, **INDIRECT**, **COALESCE**, **MUTEX**, **CONFLICT**, and **NO MATCH**. Each tree below is a text-based flowchart that leads from target field analysis to a strategy classification.
 

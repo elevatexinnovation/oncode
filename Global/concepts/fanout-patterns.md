@@ -13,7 +13,7 @@ This page documents all one-to-many (fanout) and many-to-one (collapse) structur
 - SDL target: DIAGCODE through TENTHDIAGDESC (10 positions, each with code + description = 20 fields)
 - T-MSIS: DIAG-CD-1 through DIAG-CD-9, plus PRNCPL-DIAG-CD, ADMTG-DIAG-CD (11+ positions)
 - Mapping insight: Source only has 3-4 diagnosis positions but target has 10. Positions 4-10 will be NO MATCH for TPA sources.
-- Carrier note: POA (Present on Admission) flags attach to diagnosis codes. POA_FIRSTDIAGCODE maps to FIRSTDIAGCODE.
+- Carrier note: POA (Present on Admission) flags attach to diagnosis codes. POA_FIRSTDIAGCODE maps to FIRSTDIAGCODE. ((direct_map_input_payload.json, 2026), (complex_map_input_payload.json, 2026), (direct_output.json, 2026), (sdl-med-claims.csv, 2026))
 
 ### Procedure Codes Fanout
 - TPA source: TPA_PROC_CODE (1 position)

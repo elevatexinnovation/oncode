@@ -16,7 +16,7 @@ SDL supports 7 provider roles:
 4. **ATNDNGPROVID / ATNDNGPROVNAME / ATNDNGPROVNPI** — Attending provider (inpatient)
 5. **OPRTNGPROVID / OPRTNGPROVNAME / OPRTNGPROVNPI** — Operating provider (surgical)
 6. **REFRNGPROVID / REFRNGPROVNAME / REFERNGPROVNPI** — Referring provider
-7. **OTHERPROV1-2** — Other providers (ID, NAME, NPI)
+7. **OTHERPROV1-2** — Other providers (ID, NAME, NPI) ((direct_map_input_payload.json, 2026), (complex_map_input_payload.json, 2026), (sdl-med-claims.csv, 2026))
 
 ### TPA Source Provider Model
 TPA has limited provider fields:

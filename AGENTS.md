@@ -8,7 +8,7 @@ raw/                          ← IMMUTABLE source artifacts (ground truth)
   complex_map_input_payload.json      T-MSIS source schema (~140 fields)
   argha_claims.json                   Argha target schema (117 fields)
   direct_output.json                  TPA→SDL mapping rules (53 fields, 136 rules)
-  complex_mapping_corresponding_output.json  T-MSIS→Argha mapping (100% NO MATCH)
+  complex_mapping_corresponding_output.json  Original T-MSIS→Argha mapping (historical — see Global/entities/ for current)
   FLAT_MAPPING_SYSTEM_PROMPT.md       8-stage flat mapping engine logic
   JOIN_PLANNER_SYSTEM_PROMPT.md       Join chain planning + schema merger
   NESTED_MAPPING_SYSTEM_PROMPT.md     Q1-Q8 pre-reasoning, topological staging
@@ -17,14 +17,14 @@ raw/                          ← IMMUTABLE source artifacts (ground truth)
   sdl-med-claims.csv                  Canonical 178-field output schema
   patients_csv_schema_template.csv    Patient schema template (empty)
 
-Global/                       ← LLM-maintained knowledge (regenerable)
+Global/                       ← Layer 2: Reusable domain knowledge (regenerable)
   _index.md                   Master catalog of all pages
   _log.md                     Chronological operation log
   overviews/                  High-level synthesis pages
     system-overview.md                System architecture overview
     mapping-workflow.md               End-to-end 8-stage mapping workflow
   concepts/                   Reusable domain concepts
-    knowledge-architecture.md         Two-level knowledge design
+    knowledge-architecture.md         Four-layer knowledge design
     mapping-patterns.md               7 mapping strategies catalog
     evidence-priority.md              Hierarchical evidence ranking
     confidence-scoring.md             Confidence formula with 6 adjustments
@@ -40,18 +40,50 @@ Global/                       ← LLM-maintained knowledge (regenerable)
     provider-role-hierarchy.md        7 provider roles, TPA vs T-MSIS vs SDL mapping
     fanout-patterns.md                Diagnosis 1-10, Procedure 1-6, Revenue 1-5, Modifier 1-4 expansion
     date-standardization.md           3 date formats, sentinel handling, MUTEX detection
+    mapping-gaps.md                   Catalog of 71 NO MATCH fields with root cause analysis
   entities/                   Source/target schema entities
     tpa-claims-source.md              TPA source ~120 fields with SDL mapping strategy
     tmsis-source.md                   T-MSIS source ~140+ fields across 2 payloads
+    tmsis-cip004-segment.md           T-MSIS CIP.004 diagnosis segment (missing from payload)
     argha-target-schema.md            Argha target 117-field schema with crosswalk
     sdl-med-claims-schema.md          Canonical 178-field SDL Med-Claims output schema
     tpa-to-sdl-mapping.md             Complete TPA→SDL 53-field rule catalog
     tmsis-to-sdl-crosswalk.md         Proposed T-MSIS→SDL/Argha crosswalk
     direct-mapping-output.md          Example: TPA source → unified target, 28 fields
-    complex-mapping-output.md         Example: T-MSIS → Argha, 100% NO MATCH
+    complex-mapping-output.md         Example: T-MSIS → Argha, 100% NO MATCH (historical output)
+    argha-to-sdl-mapping.md           Argha→SDL field-level crosswalk
+    tpa-to-argha-mapping-output.json  TPA→Argha flat mapping — 62/117 mapped, 55 NO MATCH
   comparisons/                Side-by-side analyses
     flat-vs-nested-mapping.md         Flat Spark SQL vs nested MongoDB aggregation
+
+Local/                        ← Layer 3: Client-specific overrides
+  _index.md                   Local index (inherits from Global/ if absent)
+  concepts/
+    knowledge-architecture.md         Local knowledge architecture override
+  entities/
+    tpa-to-sdl-nested-output.json     TPA→SDL nested MongoDB aggregation pipeline
+  argha/                      Argha-specific files
+    client-profile.md                 Argha client profile
+    field-overrides.md                Field-level mapping overrides
+    flex-field-mapping.md             Flex field 1-10 source resolution
+    value-set-mappings.md             Argha-specific code/value set mapping
+  rules/                      Client-specific mapping rule sets
+    tpa-to-argha-rules.md             TPA→Argha rule set
+    tmsis-to-argha-rules.md           T-MSIS→Argha rule set
 ```
+
+## Four-Layer System
+
+```
+raw/       → Global/   → Local/   → AGENTS.md
+(immutable)  (reusable)   (override)  (executive config)
+```
+
+**Inheritance rule**: `Local = Global + Local` — `Local/` starts as a full mirror of `Global/`. When resolving any file:
+- If the file exists in `Local/`, use it (client-specific override applies)
+- If the file does NOT exist in `Local/`, fall back to `Global/` (shared domain knowledge)
+
+This means a `Local/` file never needs to duplicate all of `Global/` — only the fields/pages that differ for that client. Every other page transparently inherits from `Global/`.
 
 ## Conventions
 
@@ -88,11 +120,15 @@ Global/                       ← LLM-maintained knowledge (regenerable)
 12. Document join chain if multi-payload (see [[join-planning]]).
 13. Update `Global/_index.md` with new/updated entries.
 14. Append to `Global/_log.md`.
+15. If client-specific: copy relevant file to `Local/` and apply overrides there.
 
 ### Query — Answer a question
 1. Read `Global/_index.md` to identify relevant pages.
-2. Drill into those pages for synthesized knowledge.
-3. Do NOT query raw artifacts — use the wiki as the compiled knowledge layer.
+2. Check `Local/` first for the same file path — if it exists, use it (overrides Global).
+3. If not found in `Local/`, fall back to `Global/` for the shared domain knowledge.
+4. Drill into those pages for synthesized knowledge.
+5. Do NOT query raw artifacts — use the wiki as the compiled knowledge layer.
+6. If multiple entity pages conflict on the same field, apply [[evidence-priority]] to resolve.
 
 ### Lint — Health-check the wiki
 1. Find orphan pages (no incoming [[links]]).
@@ -100,6 +136,8 @@ Global/                       ← LLM-maintained knowledge (regenerable)
 3. Find missing cross-references (pages with < 2 outgoing links).
 4. Flag contradictions between entity and concept pages.
 5. Suggest updates to `Global/_index.md`.
+6. Append lint findings to `Global/_log.md`.
+7. Check `Local/` files for drift from `Global/` originals — flag files that are identical to Global (unnecessary override) and files that diverged without a contradiction note.
 
 ### Map — Execute a full mapping pipeline
 See [[mapping-workflow]] for the complete 8-stage process:
@@ -120,10 +158,17 @@ See [[mapping-workflow]] for the complete 8-stage process:
   - **Gate 4b**: Apply Multi-Rule Mandate — emit competing candidates
   - **Gate 4c**: Calculate confidence score per [[confidence-scoring]]
 - Stage 5: Rule Generation (Nested Mapping)
+  - **Gate 5a**: Every `$project` / `$addFields` stage must reference only fields verified in the Stage 0 catalog
+  - **Gate 5b**: Verify aggregation pipeline stages are topologically ordered — raw fields (L0) → derived fields (L1) → arrays/joins (L2) → final shape (L3)
+  - **Gate 5c**: Every `$lookup` join key must match a field present in both source collections
+  - **Gate 5d**: Array expansions (diagnosis 1-10, procedure 1-6) must use `$filter` / `$cond` to exclude sentinel/empty values, not blindly emit all positions
+  - **Gate 5e**: Validate output shape matches the target schema before writing (see `raw/direct_output.json` for required structure)
 - Stage 6: Validation & Output
   - **Gate 6a**: Verify all source field references exist in the raw schema
-  - **Gate 6b**: Verify all target fields present (NO MATCH rules for unmapped)
-  - **Gate 6c**: Confidence scores differentiated per target field
+  - **Gate 6b**: Verify all target fields present (NO MATCH rules for unmapped). `total_mappings` must equal the array length of `mappings`
+  - **Gate 6c**: If any field has competing rules (multiple rule objects), confidence scores must be differentiated — not all identical
+  - **Gate 6d**: Verify all 9 required top-level keys are present: `status`, `mappings`, `joins`, `primary_table_name`, `primary_table_alias`, `filter_condition`, `total_mappings`, `reasoning`, `transformation_type`
+  - **Gate 6e**: `status` must be `"completed"`; `transformation_type` must be `"flat"` or `"nested"`
 - Stage 7: Knowledge Base Update
 
 ## Evidence Priority (highest to lowest)
@@ -260,6 +305,25 @@ Every mapping output must follow the format of `raw/direct_output.json` exactly:
 
 Required top-level keys: `status`, `mappings`, `joins`, `primary_table_name`, `primary_table_alias`, `filter_condition`, `total_mappings`, `reasoning`, `transformation_type`.
 
+### Rule Writing Convention (Flat Mapping)
+
+Every `"rule"` string must wrap source field references in an appropriate transformation function — **never bare field names**. Follow `raw/direct_output.json` exactly:
+
+| Data type | Pattern | Examples |
+|-----------|---------|---------|
+| String fields | `TRIM(<field>)` | `TRIM(TPA_CLM_ID)`, `TRIM(CIP_002_017)` |
+| Numeric amounts | `CAST(<field> AS DECIMAL(12,2))` | `CAST(TPA_ALLOWED_AMT AS DECIMAL(12,2))` |
+| Counts / sequences | `CAST(<field> AS INT)` | `CAST(TPA_CLM_LN_SEQ AS INT)` |
+| Dates | `TO_DATE(<field>, 'YYYY-MM-DD')` | `TO_DATE(TPA_DOB_DT, 'YYYY-MM-DD')` |
+| Conditional | `CASE WHEN TRIM(<flag>) = 'X' THEN TRIM(<val>) ... END` | `CASE WHEN TRIM(TPA_NETWORK_IND) = 'INN' THEN 'IN' ... END` |
+| Fallback chain | `COALESCE(TRIM(<a>), TRIM(<b>))` | `COALESCE(TPA_ENR_ADDR2, TPA_CLM_ADDR2)` |
+
+**Rules**:
+- **No bare field names** — `TPA_ENR_ADDR1` ❌ → `TRIM(TPA_ENR_ADDR1)` ✓
+- **No table alias prefixes** — `p0.TPA_ENR_ADDR1` ❌ → `TRIM(TPA_ENR_ADDR1)` ✓
+- **`COALESCE` / `CASE`** — inner field references must also be wrapped: `COALESCE(CAST(a AS DECIMAL(12,2)), CAST(b AS DECIMAL(12,2)))`
+- **`null`** — use for true NO MATCH only, not for fields that have a source but need a different strategy
+
 ## Handling a New Source
 
 When a new client provides a source schema, the LLM must:
@@ -272,6 +336,21 @@ When a new client provides a source schema, the LLM must:
 6. **Output** — emit JSON matching the format of `direct_output.json` exactly
 
 The knowledge base compounds: each new source adds patterns to [[transformation-patterns]], [[mapping-patterns]], [[mapping-decision-trees]], [[fanout-patterns]], and [[date-standardization]] that make the next mapping faster and more accurate.
+
+## Troubleshooting
+
+| Symptom | Likely Cause | Fix |
+|---------|-------------|-----|
+| Gate 6a: source field reference not found in schema | Field name guessed from heuristic instead of read from schema | Run Field Name Resolution Protocol Step 1 — extract exact `properties` keys from raw artifact |
+| Mapping confidence = 0.0 across all fields | No evidence found — profiled data (tier 1) and schema metadata (tier 4) both empty | Check `SOURCE_DATA_ANALYTICS` ran in Gate 0b; verify the artifact has a `data_dictionary` with `columns.properties` |
+| Local/ file not overriding Global/ | File path in Local/ doesn't match the Global/ path exactly | Local/ must mirror Global/ structure: `Global/entities/foo.md` → `Local/entities/foo.md` |
+| Orphan page in lint report | Page has no incoming [[wiki-links]] from any other page | Add at least one [[link]] from an existing page (usually `_index.md` or a concept page) |
+| COALESCE returning sentinel values | First choice is never null but contains sentinel (`PROF-NA`, `INST-NA`, `1900-01-01`) | Use MUTEX strategy instead of COALESCE — check claim type indicator first |
+| CONFLICT rules all have same confidence | No conflict % estimate was applied | Add conflict penalty per [[confidence-scoring]]: `-0.10 per 10%` conflict rate |
+| Nested pipeline references non-existent field | Stage ordering wrong — field used before it's computed | Verify topological order: L0 (raw) → L1 (derived) → L2 (arrays/joins) → L3 (final) |
+| Rule contains bare field name (no TRIM/CAST/TO_DATE) | Rule written as `TPA_ENR_ADDR1` instead of `TRIM(TPA_ENR_ADDR1)` | Apply Rule Writing Convention — wrap every field reference in appropriate function |
+| Table alias prefix in rule (p0./p1.) | Rule written as `p0.TPA_ENR_ADDR1` or `TRIM(p0.TPA_ENR_ADDR1)` | Remove `p0.`/`p1.` prefix — keep only bare field names inside functions |
+| Output JSON rejected by validator | Missing required top-level key | Check against required keys list: `status`, `mappings`, `joins`, `primary_table_name`, `primary_table_alias`, `filter_condition`, `total_mappings`, `reasoning`, `transformation_type` |
 
 ## Source Schema Reference
 - **SDL Med-Claims**: 178-field canonical output — see [[sdl-med-claims-schema]]

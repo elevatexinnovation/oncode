@@ -6,7 +6,7 @@ updated: 2026-07-05
 sources: [direct_output.json, direct_map_input_payload.json, argha_claims.json]
 ---
 
-# Direct Mapping Output
+# Direct Mapping Output ((direct_output.json, 2026), (direct_map_input_payload.json, 2026))
 
 **Source**: [[tpa-claims-source]] → [[argha-target-schema]]  
 **Engine**: FLAT_MAPPING_SYSTEM_PROMPT (Spark SQL)  

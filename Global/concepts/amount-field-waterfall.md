@@ -21,7 +21,7 @@ This page documents the relationships between all financial amount fields, the d
 | DEDUCTAMT | NUMBER(22) | Deductible amount |
 | NOTALLOWEDAMT | NUMBER(22) | Billed - Allowed (contractual adjustment) |
 | COBAMT | NUMBER(22) | Coordination of Benefits amount |
-| PLANEXCLAMT | NUMBER(22) | Plan limit exclusion amount |
+| PLANEXCLAMT | NUMBER(22) | Plan limit exclusion amount | ((direct_map_input_payload.json, 2026), (complex_map_input_payload.json, 2026), (argha_claims.json, 2026), (sdl-med-claims.csv, 2026))
 
 ### Financial Waterfall (from healthcare rules.xlsx samples, 2026)
 ```

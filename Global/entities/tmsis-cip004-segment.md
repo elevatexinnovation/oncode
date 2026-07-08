@@ -8,7 +8,7 @@ sources: [complex_map_input_payload.json, complex_mapping_corresponding_output.j
 
 # T-MSIS CIP.004 Diagnosis Segment
 
-**This segment is NOT present in the current `raw/complex_map_input_payload.json`.** It is a documented gap that blocks mapping of all diagnosis code/description fields in the T-MSIS→Argha scenario.
+**This segment is NOT present in the current `raw/complex_map_input_payload.json`.** It is a documented gap that blocks mapping of all diagnosis code/description fields in the T-MSIS→Argha scenario (complex_map_input_payload.json, 2026). See `complex_mapping_corresponding_output.json` and `healthcare rules.xlsx` (healthcare rules.xlsx, 2026) for gap documentation.
 
 ## What CIP.004 Contains (Expected)
 
@@ -60,6 +60,6 @@ These represent **17%** of target fields. See [[mapping-gaps#diagnosis-gap]].
 
 - [[tmsis-source]] — Parent T-MSIS entity with full field inventory
 - [[mapping-gaps]] — Catalog of all unmapped fields with root cause analysis
-- [[tmsis-to-argha-mapping-output.json]] — Current mapping output with 71 NO MATCH fields
+- [[tmsis-to-sdl-crosswalk]] — T-MSIS→SDL/Argha crosswalk with gap analysis
 - [[lookup-tables]] — ICD diagnosis code formats and standards
 - [[fanout-patterns]] — Diagnosis 1-10 expansion pattern

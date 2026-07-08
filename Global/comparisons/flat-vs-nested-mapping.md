@@ -6,7 +6,7 @@ updated: 2026-07-05
 sources: [FLAT_MAPPING_SYSTEM_PROMPT.md, NESTED_MAPPING_SYSTEM_PROMPT.md, direct_output.json]
 ---
 
-# Flat vs Nested Mapping
+# Flat vs Nested Mapping ((FLAT_MAPPING_SYSTEM_PROMPT.md, 2026), (NESTED_MAPPING_SYSTEM_PROMPT.md, 2026), (direct_output.json, 2026))
 
 ## Comparison Table
 

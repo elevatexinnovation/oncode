@@ -8,12 +8,12 @@ sources: [FLAT_MAPPING_SYSTEM_PROMPT.md, message.txt, AGENTS.md]
 
 # Evidence Priority
 
-When choosing between competing source fields for the same target, rank evidence by this hierarchy (highest to lowest). Higher-tier evidence beats a plausible name match every time.
+When choosing between competing source fields for the same target, rank evidence by this hierarchy (highest to lowest). Higher-tier evidence beats a plausible name match every time. (FLAT_MAPPING_SYSTEM_PROMPT.md, 2026)
 
 ## Tier 1 — Profiled Data Evidence
 > **Highest priority**
 
-From [[source-data-analytics]], the `SOURCE_DATA_ANALYTICS` block contains:
+From [[source-data-analytics]] (message.txt, 2026), the `SOURCE_DATA_ANALYTICS` block contains:
 - `columns[].null_ratio` — High null ratio = COALESCE/fallback candidate
 - `columns[].distinct_ratio` — Near-1.0 = key/identifier column
 - `columns[].label` — Healthcare code type (NPI/SSN/NDC/CPT/ICD/...) or HIGH_DR
@@ -53,7 +53,7 @@ From `x-*` attributes in JSON schemas ([[tpa-claims-source]], [[tmsis-source]]):
 ## Tier 5 — Field Name Pattern
 > **Lowest priority**
 
-Heuristic name matching only — when the field name sounds similar but no other evidence supports it.
+Heuristic name matching only — when the field name sounds similar but no other evidence supports it. (AGENTS.md, 2026)
 
 ## How This Affects Mapping
 

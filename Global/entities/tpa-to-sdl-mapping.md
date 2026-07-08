@@ -6,7 +6,7 @@ updated: 2026-07-05
 sources: [direct_output.json, direct_map_input_payload.json, FLAT_MAPPING_SYSTEM_PROMPT.md]
 ---
 
-# TPA-to-SDL Mapping
+# TPA-to-SDL Mapping ((direct_map_input_payload.json, 2026), (direct_output.json, 2026), (sdl-med-claims.csv, 2026))
 
 **Source**: [[tpa-claims-source]] (raw_claims, TPA_* prefix, ~120+ fields)  
 **Target**: SDL Med-Claims canonical schema (53 unified fields from direct_output.json)  

@@ -6,7 +6,7 @@ updated: 2026-07-05
 sources: [AGENTS.md, FLAT_MAPPING_SYSTEM_PROMPT.md, JOIN_PLANNER_SYSTEM_PROMPT.md, NESTED_MAPPING_SYSTEM_PROMPT.md, direct_output.json]
 ---
 
-# System Overview
+# System Overview ((AGENTS.md, 2026), (FLAT_MAPPING_SYSTEM_PROMPT.md, 2026), (JOIN_PLANNER_SYSTEM_PROMPT.md, 2026), (NESTED_MAPPING_SYSTEM_PROMPT.md, 2026), (direct_output.json, 2026))
 
 ## Architecture
 

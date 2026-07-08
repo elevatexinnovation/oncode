@@ -6,7 +6,7 @@ updated: 2026-07-05
 sources: [direct_map_input_payload.json, complex_map_input_payload.json, direct_output.json, argha_claims.json, healthcare rules.xlsx]
 ---
 
-# Date Standardization
+# Date Standardization ((direct_map_input_payload.json, 2026), (complex_map_input_payload.json, 2026), (direct_output.json, 2026), (complex_mapping_corresponding_output.json, 2026), (sdl-med-claims.csv, 2026))
 
 This page documents all date-related mapping patterns across the TPA commercial and T-MSIS Medicaid sources to the SDL/Argha target schema. The universal target format is `YYYY-MM-DD`.
 

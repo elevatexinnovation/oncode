@@ -8,7 +8,7 @@ sources: [message.txt, FLAT_MAPPING_SYSTEM_PROMPT.md]
 
 # Source Data Analytics
 
-When a source carries a sample dataset, a `<SOURCE_DATA_ANALYTICS>` block provides **profiled data evidence** — the highest tier in the [[evidence-priority]] hierarchy.
+When a source carries a sample dataset, a `<SOURCE_DATA_ANALYTICS>` block provides **profiled data evidence** (message.txt, 2026) — the highest tier in the [[evidence-priority]] hierarchy (FLAT_MAPPING_SYSTEM_PROMPT.md, 2026).
 
 ## Structure
 

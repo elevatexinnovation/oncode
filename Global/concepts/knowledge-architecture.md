@@ -8,9 +8,9 @@ sources: [AGENTS.md, direct_output.json]
 
 # Knowledge Architecture
 
-## Two-Level Design
+## Four-Layer Design
 
-The system uses a **two-level knowledge architecture** to separate reusable domain rules from client-specific data.
+The system uses a **four-layer knowledge architecture** to separate immutable sources, reusable domain rules, client-specific overrides, and configuration. (AGENTS.md, 2026)
 
 ### Global Knowledge (`Global/`)
 **Reusable across all clients**. Contains:
@@ -22,40 +22,34 @@ The system uses a **two-level knowledge architecture** to separate reusable doma
 | **Comparisons** | Side-by-side analyses | [[flat-vs-nested-mapping]] |
 | **Overviews** | System synthesis | [[system-overview]] |
 
-### Local Knowledge (future `Local/`)
-**Client-specific**. May extend or override Global but never erase it:
+### Local Knowledge (`Local/`)
+**Client-specific**. Extends or overrides Global but never erases it. Files in `Local/` mirror the `Global/` structure; any file present in `Local/` takes precedence for that client, while absent files fall back to `Global/`. The `Local/` directory currently contains 9 files — 6 client-specific (no Global counterpart) and 3 genuine overrides (diverged from Global).
 
 | Layer | Contents |
 |-------|----------|
-| **Raw Data** | Client source PDFs → parsed JSON |
-| **Source Dictionaries** | Custom field definitions, value sets |
-| **Profile Rules** | Source-specific profiling evidence |
-| **Overrides** | Client-specific mapping overrides |
-| **Analytics** | Source-specific analytics feedback |
+| **Client Profile** | Client-specific business rules and characteristics |
+| **Field Overrides** | Field-level mapping overrides diverging from Global |
+| **Value Set Mappings** | Client-specific code translations |
+| **Mapping Rules** | Client-specific rule sets for each source→target pair |
 
-## Three-Layer System (Karpathy Pattern)
+## Layer Architecture
 
-Following the [[system-overview]] architecture:
+Following the [[system-overview]] architecture (AGENTS.md, 2026):
 
 ```
-Layer 1: raw/          — Immutable sources (ground truth, never modified)
-Layer 2: Global/       — LLM-maintained markdown (regenerable)
-Layer 3: AGENTS.md     — Schema configuration (co-evolved with domain)
+raw/       → Global/   → Local/   → AGENTS.md
+(immutable)  (reusable)  (override)  (executive config)
 ```
 
 ## Inheritance Rules
 
-1. Local knowledge **extends** Global — never redefines a concept from scratch.
-2. When Local and Global conflict for the same field, Local wins for that client, but the Global definition is preserved.
+1. Local knowledge **extends** Global — never redefines a concept from scratch. (AGENTS.md, 2026)
+2. When Local and Global conflict for the same field, Local wins for that client, but the Global definition is preserved. (AGENTS.md, 2026)
 3. All mapping decisions cite their evidence with source (Evidence from [[evidence-priority]]).
-4. Contradictions between Global and Local are flagged as `> **CONTRADICTION**` blocks.
+4. Contradictions between Global and Local are flagged as `> **CONTRADICTION**` blocks. (AGENTS.md, 2026)
 
 ## Relationship to Mapping Outputs
 
-Output from the three engines [[mapping-patterns]] flows back into the knowledge base:
+Output from the two engines [[mapping-patterns]] flows back into the knowledge base (direct_output.json, 2026):
 - `direct_output.json` → updates [[tpa-claims-source]] entity, strengthens [[mapping-patterns]] patterns
 - `complex_mapping_corresponding_output.json` → reveals gaps in [[tmsis-source]] entity, triggers new pattern discovery
-
-## Open Questions
-
-> **OPEN QUESTION**: Should Local knowledge be stored as a parallel `Local/` directory or embedded in client-specific subdirectories? The current project has no `Local/` directory yet.

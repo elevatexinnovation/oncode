@@ -8,7 +8,7 @@ sources: [FLAT_MAPPING_SYSTEM_PROMPT.md, direct_output.json, AGENTS.md]
 
 # Confidence Scoring
 
-Every mapping rule receives a confidence score between 0.0 and 1.0, computed from the base similarity plus adjustments.
+Every mapping rule receives a confidence score between 0.0 and 1.0, computed from the base similarity plus adjustments. (FLAT_MAPPING_SYSTEM_PROMPT.md, 2026)
 
 ## Formula
 
@@ -19,6 +19,8 @@ Final Score   = min(1.0, Base + Sum of Adjustments)
 ```
 
 ## Adjustment Table
+
+From `direct_output.json` (2026) and [[FLAT_MAPPING_SYSTEM_PROMPT.md]]:
 
 | Adjustment | Value | When Applied |
 |------------|-------|-------------|
@@ -66,4 +68,4 @@ From [[evidence-priority]], a rule supported by **Tier 1** (profiled data) earns
 
 ## Differentiation Rule
 
-Rules for the same target field **MUST have different confidence scores**. Identical scores indicate the rules were not independently evaluated. See [[mapping-patterns#multi-rule-mandate]].
+Rules for the same target field **MUST have different confidence scores** (AGENTS.md, 2026). Identical scores indicate the rules were not independently evaluated. See [[mapping-patterns#multi-rule-mandate]].

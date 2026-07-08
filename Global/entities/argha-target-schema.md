@@ -2,8 +2,8 @@
 title: Argha Target Schema
 type: entity
 created: 2026-07-05
-updated: 2026-07-05
-sources: [argha_claims.json, direct_output.json, complex_mapping_corresponding_output.json, sdl-med-claims.csv]
+updated: 2026-07-08
+sources: [argha_claims.json, direct_output.json, complex_mapping_corresponding_output.json, sdl-med-claims.csv, direct_map_input_payload.json, complex_map_input_payload.json]
 ---
 
 # Argha Target Schema
@@ -15,11 +15,11 @@ sources: [argha_claims.json, direct_output.json, complex_mapping_corresponding_o
 
 ## Overview
 
-The Argha standard Claims schema with **117 fields** (x-pos 0–116) serving as the unified target for all source-to-target mapping. It covers member demographics, provider information, diagnosis codes (1–10), procedure codes, financial amounts, network information, provider roles, audit metadata, and 10 client-defined flex fields.
+The Argha standard Claims schema with **117 fields** (argha_claims.json, 2026) serving as the unified target for all source-to-target mapping. Cross-referenced against `sdl-med-claims.csv` (2026) for SDL compatibility. It covers member demographics, provider information, diagnosis codes (1–10), procedure codes, financial amounts, network information, provider roles, audit metadata, and 10 client-defined flex fields.
 
 ### Relationship to SDL Schema
 
-The Argha schema is a **customized subset of SDL** (`sdl-med-claims.csv`, 178 fields) adapted for commercial claims processing:
+The Argha schema is a **customized subset of SDL** (`sdl-med-claims.csv`, 2026, 178 fields) adapted for commercial claims processing:
 
 | Aspect | SDL (178 fields) | Argha (117 fields) |
 |--------|-------------------|---------------------|
@@ -301,19 +301,26 @@ Custom attributes for client-specific needs (e.g., employer group, wellness prog
 | Source | Target Used | Fields Mapped | Status |
 |--------|-------------|--------------|--------|
 | [[tpa-claims-source]] | `Unified_Claims_Data_Warehouse_sublayout_1` (SDL) | 28 of 178 SDL fields | Completed — see [[direct-mapping-output]] |
-| [[tpa-claims-source]] | Argha | 0 of 117 | **NO MATCH** — the TPA mapping was written for SDL field names, not Argha. All Argha fields require remapping from TPA. |
-| [[tmsis-source]] | Argha | 0 of 117 | **NO MATCH** (automated) — see [[complex-mapping-output]]. The semantic engine found no alignments between T-MSIS CIP_002/CIP_003 fields and Argha field names/descriptions. |
-| [[tmsis-to-sdl-crosswalk]] | Argha | ~80 proposed (manual) | **Proposed** — expert-driven crosswalk from T-MSIS to SDL/Argha. See [[tmsis-to-sdl-crosswalk]] for full field-by-field proposals. |
+| [[tpa-claims-source]] | Argha | 62 of 117 | **Completed** — 25 STRAIGHT, 15 CONFLICT, 4 COALESCE, 1 MUTEX, 3 LOOKUP, 5 DERIVED, 9 INDIRECT, 55 NO MATCH. Output: `tpa-to-argha-mapping-output.json`. See [[Local/rules/tpa-to-argha-rules]] and [[Local/argha/field-overrides]]. |
+| [[tmsis-source]] | Argha | 46 of 117 | **Completed** — first automated output ([[complex-mapping-output]]) returned 100% NO MATCH. Revised mapping via [[tmsis-to-sdl-crosswalk]] produces 46 actual rules. See [[Local/rules/tmsis-to-argha-rules]]. |
+| [[argha-to-sdl-mapping]] | SDL | 30 of 178 | **Completed** — field-level crosswalk mapping Argha field names to SDL equivalents. |
+
+**NO MATCH root causes** (55 for TPA, 71 for T-MSIS):
+- **TPA source limitations**: 5 diagnosis positions (DX_PRIN + DX_ADMIT + DX2 + DX3 + DX4 → positions 6–10 = NO MATCH), zero CPT/procedure/revenue/modifier fields, only rendering provider (no attending/billing/operating/referring/servicing positions), no claim status code, no payer name field (TPA_FEED_SRC='CLAIMSPRO5' is a system tag), no provider address/ZIP, no SIC desc, no plan name, and 10 flex fields are placeholders by design.
+- **T-MSIS source limitations**: Missing CIP.004 diagnosis segment (diagnosis codes 2–10 unmapped), missing member demographics (gender, DOB, relationship), no NPI fields, no address fields.
+- See [[mapping-gaps]] for full 71-field NO MATCH catalog with 8 root cause categories.
 
 ### Key Mapping Reality
 
-The `direct_output.json` maps TPA source fields to **SDL** target field names (`CLAIM_NUMBER`, `MEM_ID`, `FROMDATE`, etc.), **not** to Argha names (`claim_number`, `member_id`, `service_date`, etc.). Despite the semantic near-identity of the fields, the mapping cannot be directly applied — every rule target must be renamed to its Argha equivalent. The `complex_mapping_corresponding_output.json` (T-MSIS → Argha) returned **NO MATCH for every field** because T-MSIS uses CMS-coded names (CIP_002_*) with verbose Medicaid-oriented descriptions that fell below the semantic similarity threshold.
+The `direct_output.json` maps TPA source fields to **SDL** target field names (`CLAIM_NUMBER`, `MEM_ID`, `FROMDATE`, etc.), **not** to Argha names (`claim_number`, `member_id`, `service_date`, etc.). The TPA→Argha mapping (`tpa-to-argha-mapping-output.json`) applies 61 mapping rules using 7 strategies (STRAIGHT, CONFLICT, COALESCE, MUTEX, LOOKUP, DERIVED, INDIRECT). The `complex_mapping_corresponding_output.json` (T-MSIS → Argha) originally returned **NO MATCH for every field** because T-MSIS uses CMS-coded names (CIP_002_*) with verbose Medicaid-oriented descriptions that fell below the semantic similarity threshold. A revised expert-driven mapping via [[tmsis-to-sdl-crosswalk]] raised this to 46 fields.
+
+**All 117 fields have been classified** — every field has a strategy assignment. The NO MATCH fields (55 for TPA, 71 for T-MSIS) are genuine source schema limitations, not KB gaps. See `tpa-to-argha-mapping-output.json` and [[Local/rules/tpa-to-argha-rules]] for the complete rule sets.
 
 ---
 
-## Proposed T-MSIS Mappings (via [[tmsis-to-sdl-crosswalk]])
+## T-MSIS Mappings (via [[tmsis-to-sdl-crosswalk]])
 
-The [[tmsis-to-sdl-crosswalk]] page documents a manual, expert-driven proposal mapping ~80 T-MSIS CIP_002/CIP_003 fields to Argha equivalents. Key confirmed mappings:
+The [[tmsis-to-sdl-crosswalk]] page documents the expert-driven mapping of ~80 T-MSIS CIP_002/CIP_003 fields to Argha equivalents. The resulting [[Local/rules/tmsis-to-argha-rules]] produces 46 actual mapping rules. Key confirmed mappings:
 
 | Argha Field | T-MSIS Source | Strategy |
 |-------------|---------------|----------|
@@ -360,7 +367,7 @@ The [[tmsis-to-sdl-crosswalk]] page documents a manual, expert-driven proposal m
 
 ## Key Mapping Challenges
 
-1. **Diagnosis codes 1–10**: TPA source has only 3 diagnosis code positions (PRINDIAG, ADMITDIAG, DX2-4); Argha expects 10. Need COALESCE or INDIRECT mappings for codes 5–10. T-MSIS CIP_002/CIP_003 payload has no diagnosis code fields at all — gap requires CIP.004 segment.
+1. **Diagnosis codes 1–10**: TPA source has TPA_DX_PRIN_CD (principal), TPA_DX_ADMIT_CD (admitting), TPA_DX2_CD (secondary), TPA_DX3_CD (third), TPA_DX4_CD (fourth) — 5 total positions; Argha expects 10. Map: DX_PRIN→diagnosis_code, DX_ADMIT→diagnosis_code2, DX2→diagnosis_code3, DX3→diagnosis_code4, DX4→diagnosis_code5. Positions 6–10 are NO MATCH. T-MSIS CIP_002/CIP_003 payload has no diagnosis code fields — gap requires CIP.004 segment.
 2. **Procedure codes**: TPA has no CPT/HCPCS/ICD procedure code fields in the mapped section; Argha expects all three types plus modifiers. T-MSIS has 6 procedure slots with flag-based routing.
 3. **Provider roles**: Argha has 5 distinct provider role pairs (referring, billing, servicing, attending, operating); TPA has rendering + attending + billing. T-MSIS covers all 5 roles plus facility-level providers.
 4. **Financial fields**: Argha has 11 financial amount fields; TPA has limited financials. T-MSIS has extensive header and line-level financial fields with COALESCE candidates.
@@ -391,10 +398,11 @@ All flex fields are VARCHAR2 with no maxLength constraint. They accept any clien
 
 ## Evidence Priority Applied
 
-Per [[evidence-priority]], the descriptions and datatypes above reflect:
-1. **Schema metadata** (x-datatype, field name, description) — from `argha_claims.json`
-2. **Field name pattern** — heuristic matching to healthcare EDI standards (837P, 837I, UB-04, HCFA-1500)
-3. **Not yet profiled** — `null_ratio` and `distinct_ratio` profiling is pending via [[source-data-analytics]]
+Per [[evidence-priority]], the field documentation above reflects:
+1. **Schema metadata** (x-datatype, field name, description) — from `argha_claims.json` (Tier 4)
+2. **Field name pattern** — heuristic matching to healthcare EDI standards (837P, 837I, UB-04, HCFA-1500) (Tier 5)
+3. **Mapping evidence** — mapping outcomes from TPA→Argha (56 fields) and T-MSIS→Argha (46 fields) fed back as empirical evidence for target-side patterns
+4. **Not profiled** — `argha_claims.json` has no sample data (`sample_data.profiler` is empty), so no `null_ratio`/`distinct_ratio` profiling is available. This is expected for a target schema — profiling applies to sources, not targets.
 
 ---
 
@@ -407,7 +415,7 @@ Per [[evidence-priority]], the descriptions and datatypes above reflect:
 - [[flat-vs-nested-mapping]] — Flat vs. nested mapping strategy comparison
 - [[mapping-patterns]] — Mapping strategy definitions (STRAIGHT, LOOKUP, INDIRECT, MUTEX, etc.)
 - [[direct-mapping-output]] — TPA → SDL automated mapping results
-- [[complex-mapping-output]] — T-MSIS → Argha automated mapping results (all NO MATCH)
+- [[complex-mapping-output]] — T-MSIS → Argha automated mapping results (revised to 46 fields)
 - [[join-planning]] — Multi-table join chain optimization
 - [[fanout-patterns]] — Row expansion for repeated field groups
 - [[evidence-priority]] — Evidence hierarchy for mapping confidence
@@ -415,3 +423,11 @@ Per [[evidence-priority]], the descriptions and datatypes above reflect:
 - [[provider-role-hierarchy]] — Provider role mapping patterns
 - [[amount-field-waterfall]] — Financial amount field mapping strategy
 - [[date-standardization]] — Date format standardization rules
+- [[mapping-gaps]] — 71-field NO MATCH catalog with root cause analysis
+- [[transformation-patterns]] — 27 transformation functions
+- [[mapping-decision-trees]] — 6 decision trees for strategy selection
+- [[lookup-tables]] — Field type definitions, claim number formats, code sets
+- [[Local/rules/tpa-to-argha-rules]] — TPA→Argha rule set (56 mapped fields)
+- [[Local/rules/tmsis-to-argha-rules]] — T-MSIS→Argha rule set (46 mapped fields)
+- [[Local/argha/field-overrides]] — Argha-specific naming and strategy overrides
+- [[Local/argha/client-profile]] — Argha client profile

@@ -15,7 +15,7 @@ sources: [direct_map_input_payload.json, direct_output.json]
 
 ## Overview
 
-A TPA commercial claims feed with 117 fields organized into identity, member demographics, addresses, contact info, dates, claim context, diagnosis, procedure, provider, financial, and POS/facility groups. The schema was designed to include non-coalesce confusion fields for testing MUTEX, CONFLICT, and COALESCE scenarios across all field categories.
+A TPA commercial claims feed with 117 fields (direct_map_input_payload.json, 2026) organized into identity, member demographics, addresses, contact info, dates, claim context, diagnosis, procedure, provider, financial, and POS/facility groups. The mapping rules in this page are validated against `direct_output.json` (2026). The schema was designed to include non-coalesce confusion fields for testing MUTEX, CONFLICT, and COALESCE scenarios across all field categories.
 
 ## Field Inventory by Group
 
@@ -234,6 +234,44 @@ A TPA commercial claims feed with 117 fields organized into identity, member dem
 | TO_DATE | TPA_TO_DT | TPA_DISCH_DT | ~13% (inpatient only) |
 | POS_CODE | TPA_POS_CD | TPA_INST_POS_CD | ~28% (null), `'00'` (sentinel) |
 | POS_DESC | TPA_POS_DESC | TPA_FACIL_TYPE_DESC | Unknown |
+
+## Argha Target Crosswalk
+
+When mapping TPA fields to the [[argha-target-schema]] (117 fields), these rules differ from the SDL mapping above:
+
+### Critical Field Mapping Corrections
+
+| Argha Field | TPA Source | Strategy | Note |
+|-------------|-----------|----------|------|
+| `payer_name` | **NO MATCH** | NO MATCH | TPA_FEED_SRC always equals 'CLAIMSPRO5' — it is the system source tag, NOT a payer name. TPA has no payer name field. |
+| `subscriber_id` | TPA_PAYER_MBR_ID or TPA_MBR_INTERNAL_ID | INDIRECT | TPA_GRP_ID is the group/employer enrollment ID (maps to SDL's ENROLL_ID), NOT a subscriber identifier. Use member IDs as proxies. |
+| `claim_type` | TPA_CLM_TYPE_CD | LOOKUP | Map INP/OUT/PRO → 'MEDICAL', RX → 'PHARMACY', DME → 'DME', BH → 'BEHAVIORAL HEALTH'. TPA_CLM_TYPE_LBL is an alternative. |
+| `diagnosis_code` | TPA_DX_PRIN_CD | STRAIGHT | Principal diagnosis |
+| `diagnosis_code2` | TPA_DX_ADMIT_CD | STRAIGHT | Admitting/presenting diagnosis — second position |
+| `diagnosis_code3` | TPA_DX2_CD | STRAIGHT | Secondary diagnosis — third position |
+| `diagnosis_code4` | TPA_DX3_CD | STRAIGHT | Third diagnosis — fourth position |
+| `diagnosis_code5` | TPA_DX4_CD | STRAIGHT | Fourth diagnosis — fifth position |
+| `diagnosis_code6-10` | **NO MATCH** | NO MATCH | TPA has only 4 secondary diagnosis positions (DX_PRIN + DX_ADMIT + DX2 + DX3 + DX4 = 5 total, leaving positions 6-10 unmapped) |
+| `provider_id` | TPA_NPI_REGISTRY_VAL | INDIRECT | TPA has no proprietary provider ID. NPI serves as the closest identifier. |
+| `attending_provider_id` | TPA_ATND_NPI | INDIRECT | TPA has no attending provider ID. NPI serves as proxy. |
+| `servicing_provider_id` | TPA_RNDR_NPI | INDIRECT | TPA rendering NPI maps to servicing provider role. |
+| `billing_provider_id` | TPA_BILL_NPI | INDIRECT | TPA billing NPI maps to billing provider ID. |
+
+### Diagnosis Position Map (TPA → Argha)
+
+| Argha Position | TPA Source | Field Description | Always Populated |
+|---------------|-----------|-------------------|:---:|
+| `diagnosis_code` | TPA_DX_PRIN_CD | Principal/primary ICD-10-CM | Yes |
+| `diagnosis_code2` | TPA_DX_ADMIT_CD | Admitting diagnosis (presenting reason) | Yes (institutional) |
+| `diagnosis_code3` | TPA_DX2_CD | Secondary diagnosis | No |
+| `diagnosis_code4` | TPA_DX3_CD | Third diagnosis | No |
+| `diagnosis_code5` | TPA_DX4_CD | Fourth diagnosis | No |
+| `diagnosis_code6-10` | — | No TPA source | — |
+
+### TPA Source Fields With No Argha Equivalent (and vice versa)
+
+- **TPA-only** (used for discrimination/condition logic, no direct Argha target): TPA_PLAN_CHANGE_IND, TPA_PLAN_CHANGE_DT, TPA_NAME_CHANGE_IND, TPA_ADDR_CHANGE_IND, TPA_ADDR_CHANGE_DT, TPA_RESUBMIT_IND, TPA_REPRICE_IND, TPA_NETWORK_IND, TPA_NPI_TYPE_CD, TPA_CURRENCY, TPA_COVERED_CHG_AMT, TPA_GROSS_PAID_AMT, TPA_ENR_FULL_ADDR, TPA_CLM_FULL_ADDR, TPA_INST_CLM_REF, TPA_PRO_CLM_REF, TPA_DOB_TXT, TPA_CLM_GENDER_CD
+- **Argha-only** (no TPA source): CPT codes (3), ICD procedure codes (5), modifier codes/desc (5), revenue codes (5), procedure type/code/desc (3), diagnosis positions 6-10 (10 fields), flex fields (10), HCPCS, provider ZIP, SIC code/desc, plan name, discharge status, service units, network ID/name, referring/operating provider IDs/names (4), attending provider name, population type, file load date, file name
 
 ## Sentinel Values Reference
 

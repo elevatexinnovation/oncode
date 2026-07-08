@@ -6,7 +6,7 @@ updated: 2026-07-05
 sources: [JOIN_PLANNER_SYSTEM_PROMPT.md]
 ---
 
-# Join Planning
+# Join Planning ((JOIN_PLANNER_SYSTEM_PROMPT.md, 2026), (complex_map_input_payload.json, 2026))
 
 The Join Planner identifies a **minimal join chain** connecting all tables into a single flat structure, which the Schema Merger (defined in `JOIN_PLANNER_SYSTEM_PROMPT.md`) then unifies.
 
