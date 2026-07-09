@@ -193,3 +193,11 @@ sources: []
 - **README.md expanded**: Architecture diagram, wiki structure, key pages.
 - **Pages total**: 35 (2 overviews, 18 concepts, 12 entities, 1 comparison, 1 index, 1 log).
 - **Validation logic**: All gates remain in AGENTS.md — no separate scripts needed. Validation is handled by the LLM via the 21 verification gates (Gates 0a–6e).
+
+## [2026-07-09] expand | Web source ingestion pipeline
+- **What**: Added web scraping capability to the knowledge base compiler — allows scraping client blog/news URLs and extracting structured knowledge into the existing Local/ structure.
+- **New script (1)**: `scripts/scrape_web.sh` — fetches URL content via curl+pandoc, saves raw markdown to `Local/web/<client>/`, updates source metadata.
+- **New pages (3)**: `Local/web/_index` (web sources catalog), `Local/web/argha/sources` (source metadata), `Local/web/argha/extracted-knowledge` (accumulated insights template).
+- **AGENTS.md updated**: Added Web overlay section to Four-Layer+Web architecture, Web Ingest step (step 16) to Ingest workflow, `Local/web/` and `scripts/` to directory layout.
+- **Global/knowledge-architecture.md updated**: Described Web overlay as optional enrichment layer.
+- **Local/_index.md updated**: Added Web Sources section with links to new pages.

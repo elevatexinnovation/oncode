@@ -26,5 +26,12 @@ sources: [AGENTS.md]
 | [[rules/tpa-to-argha-rules]] | TPA commercial → Argha rule set |
 | [[rules/tmsis-to-argha-rules]] | T-MSIS Medicaid → Argha rule set |
 
+### Web Sources
+| Page | Summary |
+|------|---------|
+| [[web/_index]] | Catalog of all web sources |
+| [[web/argha/sources]] | Argha web source log |
+| [[web/argha/extracted-knowledge]] | Accumulated insights from scraped Argha web content |
+
 ### Inherited from Global (fallback)
 All concept pages, entity pages, overviews, and comparisons not listed above inherit from `Global/`.

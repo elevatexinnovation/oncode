@@ -2,13 +2,15 @@
 title: Knowledge Architecture
 type: concept
 created: 2026-07-05
-updated: 2026-07-05
+updated: 2026-07-09
 sources: [AGENTS.md, direct_output.json]
 ---
 
 # Knowledge Architecture
 
-## Four-Layer Design
+## Four-Layer + Web Design
+
+A **Web overlay** (`Local/web/`) enriches the architecture by adding scraped blog/news content as client-specific context. Raw scrapes are stored in `Local/web/<client>/` alongside an `extracted-knowledge.md` that accumulates LLM-processed insights. These insights flow into the existing `Local/` structure — client profiles, field overrides, and mapping rules — making the knowledge base responsive to unstructured sources like press releases and blog posts. (AGENTS.md, 2026)
 
 The system uses a **four-layer knowledge architecture** to separate immutable sources, reusable domain rules, client-specific overrides, and configuration. (AGENTS.md, 2026)
 
@@ -40,6 +42,8 @@ Following the [[system-overview]] architecture (AGENTS.md, 2026):
 raw/       → Global/   → Local/   → AGENTS.md
 (immutable)  (reusable)  (override)  (executive config)
 ```
+
+Optionally, a **Web overlay** (`Local/web/<client>/`) sits alongside `Local/` to store scraped blog/news content as raw markdown per scrape date, plus an `extracted-knowledge.md` that accumulates LLM-processed insights. These insights flow into client profile, field overrides, and mapping rules — making the knowledge base responsive to unstructured sources like press releases and blog posts. (AGENTS.md, 2026)
 
 ## Inheritance Rules
 

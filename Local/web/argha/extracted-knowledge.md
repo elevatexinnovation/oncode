@@ -1,0 +1,34 @@
+---
+title: Argha Extracted Web Knowledge
+type: concept
+created: 2026-07-09
+updated: 2026-07-09
+sources: []
+---
+
+# Argha Extracted Web Knowledge
+
+> Processed insights from scraped web content about Argha Healthcare Solutions. This page accumulates structured knowledge from blog posts, news articles, and other web sources — one section per scrape session.
+
+## Extraction Categories
+
+Each scrape is analyzed for:
+
+| Category | Description | KB Impact |
+|----------|-------------|-----------|
+| **Business Context** | Priorities, partnerships, regulatory changes | Updates [[../argha/client-profile]] |
+| **Field Hints** | Data format changes, new code sets, standards adoption | Updates [[../argha/field-overrides]] |
+| **Terminology** | Domain-specific jargon, abbreviations | Updates [[lookup-tables]] |
+| **Mapping Rules** | Specific field preferences or transformations | Updates [[../../rules/tpa-to-argha-rules]] |
+
+## Scrapes
+
+*No scrapes yet. Run `scripts/scrape_web.sh argha <url>` to begin.*
+
+---
+
+## Related Pages
+
+- [[web/argha/sources]] — Source log of all scrapes
+- [[../argha/client-profile]] — Argha client profile
+- [[../argha/field-overrides]] — Field-level mapping overrides

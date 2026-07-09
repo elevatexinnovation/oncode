@@ -76,14 +76,24 @@ Local/                        ← Layer 3: Client-specific overrides
   rules/                      Client-specific mapping rule sets
     tpa-to-argha-rules.md             TPA→Argha rule set
     tmsis-to-argha-rules.md           T-MSIS→Argha rule set
+  web/                        Web-scraped client content (per client)
+    _index.md                         Catalog of all web sources
+    argha/                            Argha web scrapes
+      sources.md                      Source metadata (URLs, dates, labels)
+      extracted-knowledge.md          Accumulated insights from all scrapes
+
+scripts/                      ← Utility scripts
+  scrape_web.sh               Web scraping tool (curl + pandoc)
 ```
 
-## Four-Layer System
+## Four-Layer + Web
 
 ```
 raw/       → Global/   → Local/   → AGENTS.md
 (immutable)  (reusable)   (override)  (executive config)
 ```
+
+**Web overlay**: `Local/web/<client>/` stores scraped blog/news content as raw markdown per scrape date, plus an `extracted-knowledge.md` that accumulates LLM-processed insights. These insights flow into client profile, field overrides, and mapping rules within the existing `Local/` structure. Web scraping is a one-time manual trigger per URL (see Ingest step 16).
 
 **Inheritance rule**: `Local = Global + Local` — `Local/` starts as a full mirror of `Global/`. When resolving any file:
 - If the file exists in `Local/`, use it (client-specific override applies)
@@ -127,6 +137,13 @@ This means a `Local/` file never needs to duplicate all of `Global/` — only th
 13. Update `Global/_index.md` with new/updated entries.
 14. Append to `Global/_log.md`.
 15. If client-specific: copy relevant file to `Local/` and apply overrides there.
+16. **Web sources** (if client provides blog/news URLs):
+    a. Run `scripts/scrape_web.sh <client> <url>` to fetch and save raw content to `Local/web/<client>/`
+    b. LLM-process the scraped content for: business context, field hints, overrides, terminology
+    c. Update `Local/web/<client>/extracted-knowledge.md` with structured insights
+    d. Update `Local/<client>/client-profile.md` and `Local/<client>/field-overrides.md` as needed
+    e. Update `Local/web/_index.md` with new source entries
+    f. Append to `Global/_log.md`
 
 ### Query — Answer a question
 1. Read `Global/_index.md` to identify relevant pages.
