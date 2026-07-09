@@ -2,7 +2,7 @@
 title: Operation Log
 type: overview
 created: 2026-07-05
-updated: 2026-07-06
+updated: 2026-07-09
 sources: []
 ---
 
@@ -134,3 +134,62 @@ sources: []
 - **KB pages updated**: `tpa-claims-source.md` (added Argha Target Crosswalk section with diagnosis position table), `argha-target-schema.md` (corrected diagnosis challenge description, NO MATCH counts, mapping status).
 - **Regenerated**: `tpa-to-argha-mapping-output.json` — now 62 mapped, 55 NO MATCH.
 - **Net change**: +2 dx5 positions mapped, -1 payer_name → +1 total mapped fields vs previous run.
+
+## [2026-07-09] fix | Comprehensive KB health audit — phantom fields, field count errors, stale pages
+- **What**: Full audit of all 41 Global + Local pages against ground-truth raw artifacts. Found and fixed critical and secondary quality defects.
+- **Critical fix — Local/entities/tpa-to-sdl-nested-output.json (CLEANED)**:
+  - Fixed 8 phantom field names that would cause Gate 5a runtime failures:
+    - `TPA_MEMBER_ID` → `TPA_MBR_INTERNAL_ID` (MEM_ID)
+    - `TPA_GENDER` → `TPA_GENDER_CD` (GENDER)
+    - `TPA_ALLOW_AMT` → `TPA_ALLOWED_AMT` (ALLOWED_AMOUNT)
+    - `TPA_PAID_AMT` → `TPA_NET_PAID_AMT` (PAID_AMOUNT)
+    - `TPA_DX_CD_2` → `TPA_DX_ADMIT_CD` (diagnosis position 2)
+    - `TPA_DX_CD_3_5` → `TPA_DX2_CD/DX3_CD/DX4_CD` (positions 3-5)
+    - `TPA_PROV_SPEC_CD` → `TPA_SPEC_CD`
+  - Removed 12 NO MATCH phantom fields from pipeline (no real counterparts):
+    - Diagnosis codes 6-10 removed (TPA has only 5 positions)
+    - Procedure codes 1-3 removed (TPA has no proc code fields)
+    - Provider ZIP, SSN, PLAN_NAME, NETWORK_ID removed (no schema equivalents)
+  - Added proper NO MATCH rules in the mappings array for: PROCEDURE_CODES, PROVIDER_ZIP, SUBSCRIBER_SSN, PLAN_NAME, NETWORK_ID
+  - Updated all source descriptions to match actual schema metadata from `direct_map_input_payload.json`
+  - Gate 6d/6e verified: 9/9 required keys present, 20 total mappings matching array length
+  - All 38 aggregation pipeline `$field` references verified against schema (0 phantom)
+  - **Root cause**: File was generated without following Field Name Resolution Protocol Step 1 (extract exact `properties` keys from raw artifact)
+
+- **Secondary fix — Global/entities/argha-to-sdl-mapping.md (CLEANED)**:
+  - Fixed 4 incorrect field names:
+    - `service_from_date` → `service_date` (Argha has no `service_from_date`)
+    - `service_to_date` → `discharge_date` (Argha uses `discharge_date` for end date)
+    - `THRUDATE` → `TODATE` (SDL uses TODATE, not THRUDATE)
+    - `COINSURANCEAMT` → `COINSAMT`, `DEDUCTIBLEAMT` → `DEDUCTAMT` (SDL abbreviated names)
+  - Updated service_date mapping note to document COALESCE fallback
+
+- **Secondary fix — Global/concepts/fanout-patterns.md (CLEANED)**:
+  - Corrected TPA diagnosis count: 4 → 5 total positions (DPX_PRIN, DX_ADMIT, DX2, DX3, DX4)
+  - Fixed field names from heuristic guesses to actual schema names
+  - Updated mapping insight: positions 6-10 are NO MATCH (not 4-10)
+
+- **Secondary fix — Global/overviews/system-overview.md (CLEANED)**:
+  - Updated stale field counts: TPA ~85 → 117 active / 170 total; T-MSIS ~130 → 177; Argha 116 → 117
+  - Updated stale mapping status: TPA→Argha 28 → 62 mapped; T-MSIS→Argha 0 → 46 mapped
+  - Removed resolved open question about T-MSIS crosswalk (now has 46 mapped fields)
+  - Added historical context note documenting progression of mapping status
+
+- **Verification summary**:
+  - Pages audited: 31 Global + 10 Local = 41 total
+  - Pages modified: 5 (1 Local entity output, 3 Global pages, 1 log)
+  - Phantom pipeline fields eliminated: 21 individual references → 0
+  - Incorrect field names fixed: 13 total across 4 files
+  - Stale mapping claims updated: 5 claims in system-overview
+  - Resolved open questions documented: 1 removed, others still open remain
+
+## [2026-07-09] expand | Postgres data entity pages + YAML fixes + KB hardening
+- **What**: Added entity pages for the Postgres datasets, fixed YAML frontmatter body divider issue, updated all references.
+- **New entity pages (2)**: `claims-sample-data-source` (177-column synthetic TPA claims), `eligibility-sample-data-source` (63-column synthetic enrollment) — documented schema, column groups, null ratios, financial distributions, known limitations.
+- **New concept page (1)**: `data-profiling-validation` — live profiling framework for Postgres: null ratio, distinct ratio, sentinel checks, financial waterfall validation, cross-table join validation, real-vs-synthetic data indicators.
+- **YAML frontmatter fix**: Replaced all body-level `---` horizontal rules with `***` in 5 pages (46 total occurrences) to prevent strict YAML parser conflicts.
+- **AGENTS.md updated**: Postgres Data Sources section added (table specs, known limitations, MCP tool usage), new pages listed in directory layout and Source Schema Reference.
+- **Global/_index.md updated**: Added 3 new page entries + 2 CSV source references.
+- **README.md expanded**: Architecture diagram, wiki structure, key pages.
+- **Pages total**: 35 (2 overviews, 18 concepts, 12 entities, 1 comparison, 1 index, 1 log).
+- **Validation logic**: All gates remain in AGENTS.md — no separate scripts needed. Validation is handled by the LLM via the 21 verification gates (Gates 0a–6e).

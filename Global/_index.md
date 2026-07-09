@@ -2,8 +2,8 @@
 title: Knowledge Base Index
 type: overview
 created: 2026-07-05
-updated: 2026-07-06
-sources: [AGENTS.md, direct_map_input_payload.json, complex_map_input_payload.json, argha_claims.json, direct_output.json, complex_mapping_corresponding_output.json, message.txt, FLAT_MAPPING_SYSTEM_PROMPT.md, JOIN_PLANNER_SYSTEM_PROMPT.md, NESTED_MAPPING_SYSTEM_PROMPT.md, sdl-med-claims.csv, healthcare rules.xlsx]
+updated: 2026-07-09
+sources: [AGENTS.md, direct_map_input_payload.json, complex_map_input_payload.json, argha_claims.json, direct_output.json, complex_mapping_corresponding_output.json, message.txt, FLAT_MAPPING_SYSTEM_PROMPT.md, JOIN_PLANNER_SYSTEM_PROMPT.md, NESTED_MAPPING_SYSTEM_PROMPT.md, sdl-med-claims.csv, healthcare rules.xlsx, claims_sample_data.csv, eligibility_sample_data.csv]
 ---
 
 # Knowledge Base Index
@@ -34,6 +34,7 @@ sources: [AGENTS.md, direct_map_input_payload.json, complex_map_input_payload.js
 | [[fanout-patterns]] | Diagnosis 1-10, Procedure 1-6, Revenue 1-5, Modifier 1-4 expansion patterns | 4 |
 | [[date-standardization]] | 3 date formats, sentinel detection, MUTEX logic, TPA/T-MSIS date mapping | 5 |
 | [[mapping-gaps]] | Mapping gap catalog — 71 NO MATCH fields with root cause analysis | 2 |
+| [[data-profiling-validation]] | Live profiling framework for Postgres data validation | 4 |
 
 ## Entities
 | Page | Summary | Sources |
@@ -48,6 +49,8 @@ sources: [AGENTS.md, direct_map_input_payload.json, complex_map_input_payload.js
 | [[direct-mapping-output]] | Example direct mapping: TPA source → unified target, 28 mapped fields | 1 |
 | [[complex-mapping-output]] | Example complex mapping: T-MSIS source → Argha target, 100% NO MATCH | 1 |
 | [[argha-to-sdl-mapping]] | Argha→SDL field-level crosswalk — 30 fields mapped directly | 2 |
+| [[claims-sample-data-source]] | Claims sample data (Postgres) — 1,000 rows, 177 columns, synthetic TPA claims | 2 |
+| [[eligibility-sample-data-source]] | Eligibility sample data (Postgres) — 1,000 rows, 63 columns, synthetic enrollment | 2 |
 | **Output files** | |
 | `tpa-to-argha-mapping-output.json` | TPA→Argha flat mapping output — 62/117 mapped, 55 NO MATCH | — |
 

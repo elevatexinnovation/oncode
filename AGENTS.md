@@ -16,6 +16,8 @@ raw/                          ← IMMUTABLE source artifacts (ground truth)
   healthcare rules.xlsx               Field definitions, claim number formats, samples
   sdl-med-claims.csv                  Canonical 178-field output schema
   patients_csv_schema_template.csv    Patient schema template (empty)
+  claims_sample_data.csv              Synthetic claim line sample (loaded into Postgres)
+  eligibility_sample_data.csv         Synthetic enrollment sample (loaded into Postgres)
 
 Global/                       ← Layer 2: Reusable domain knowledge (regenerable)
   _index.md                   Master catalog of all pages
@@ -53,6 +55,10 @@ Global/                       ← Layer 2: Reusable domain knowledge (regenerabl
     complex-mapping-output.md         Example: T-MSIS → Argha, 100% NO MATCH (historical output)
     argha-to-sdl-mapping.md           Argha→SDL field-level crosswalk
     tpa-to-argha-mapping-output.json  TPA→Argha flat mapping — 62/117 mapped, 55 NO MATCH
+    claims-sample-data-source.md      Postgres claims sample data — 1,000 rows, 177 cols
+    eligibility-sample-data-source.md Postgres eligibility sample data — 1,000 rows, 63 cols
+  concepts/
+    data-profiling-validation.md      Live profiling framework for Postgres data validation
   comparisons/                Side-by-side analyses
     flat-vs-nested-mapping.md         Flat Spark SQL vs nested MongoDB aggregation
 
@@ -170,6 +176,23 @@ See [[mapping-workflow]] for the complete 8-stage process:
   - **Gate 6d**: Verify all 9 required top-level keys are present: `status`, `mappings`, `joins`, `primary_table_name`, `primary_table_alias`, `filter_condition`, `total_mappings`, `reasoning`, `transformation_type`
   - **Gate 6e**: `status` must be `"completed"`; `transformation_type` must be `"flat"` or `"nested"`
 - Stage 7: Knowledge Base Update
+
+## Postgres Data Sources
+
+Two synthetic datasets are loaded into Postgres for live validation:
+
+| Table | Rows | Columns | Description |
+|-------|------|---------|-------------|
+| `claims_sample_data` | 1,000 | 177 (16 dead fillers) | Claim line items: member, provider, diagnosis (ICD-10), procedure, financial |
+| `eligibility_sample_data` | 1,000 | 63 | Member enrollment: demographics, plan hierarchy, PCP, coverage indicators |
+
+**Known limitations** (see [[data-profiling-validation]]):
+- **Zero join overlap** between claims and eligibility (different ID schemes — synthetic generation artifact)
+- **No date sentinels** — all dates are clean YYYY-MM-DD (contradicts MUTEX sentinel patterns in real data)
+- **100% unique NPIs** — each row has a unique provider NPI (unrealistic; real data repeats NPIs across claims)
+- **Financial waterfall holds 100%** — `BILLED >= ALLOWED >= COVERED >= PAID` (synthetically clean)
+
+Use the Postgres MCP tools (`postgres_query`, `postgres_describe_table`, `postgres_execute`) to profile data, validate mapping rules, and compute confidence scores from actual field statistics.
 
 ## Evidence Priority (highest to lowest)
 1. **Profiled data evidence** — `null_ratio`, `distinct_ratio`, `label`/`label_score` from `SOURCE_DATA_ANALYTICS`
@@ -357,3 +380,5 @@ The knowledge base compounds: each new source adds patterns to [[transformation-
 - **TPA commercial**: ~120 fields with TPA_* prefix — see [[tpa-claims-source]]
 - **T-MSIS Medicaid**: ~140+ CIP_002_* fields — see [[tmsis-source]]
 - **Argha target**: 117-field client schema — see [[argha-target-schema]]
+- **Claims sample (Postgres)**: 177-column synthetic claim lines — see [[claims-sample-data-source]]
+- **Eligibility sample (Postgres)**: 63-column synthetic enrollment — see [[eligibility-sample-data-source]]

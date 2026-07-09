@@ -21,7 +21,7 @@ The root cause of the NO MATCH result is threefold:
 2. The join chain required to assemble a complete claim (payload_0 header + payload_1 lines) was not embedded in the mapping.
 3. Argha's field vocabulary (commercial-claims-oriented) has different naming conventions than T-MSIS (Medicaid-institutional-oriented).
 
----
+***
 
 ## Source Schemas
 
@@ -32,7 +32,7 @@ The root cause of the NO MATCH result is threefold:
 | SDL Med-Claims | `sdl-med-claims.csv` | 1 per claim line | 178 fields |
 | Argha | `argha_claims.json` | 1 per claim line | 117 fields |
 
----
+***
 
 ## Join Chain
 
@@ -54,7 +54,7 @@ T-MSIS data arrives in **2+ payloads per claim**:
 
 A **LEFT JOIN** from payload_0 to payload_1 produces one row per claim line with header context denormalized. Fields requiring fanout (procedure codes, occurrence codes) exist on the header but need row expansion — see [[fanout-patterns]].
 
----
+***
 
 ## Field-by-Field Crosswalk
 
@@ -366,7 +366,7 @@ T-MSIS has 10 occurrence code slots, each with a code, effective date, and end d
 | 179 | `CIP_003_296` | IHS-SERVICE-IND | — | — | NO MATCH | Indian Health Service indicator |
 | 180 | `CIP_003_287` | SELF-DIRECTION-TYPE | — | — | NO MATCH | Self-directed services type |
 
----
+***
 
 ## SDL Fields with No T-MSIS Source
 
@@ -425,7 +425,7 @@ The following SDL fields cannot be directly mapped from the T-MSIS CIP_002/CIP_0
 | `MDCR_NPMT_RSN_CD` | Medicare non-payment reason | Not in T-MSIS |
 | `SRCRELFLAG` | Source relationship flag | Not in T-MSIS |
 
----
+***
 
 ## Gap Analysis Summary
 
@@ -455,7 +455,7 @@ The following SDL fields cannot be directly mapped from the T-MSIS CIP_002/CIP_0
 
 10. **Health Home / Waiver / 1115A**: Medicaid-specific program flags with no commercial equivalents.
 
----
+***
 
 ## Fanout Patterns
 
@@ -485,7 +485,7 @@ Input:
 Output: 10 rows → written to exception log or notes field
 ```
 
----
+***
 
 ## Next Steps for Validation
 
@@ -506,7 +506,7 @@ Output: 10 rows → written to exception log or notes field
 
 7. **Cross-file enrichment** — Plan JOINs to the ELG (Eligibility) file for member address/phone/demographics and the PRV (Provider) file for provider names/taxonomy.
 
----
+***
 
 ## Related Pages
 

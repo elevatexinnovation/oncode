@@ -55,7 +55,7 @@ SDL fields **not retained** in Argha: `SOURCE`, `CLMTYPEDESC`, `CLMCATEGORY`, `E
 
 Argha fields **added** beyond SDL: `client_defined_1-10` (flex fields).
 
----
+***
 
 ## Field Groups
 
@@ -294,7 +294,7 @@ Custom attributes for client-specific needs (e.g., employer group, wellness prog
 | 116 | `client_defined_9` | 115 | VARCHAR2 | Placeholder for User Defined Field. Custom attributes (e.g., employer group, wellness program flags). |
 | 117 | `client_defined_10` | 116 | VARCHAR2 | Placeholder for User Defined Field. Custom attributes (e.g., employer group, wellness program flags). |
 
----
+***
 
 ## Mapping Sources
 
@@ -316,7 +316,7 @@ The `direct_output.json` maps TPA source fields to **SDL** target field names (`
 
 **All 117 fields have been classified** — every field has a strategy assignment. The NO MATCH fields (55 for TPA, 71 for T-MSIS) are genuine source schema limitations, not KB gaps. See `tpa-to-argha-mapping-output.json` and [[Local/rules/tpa-to-argha-rules]] for the complete rule sets.
 
----
+***
 
 ## T-MSIS Mappings (via [[tmsis-to-sdl-crosswalk]])
 
@@ -363,7 +363,7 @@ The [[tmsis-to-sdl-crosswalk]] page documents the expert-driven mapping of ~80 T
 
 **Critical gaps** in the T-MSIS crosswalk: Diagnosis codes (1–10) have no T-MSIS source in the provided CIP_002/CIP_003 payload — they likely reside in a CIP.004 Diagnosis segment. Member address/phone/email are not in claims data and require ELG file joins. Provider names (vs. IDs) are absent and require a provider master lookup.
 
----
+***
 
 ## Key Mapping Challenges
 
@@ -373,7 +373,7 @@ The [[tmsis-to-sdl-crosswalk]] page documents the expert-driven mapping of ~80 T
 4. **Financial fields**: Argha has 11 financial amount fields; TPA has limited financials. T-MSIS has extensive header and line-level financial fields with COALESCE candidates.
 5. **Flex fields**: The 10 `client_defined_*` fields are unique to Argha with no SDL or source equivalents. They are empty passthrough slots for client-specific enrichment.
 
----
+***
 
 ## Flex Fields (client_defined_1–10)
 
@@ -394,7 +394,7 @@ The 10 flex fields at x-pos 107–116 are **custom attributes** with no fixed se
 
 All flex fields are VARCHAR2 with no maxLength constraint. They accept any client-defined value and require per-client mapping specifications.
 
----
+***
 
 ## Evidence Priority Applied
 
@@ -404,7 +404,7 @@ Per [[evidence-priority]], the field documentation above reflects:
 3. **Mapping evidence** — mapping outcomes from TPA→Argha (56 fields) and T-MSIS→Argha (46 fields) fed back as empirical evidence for target-side patterns
 4. **Not profiled** — `argha_claims.json` has no sample data (`sample_data.profiler` is empty), so no `null_ratio`/`distinct_ratio` profiling is available. This is expected for a target schema — profiling applies to sources, not targets.
 
----
+***
 
 ## Related Pages
 

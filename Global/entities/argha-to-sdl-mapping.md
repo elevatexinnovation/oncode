@@ -46,14 +46,14 @@ Maps [[argha-target-schema]] (117 fields) to the canonical [[sdl-med-claims-sche
 
 | Argha | SDL | Notes |
 |-------|-----|-------|
-| `service_from_date` | `FROMDATE` | Direct mapping |
-| `service_to_date` | `THRUDATE` | Direct mapping |
+| `service_date` | `SERVICEDATE` | Single date of service. COALESCE fallback: FROMDATE for date ranges |
+| `discharge_date` | `TODATE` | Discharge/end date for inpatient stays |
 | `paid_amount` | `PAIDAMT` | Direct mapping |
 | `allowed_amount` | `ALLOWEDAMT` | Direct mapping |
 | `billed_amount` | `BILLEDAMT` | Direct mapping |
 | `copay_amount` | `COPAYAMT` | Direct mapping |
-| `coinsurance_amount` | `COINSURANCEAMT` | Direct mapping |
-| `deductible_amount` | `DEDUCTIBLEAMT` | Direct mapping |
+| `coinsurance_amount` | `COINSAMT` | Direct mapping |
+| `deductible_amount` | `DEDUCTAMT` | Direct mapping |
 | `cob_amount` | `COBAMT` | Direct mapping |
 | `service_units` | `SERVICEUNITS` | Direct mapping |
 | `provider_npi` | `PROVNPI` | Direct mapping |

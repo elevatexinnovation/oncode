@@ -1,0 +1,2844 @@
+{
+  "status": "completed",
+  "mappings": [
+    {
+      "target_field": "SOURCE",
+      "target_description": "Claim data sources like HUMANA, ANTHEM, AETNA",
+      "rules": [
+        {
+          "rule": "TRIM(payer_name)",
+          "source": [
+            {
+              "source_field": "payer_name",
+              "source_name": "Payer Name",
+              "source_description": "Insurance payer name; critical for adjudication rules, reporting, and eligibility validation."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "STRAIGHT: payer_name maps directly to SOURCE. TRIM applied for hygiene"
+        }
+      ]
+    },
+    {
+      "target_field": "SN",
+      "target_description": "Claim Identification Number (Primary Key)",
+      "rules": [
+        {
+          "rule": "CAST(sn AS INT)",
+          "source": [
+            {
+              "source_field": "sn",
+              "source_name": "Sequential Number",
+              "source_description": "Unique identifier for each row. Sequential number, auto-incremented; used as primary key for internal tracking."
+            }
+          ],
+          "confidence_score": 1.0,
+          "reasoning": "STRAIGHT: sn is the primary key identifier. CAST to INT for type compatibility"
+        }
+      ]
+    },
+    {
+      "target_field": "CLMNUM",
+      "target_description": "Medical claim number \u2014 unique identifier",
+      "rules": [
+        {
+          "rule": "TRIM(claim_number)",
+          "source": [
+            {
+              "source_field": "claim_number",
+              "source_name": "Claim Number",
+              "source_description": "Unique identifier for the claim; tracks lifecycle across submission, adjudication, and payment."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "STRAIGHT: claim_number maps directly to CLMNUM. TRIM applied for hygiene"
+        }
+      ]
+    },
+    {
+      "target_field": "CLAIMLINENUMBER",
+      "target_description": "Claim line number",
+      "rules": [
+        {
+          "rule": "CAST(claim_line_number AS INT)",
+          "source": [
+            {
+              "source_field": "claim_line_number",
+              "source_name": "Claim Line Number",
+              "source_description": "Identifies individual service lines within a claim; important for line-level adjudication and auditing."
+            }
+          ],
+          "confidence_score": 1.0,
+          "reasoning": "STRAIGHT: claim_line_number maps directly to CLAIMLINENUMBER. CAST to INT"
+        }
+      ]
+    },
+    {
+      "target_field": "CLMTYPE",
+      "target_description": "Claim type: MED, DEN, VIS, STD, RX-MED",
+      "rules": [
+        {
+          "rule": "CASE WHEN UPPER(TRIM(claim_type)) = 'MEDICAL' THEN 'MED' WHEN UPPER(TRIM(claim_type)) = 'DENTAL' THEN 'DEN' WHEN UPPER(TRIM(claim_type)) = 'VISION' THEN 'VIS' WHEN UPPER(TRIM(claim_type)) = 'SHORT TERM DISABILITY' THEN 'STD' WHEN UPPER(TRIM(claim_type)) LIKE '%RX%' OR UPPER(TRIM(claim_type)) LIKE '%PRESCRI%' THEN 'RX-MED' ELSE TRIM(claim_type) END",
+          "source": [
+            {
+              "source_field": "claim_type",
+              "source_name": "Claim Type",
+              "source_description": "Type of claim, e.g. 'MEDICAL', 'DENTAL', 'VISION', 'SHORT TERM DISABILITY' etc."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "LOOKUP: Maps Argha claim_type labels to SDL abbreviated codes (MED/DEN/VIS/STD/RX-MED). UPPER for case-insensitive matching"
+        }
+      ]
+    },
+    {
+      "target_field": "CLMTYPEDESC",
+      "target_description": "Description of claim type \u2014 Medical (MED), Dental (DEN), etc.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "CLMCATEGORY",
+      "target_description": "Claim category: HI = Hospital Inpatient, HO = Hospital Outpatient, PB = Professional, LB = Lab",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "MEMID",
+      "target_description": "Member identification number",
+      "rules": [
+        {
+          "rule": "TRIM(member_id)",
+          "source": [
+            {
+              "source_field": "member_id",
+              "source_name": "Member ID",
+              "source_description": "Unique per member; used for eligibility verification and claim matching."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "STRAIGHT: member_id maps directly to MEMID. TRIM applied for hygiene"
+        }
+      ]
+    },
+    {
+      "target_field": "ENRID",
+      "target_description": "Enrollee identification number",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "RELFLAG",
+      "target_description": "Relationship flag: E = Enrollee, S = Spouse, D = Dependent",
+      "rules": [
+        {
+          "rule": "CASE WHEN UPPER(TRIM(relationship)) IN ('EMPLOYEE','E','SELF','SUBSCRIBER','18') THEN 'E' WHEN UPPER(TRIM(relationship)) IN ('SPOUSE','S','01') THEN 'S' WHEN UPPER(TRIM(relationship)) IN ('DEPENDENT','D','CHILD','19') THEN 'D' ELSE TRIM(relationship) END",
+          "source": [
+            {
+              "source_field": "relationship",
+              "source_name": "Relationship",
+              "source_description": "Relationship flag to identify member as Employee, Spouse or Dependent."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "LOOKUP: Maps Argha relationship to SDL RELFLAG (E/S/D). Supports ANSI X12 codes (18=Self, 01=Spouse, 19=Child) and text labels (Employee/Spouse/Dependent)."
+        }
+      ]
+    },
+    {
+      "target_field": "MEMFIRSTNAME",
+      "target_description": "Member's first name",
+      "rules": [
+        {
+          "rule": "TRIM(member_firstname)",
+          "source": [
+            {
+              "source_field": "member_firstname",
+              "source_name": "Member First Name",
+              "source_description": "Used for identity matching and correspondence."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "STRAIGHT: member_firstname maps directly to MEMFIRSTNAME. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "MEMLASTNAME",
+      "target_description": "Member's last name",
+      "rules": [
+        {
+          "rule": "TRIM(member_lastname)",
+          "source": [
+            {
+              "source_field": "member_lastname",
+              "source_name": "Member Last Name",
+              "source_description": "Often combined with DOB and gender for member matching."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "STRAIGHT: member_lastname maps directly to MEMLASTNAME. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "GENDER",
+      "target_description": "Member's gender",
+      "rules": [
+        {
+          "rule": "TRIM(member_gender)",
+          "source": [
+            {
+              "source_field": "member_gender",
+              "source_name": "Member Gender",
+              "source_description": "Standard values: M, F, U; aligns with HL7/FHIR gender codes."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "STRAIGHT: member_gender maps directly to GENDER. Values observed: M=49.5%, F=50.5%. TRIM applied."
+        }
+      ]
+    },
+    {
+      "target_field": "DOB",
+      "target_description": "Date of birth",
+      "rules": [
+        {
+          "rule": "TO_DATE(member_dob, 'YYYY-MM-DD')",
+          "source": [
+            {
+              "source_field": "member_dob",
+              "source_name": "Member DOB",
+              "source_description": "Used for age-based eligibility rules (e.g., pediatric, Medicare)."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "STRAIGHT: member_dob maps directly to DOB. TO_DATE with YYYY-MM-DD format per schema x-dateFormat"
+        }
+      ]
+    },
+    {
+      "target_field": "ADDR1",
+      "target_description": "Member street address 1",
+      "rules": [
+        {
+          "rule": "TRIM(address1)",
+          "source": [
+            {
+              "source_field": "address1",
+              "source_name": "Member Address 1",
+              "source_description": "Required for correspondence and provider network assignment."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "STRAIGHT: address1 maps directly to ADDR1. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "ADDR2",
+      "target_description": "Member street address 2",
+      "rules": [
+        {
+          "rule": "TRIM(address2)",
+          "source": [
+            {
+              "source_field": "address2",
+              "source_name": "Member Address 2",
+              "source_description": "Optional; used for mailing or alternate contact."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "STRAIGHT: address2 maps directly to ADDR2. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "CITY",
+      "target_description": "City name",
+      "rules": [
+        {
+          "rule": "TRIM(city)",
+          "source": [
+            {
+              "source_field": "city",
+              "source_name": "Member City",
+              "source_description": "Supports geographic eligibility and provider matching."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "STRAIGHT: city maps directly to CITY. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "STATE",
+      "target_description": "State abbreviation",
+      "rules": [
+        {
+          "rule": "TRIM(state)",
+          "source": [
+            {
+              "source_field": "state",
+              "source_name": "Member State",
+              "source_description": "Must be 2-character USPS code; important for regulatory compliance."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "STRAIGHT: state maps directly to STATE. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "ZIP",
+      "target_description": "Zip code",
+      "rules": [
+        {
+          "rule": "TRIM(zip)",
+          "source": [
+            {
+              "source_field": "zip",
+              "source_name": "Member Zip",
+              "source_description": "Used for regional eligibility, actuarial risk scoring, and provider assignment."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "STRAIGHT: zip maps directly to ZIP. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "HOMEPHONE",
+      "target_description": "Residence phone number",
+      "rules": [
+        {
+          "rule": "TRIM(home_phone)",
+          "source": [
+            {
+              "source_field": "home_phone",
+              "source_name": "Home Phone",
+              "source_description": "Primary contact; used for outreach and identity verification; stored in (XXX)XXX-XXXX format."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "STRAIGHT: home_phone maps directly to HOMEPHONE. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "WORKPHONE",
+      "target_description": "Office phone number",
+      "rules": [
+        {
+          "rule": "TRIM(work_phone)",
+          "source": [
+            {
+              "source_field": "work_phone",
+              "source_name": "Work Phone",
+              "source_description": "Secondary contact; often used in employer-sponsored plans."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "STRAIGHT: work_phone maps directly to WORKPHONE. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "FROMDATE",
+      "target_description": "Date of service start (admission date for admissions)",
+      "rules": [
+        {
+          "rule": "TO_DATE(service_date, 'YYYY-MM-DD')",
+          "source": [
+            {
+              "source_field": "service_date",
+              "source_name": "Service Date",
+              "source_description": "Start date of medical service; used for adjudication and benefit determination."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "STRAIGHT: service_date maps to FROMDATE as the service period start. TO_DATE applied"
+        }
+      ]
+    },
+    {
+      "target_field": "TODATE",
+      "target_description": "Date of service end (discharge date for admissions)",
+      "rules": [
+        {
+          "rule": "TO_DATE(discharge_date, 'YYYY-MM-DD')",
+          "source": [
+            {
+              "source_field": "discharge_date",
+              "source_name": "Discharge Date",
+              "source_description": "End date of service; important for inpatient claims and length-of-stay calculations."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "STRAIGHT: discharge_date maps to TODATE as the service period end. TO_DATE applied"
+        }
+      ]
+    },
+    {
+      "target_field": "SERVICEDATE",
+      "target_description": "Date of service",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "RCVDATE",
+      "target_description": "Date claim received",
+      "rules": [
+        {
+          "rule": "TO_DATE(received_date, 'YYYY-MM-DD')",
+          "source": [
+            {
+              "source_field": "received_date",
+              "source_name": "Received Date",
+              "source_description": "Source file received date. Used for audit trails."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "STRAIGHT: received_date maps directly to RCVDATE. TO_DATE applied"
+        }
+      ]
+    },
+    {
+      "target_field": "PAIDDATE",
+      "target_description": "Date claim paid",
+      "rules": [
+        {
+          "rule": "TO_DATE(paid_date, 'YYYY-MM-DD')",
+          "source": [
+            {
+              "source_field": "paid_date",
+              "source_name": "Paid Date",
+              "source_description": "Date on which claim was paid. Used for financial reconciliation and reporting."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "STRAIGHT: paid_date maps directly to PAIDDATE. TO_DATE applied"
+        }
+      ]
+    },
+    {
+      "target_field": "BILLTYPE",
+      "target_description": "Bill type: F = Facility, A = Ancillary, P = Professional",
+      "rules": [
+        {
+          "rule": "CASE WHEN SUBSTR(TRIM(type_of_bill), 1, 1) IN ('1','2','3','4','5','6','7','8') THEN 'F' WHEN SUBSTR(TRIM(type_of_bill), 1, 1) IN ('0','9') THEN 'A' ELSE 'P' END",
+          "source": [
+            {
+              "source_field": "type_of_bill",
+              "source_name": "Type of Bill",
+              "source_description": "UB-04 bill type code; identifies facility type and bill frequency."
+            }
+          ],
+          "confidence_score": 0.8,
+          "reasoning": "INDIRECT: Derives BILLTYPE from UB-04 type_of_bill first digit. Digits 1-8 \u2192 Facility (F). Null bill type \u2192 Professional (P)."
+        }
+      ]
+    },
+    {
+      "target_field": "POSCODE",
+      "target_description": "Place of service code (HCFA-compatible)",
+      "rules": [
+        {
+          "rule": "TRIM(place_of_service)",
+          "source": [
+            {
+              "source_field": "place_of_service",
+              "source_name": "Place of Service Code",
+              "source_description": "HCFA-compatible code (e.g., 11=Office, 21=Inpatient Hospital)."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "STRAIGHT: place_of_service maps directly to POSCODE. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "POSDESC",
+      "target_description": "Place of service description",
+      "rules": [
+        {
+          "rule": "TRIM(place_of_service_desc)",
+          "source": [
+            {
+              "source_field": "place_of_service_desc",
+              "source_name": "Place of Service Description",
+              "source_description": "Human-readable description of place of service."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "STRAIGHT: place_of_service_desc maps directly to POSDESC. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "SPECCODE",
+      "target_description": "Provider specialty code",
+      "rules": [
+        {
+          "rule": "TRIM(specialty_code)",
+          "source": [
+            {
+              "source_field": "specialty_code",
+              "source_name": "Specialty Code",
+              "source_description": "Used for reimbursement rules and network validation."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "STRAIGHT: specialty_code maps directly to SPECCODE. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "SPECDESC",
+      "target_description": "Provider specialty description",
+      "rules": [
+        {
+          "rule": "TRIM(specialty_desc)",
+          "source": [
+            {
+              "source_field": "specialty_desc",
+              "source_name": "Specialty Description",
+              "source_description": "Human-readable provider specialty (e.g., Cardiology, Pediatrics)."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "STRAIGHT: specialty_desc maps directly to SPECDESC. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "DIAGCODE",
+      "target_description": "Primary diagnosis / ICD-9/10 code",
+      "rules": [
+        {
+          "rule": "TRIM(diagnosis_code)",
+          "source": [
+            {
+              "source_field": "diagnosis_code",
+              "source_name": "Primary Diagnosis Code",
+              "source_description": "ICD code; critical for medical necessity and reimbursement."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "FANOUT: diagnosis position 1 maps to SDL DIAGCODE. Confidence decreases with position: pos 1 = 0.95"
+        }
+      ]
+    },
+    {
+      "target_field": "DIAGDESC",
+      "target_description": "Description of primary diagnosis",
+      "rules": [
+        {
+          "rule": "TRIM(diagnosis_desc)",
+          "source": [
+            {
+              "source_field": "diagnosis_desc",
+              "source_name": "Primary Diagnosis Description",
+              "source_description": "Provides clinical context for primary diagnosis."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "FANOUT: diagnosis position 1 maps to SDL DIAGDESC. Confidence decreases with position: pos 1 = 0.95"
+        }
+      ]
+    },
+    {
+      "target_field": "FIRSTDIAGCODE",
+      "target_description": "Additional diagnosis code (position 2)",
+      "rules": [
+        {
+          "rule": "TRIM(diagnosis_code)",
+          "source": [
+            {
+              "source_field": "diagnosis_code",
+              "source_name": "Diagnosis Code 2",
+              "source_description": "Additional diagnosis code (position 2). Capture comorbidities."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "FANOUT: diagnosis position 2 maps to SDL FIRSTDIAGCODE. Confidence decreases with position: pos 2 = 0.9"
+        }
+      ]
+    },
+    {
+      "target_field": "FIRSTDIAGDESC",
+      "target_description": "Description (position 2)",
+      "rules": [
+        {
+          "rule": "TRIM(diagnosis_desc)",
+          "source": [
+            {
+              "source_field": "diagnosis_desc",
+              "source_name": "Diagnosis Description 2",
+              "source_description": "Description for diagnosis code 2."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "FANOUT: diagnosis position 2 maps to SDL FIRSTDIAGDESC. Confidence decreases with position: pos 2 = 0.9"
+        }
+      ]
+    },
+    {
+      "target_field": "SECONDDIAGCODE",
+      "target_description": "Additional diagnosis code (position 3)",
+      "rules": [
+        {
+          "rule": "TRIM(diagnosis_code3)",
+          "source": [
+            {
+              "source_field": "diagnosis_code3",
+              "source_name": "Diagnosis Code 3",
+              "source_description": "Additional diagnosis code (position 3). Capture comorbidities."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "FANOUT: diagnosis position 3 maps to SDL SECONDDIAGCODE. Confidence decreases with position: pos 3 = 0.85"
+        }
+      ]
+    },
+    {
+      "target_field": "SECONDDIAGDESC",
+      "target_description": "Description (position 3)",
+      "rules": [
+        {
+          "rule": "TRIM(diagnosis_desc3)",
+          "source": [
+            {
+              "source_field": "diagnosis_desc3",
+              "source_name": "Diagnosis Description 3",
+              "source_description": "Description for diagnosis code 3."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "FANOUT: diagnosis position 3 maps to SDL SECONDDIAGDESC. Confidence decreases with position: pos 3 = 0.85"
+        }
+      ]
+    },
+    {
+      "target_field": "THIRDDIAGCODE",
+      "target_description": "Additional diagnosis code (position 4)",
+      "rules": [
+        {
+          "rule": "TRIM(diagnosis_code4)",
+          "source": [
+            {
+              "source_field": "diagnosis_code4",
+              "source_name": "Diagnosis Code 4",
+              "source_description": "Additional diagnosis code (position 4). Capture comorbidities."
+            }
+          ],
+          "confidence_score": 0.8,
+          "reasoning": "FANOUT: diagnosis position 4 maps to SDL THIRDDIAGCODE. Confidence decreases with position: pos 4 = 0.8"
+        }
+      ]
+    },
+    {
+      "target_field": "THIRDDIAGDESC",
+      "target_description": "Description (position 4)",
+      "rules": [
+        {
+          "rule": "TRIM(diagnosis_desc4)",
+          "source": [
+            {
+              "source_field": "diagnosis_desc4",
+              "source_name": "Diagnosis Description 4",
+              "source_description": "Description for diagnosis code 4."
+            }
+          ],
+          "confidence_score": 0.8,
+          "reasoning": "FANOUT: diagnosis position 4 maps to SDL THIRDDIAGDESC. Confidence decreases with position: pos 4 = 0.8"
+        }
+      ]
+    },
+    {
+      "target_field": "FOURTHDIAGCODE",
+      "target_description": "Additional diagnosis code (position 5)",
+      "rules": [
+        {
+          "rule": "TRIM(diagnosis_code5)",
+          "source": [
+            {
+              "source_field": "diagnosis_code5",
+              "source_name": "Diagnosis Code 5",
+              "source_description": "Additional diagnosis code (position 5). Capture comorbidities."
+            }
+          ],
+          "confidence_score": 0.75,
+          "reasoning": "FANOUT: diagnosis position 5 maps to SDL FOURTHDIAGCODE. Confidence decreases with position: pos 5 = 0.75"
+        }
+      ]
+    },
+    {
+      "target_field": "FOURTHDIAGDESC",
+      "target_description": "Description (position 5)",
+      "rules": [
+        {
+          "rule": "TRIM(diagnosis_desc5)",
+          "source": [
+            {
+              "source_field": "diagnosis_desc5",
+              "source_name": "Diagnosis Description 5",
+              "source_description": "Description for diagnosis code 5."
+            }
+          ],
+          "confidence_score": 0.75,
+          "reasoning": "FANOUT: diagnosis position 5 maps to SDL FOURTHDIAGDESC. Confidence decreases with position: pos 5 = 0.75"
+        }
+      ]
+    },
+    {
+      "target_field": "FIFTHDIAGCODE",
+      "target_description": "Additional diagnosis code (position 6)",
+      "rules": [
+        {
+          "rule": "TRIM(diagnosis_code6)",
+          "source": [
+            {
+              "source_field": "diagnosis_code6",
+              "source_name": "Diagnosis Code 6",
+              "source_description": "Additional diagnosis code (position 6). Capture comorbidities."
+            }
+          ],
+          "confidence_score": 0.7,
+          "reasoning": "FANOUT: diagnosis position 6 maps to SDL FIFTHDIAGCODE. Confidence decreases with position: pos 6 = 0.7"
+        }
+      ]
+    },
+    {
+      "target_field": "FIFTHDIAGDESC",
+      "target_description": "Description (position 6)",
+      "rules": [
+        {
+          "rule": "TRIM(diagnosis_desc6)",
+          "source": [
+            {
+              "source_field": "diagnosis_desc6",
+              "source_name": "Diagnosis Description 6",
+              "source_description": "Description for diagnosis code 6."
+            }
+          ],
+          "confidence_score": 0.7,
+          "reasoning": "FANOUT: diagnosis position 6 maps to SDL FIFTHDIAGDESC. Confidence decreases with position: pos 6 = 0.7"
+        }
+      ]
+    },
+    {
+      "target_field": "SIXTHDIAGCODE",
+      "target_description": "Additional diagnosis code (position 7)",
+      "rules": [
+        {
+          "rule": "TRIM(diagnosis_code7)",
+          "source": [
+            {
+              "source_field": "diagnosis_code7",
+              "source_name": "Diagnosis Code 7",
+              "source_description": "Additional diagnosis code (position 7). Capture comorbidities."
+            }
+          ],
+          "confidence_score": 0.65,
+          "reasoning": "FANOUT: diagnosis position 7 maps to SDL SIXTHDIAGCODE. Confidence decreases with position: pos 7 = 0.65"
+        }
+      ]
+    },
+    {
+      "target_field": "SIXTHDIAGDESC",
+      "target_description": "Description (position 7)",
+      "rules": [
+        {
+          "rule": "TRIM(diagnosis_desc7)",
+          "source": [
+            {
+              "source_field": "diagnosis_desc7",
+              "source_name": "Diagnosis Description 7",
+              "source_description": "Description for diagnosis code 7."
+            }
+          ],
+          "confidence_score": 0.65,
+          "reasoning": "FANOUT: diagnosis position 7 maps to SDL SIXTHDIAGDESC. Confidence decreases with position: pos 7 = 0.65"
+        }
+      ]
+    },
+    {
+      "target_field": "SEVENTHDIAGCODE",
+      "target_description": "Additional diagnosis code (position 8)",
+      "rules": [
+        {
+          "rule": "TRIM(diagnosis_code8)",
+          "source": [
+            {
+              "source_field": "diagnosis_code8",
+              "source_name": "Diagnosis Code 8",
+              "source_description": "Additional diagnosis code (position 8). Capture comorbidities."
+            }
+          ],
+          "confidence_score": 0.6,
+          "reasoning": "FANOUT: diagnosis position 8 maps to SDL SEVENTHDIAGCODE. Confidence decreases with position: pos 8 = 0.6"
+        }
+      ]
+    },
+    {
+      "target_field": "SEVENTHDIAGDESC",
+      "target_description": "Description (position 8)",
+      "rules": [
+        {
+          "rule": "TRIM(diagnosis_desc8)",
+          "source": [
+            {
+              "source_field": "diagnosis_desc8",
+              "source_name": "Diagnosis Description 8",
+              "source_description": "Description for diagnosis code 8."
+            }
+          ],
+          "confidence_score": 0.6,
+          "reasoning": "FANOUT: diagnosis position 8 maps to SDL SEVENTHDIAGDESC. Confidence decreases with position: pos 8 = 0.6"
+        }
+      ]
+    },
+    {
+      "target_field": "EIGHTHDIAGCODE",
+      "target_description": "Additional diagnosis code (position 9)",
+      "rules": [
+        {
+          "rule": "TRIM(diagnosis_code9)",
+          "source": [
+            {
+              "source_field": "diagnosis_code9",
+              "source_name": "Diagnosis Code 9",
+              "source_description": "Additional diagnosis code (position 9). Capture comorbidities."
+            }
+          ],
+          "confidence_score": 0.55,
+          "reasoning": "FANOUT: diagnosis position 9 maps to SDL EIGHTHDIAGCODE. Confidence decreases with position: pos 9 = 0.55"
+        }
+      ]
+    },
+    {
+      "target_field": "EIGHTHDIAGDESC",
+      "target_description": "Description (position 9)",
+      "rules": [
+        {
+          "rule": "TRIM(diagnosis_desc9)",
+          "source": [
+            {
+              "source_field": "diagnosis_desc9",
+              "source_name": "Diagnosis Description 9",
+              "source_description": "Description for diagnosis code 9."
+            }
+          ],
+          "confidence_score": 0.55,
+          "reasoning": "FANOUT: diagnosis position 9 maps to SDL EIGHTHDIAGDESC. Confidence decreases with position: pos 9 = 0.55"
+        }
+      ]
+    },
+    {
+      "target_field": "NINTHDIAGCODE",
+      "target_description": "Additional diagnosis code (position 10)",
+      "rules": [
+        {
+          "rule": "TRIM(diagnosis_code10)",
+          "source": [
+            {
+              "source_field": "diagnosis_code10",
+              "source_name": "Diagnosis Code 10",
+              "source_description": "Additional diagnosis code (position 10). Capture comorbidities."
+            }
+          ],
+          "confidence_score": 0.5,
+          "reasoning": "FANOUT: diagnosis position 10 maps to SDL NINTHDIAGCODE. Confidence decreases with position: pos 10 = 0.5"
+        }
+      ]
+    },
+    {
+      "target_field": "NINTHDIAGDESC",
+      "target_description": "Description (position 10)",
+      "rules": [
+        {
+          "rule": "TRIM(diagnosis_desc10)",
+          "source": [
+            {
+              "source_field": "diagnosis_desc10",
+              "source_name": "Diagnosis Description 10",
+              "source_description": "Description for diagnosis code 10."
+            }
+          ],
+          "confidence_score": 0.5,
+          "reasoning": "FANOUT: diagnosis position 10 maps to SDL NINTHDIAGDESC. Confidence decreases with position: pos 10 = 0.5"
+        }
+      ]
+    },
+    {
+      "target_field": "TENTHDIAGCODE",
+      "target_description": "Additional diagnosis code (position 11)",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "TENTHDIAGDESC",
+      "target_description": "Description (position 11)",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "PROCTYPE",
+      "target_description": "Procedure code type: CPT, HCPCS, REV, ICDOPROC, DRG",
+      "rules": [
+        {
+          "rule": "TRIM(procedure_type)",
+          "source": [
+            {
+              "source_field": "procedure_type",
+              "source_name": "Procedure Type",
+              "source_description": "Determines coding system used for procedures."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "STRAIGHT: procedure_type maps directly to PROCTYPE. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "PROCCODE",
+      "target_description": "Primary procedure code (any type)",
+      "rules": [
+        {
+          "rule": "TRIM(procedure_code)",
+          "source": [
+            {
+              "source_field": "procedure_code",
+              "source_name": "Procedure Code",
+              "source_description": "Used for reimbursement and clinical validation."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "STRAIGHT: procedure_code maps directly to PROCCODE. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "PROCDESC",
+      "target_description": "Description of primary procedure",
+      "rules": [
+        {
+          "rule": "TRIM(procedure_desc)",
+          "source": [
+            {
+              "source_field": "procedure_desc",
+              "source_name": "Procedure Description",
+              "source_description": "Provides context for adjudication."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "STRAIGHT: procedure_desc maps directly to PROCDESC. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "REVCODE",
+      "target_description": "Revenue codes",
+      "rules": [
+        {
+          "rule": "TRIM(revenue_code)",
+          "source": [
+            {
+              "source_field": "revenue_code",
+              "source_name": "Revenue Code",
+              "source_description": "Indicate hospital department or service type; used in UB-04 billing."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "STRAIGHT: revenue_code maps directly to REVCODE. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "DRGCODE",
+      "target_description": "Diagnosis-Related Group code",
+      "rules": [
+        {
+          "rule": "TRIM(drg_code)",
+          "source": [
+            {
+              "source_field": "drg_code",
+              "source_name": "DRG Code",
+              "source_description": "Groups hospital claims for prospective payment."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "STRAIGHT: drg_code maps directly to DRGCODE. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "MODIFIERCODE",
+      "target_description": "Modifier codes of procedure",
+      "rules": [
+        {
+          "rule": "TRIM(modifier_code)",
+          "source": [
+            {
+              "source_field": "modifier_code",
+              "source_name": "Modifier Code",
+              "source_description": "Provide additional detail about services performed."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "STRAIGHT: modifier_code maps directly to MODIFIERCODE. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "MODIFIERDESC",
+      "target_description": "Description of modifier code",
+      "rules": [
+        {
+          "rule": "TRIM(modifier_desc)",
+          "source": [
+            {
+              "source_field": "modifier_desc",
+              "source_name": "Modifier Description",
+              "source_description": "Provide additional detail about services performed."
+            }
+          ],
+          "confidence_score": 0.8,
+          "reasoning": "STRAIGHT: modifier_desc maps directly to MODIFIERDESC. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "CPT4_1",
+      "target_description": "Current Procedural Terminology (CPT) code",
+      "rules": [
+        {
+          "rule": "TRIM(cpt4_code1)",
+          "source": [
+            {
+              "source_field": "cpt4_code1",
+              "source_name": "CPT Code 1",
+              "source_description": "Used for reimbursement and clinical validation."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "STRAIGHT: cpt4_code1 maps directly to CPT4_1. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "CPT4_2",
+      "target_description": "Additional CPT code",
+      "rules": [
+        {
+          "rule": "TRIM(cpt4_code2)",
+          "source": [
+            {
+              "source_field": "cpt4_code2",
+              "source_name": "CPT Code 2",
+              "source_description": "Used for reimbursement and clinical validation."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "STRAIGHT: cpt4_code2 maps directly to CPT4_2. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "CPT4_3",
+      "target_description": "Additional CPT code",
+      "rules": [
+        {
+          "rule": "TRIM(cpt4_code3)",
+          "source": [
+            {
+              "source_field": "cpt4_code3",
+              "source_name": "CPT Code 3",
+              "source_description": "Used for reimbursement and clinical validation."
+            }
+          ],
+          "confidence_score": 0.8,
+          "reasoning": "STRAIGHT: cpt4_code3 maps directly to CPT4_3. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "HCPCS",
+      "target_description": "Healthcare Common Procedure Coding System (HCPCS) code",
+      "rules": [
+        {
+          "rule": "TRIM(hcpcs)",
+          "source": [
+            {
+              "source_field": "hcpcs",
+              "source_name": "HCPCS Code",
+              "source_description": "Used in outpatient and ancillary claims."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "STRAIGHT: hcpcs maps directly to HCPCS. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "CPTII",
+      "target_description": "Category II CPT codes for performance measurement (HEDIS)",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "MODIFIERCODE2",
+      "target_description": "Additional modifier code (2)",
+      "rules": [
+        {
+          "rule": "TRIM(modifier_code2)",
+          "source": [
+            {
+              "source_field": "modifier_code2",
+              "source_name": "Modifier Code 2",
+              "source_description": "Provide additional detail about services performed."
+            }
+          ],
+          "confidence_score": 0.8,
+          "reasoning": "FANOUT: modifier_code2 maps to SDL MODIFIERCODE2. Modifier position confidence decreases with higher ordinal"
+        }
+      ]
+    },
+    {
+      "target_field": "MODIFIERCODE3",
+      "target_description": "Additional modifier code (3)",
+      "rules": [
+        {
+          "rule": "TRIM(modifier_code3)",
+          "source": [
+            {
+              "source_field": "modifier_code3",
+              "source_name": "Modifier Code 3",
+              "source_description": "Provide additional detail about services performed."
+            }
+          ],
+          "confidence_score": 0.75,
+          "reasoning": "FANOUT: modifier_code3 maps to SDL MODIFIERCODE3. Modifier position confidence decreases with higher ordinal"
+        }
+      ]
+    },
+    {
+      "target_field": "MODIFIERCODE4",
+      "target_description": "Additional modifier code (4)",
+      "rules": [
+        {
+          "rule": "TRIM(modifier_code4)",
+          "source": [
+            {
+              "source_field": "modifier_code4",
+              "source_name": "Modifier Code 4",
+              "source_description": "Provide additional detail about services performed."
+            }
+          ],
+          "confidence_score": 0.7,
+          "reasoning": "FANOUT: modifier_code4 maps to SDL MODIFIERCODE4. Modifier position confidence decreases with higher ordinal"
+        }
+      ]
+    },
+    {
+      "target_field": "REVCODE1",
+      "target_description": "Additional revenue code (1)",
+      "rules": [
+        {
+          "rule": "TRIM(revenue_code2)",
+          "source": [
+            {
+              "source_field": "revenue_code2",
+              "source_name": "Revenue Code 2",
+              "source_description": "Indicate hospital department or service type; used in UB-04 billing."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "FANOUT: revenue_code2 maps to SDL REVCODE1. Revenue code position 2"
+        }
+      ]
+    },
+    {
+      "target_field": "REVCODE2",
+      "target_description": "Additional revenue code (2)",
+      "rules": [
+        {
+          "rule": "TRIM(revenue_code3)",
+          "source": [
+            {
+              "source_field": "revenue_code3",
+              "source_name": "Revenue Code 3",
+              "source_description": "Indicate hospital department or service type; used in UB-04 billing."
+            }
+          ],
+          "confidence_score": 0.8,
+          "reasoning": "FANOUT: revenue_code3 maps to SDL REVCODE2. Revenue code position 3"
+        }
+      ]
+    },
+    {
+      "target_field": "REVCODE3",
+      "target_description": "Additional revenue code (3)",
+      "rules": [
+        {
+          "rule": "TRIM(revenue_code4)",
+          "source": [
+            {
+              "source_field": "revenue_code4",
+              "source_name": "Revenue Code 4",
+              "source_description": "Indicate hospital department or service type; used in UB-04 billing."
+            }
+          ],
+          "confidence_score": 0.75,
+          "reasoning": "FANOUT: revenue_code4 maps to SDL REVCODE3. Revenue code position 4"
+        }
+      ]
+    },
+    {
+      "target_field": "REVCODE4",
+      "target_description": "Additional revenue code (4)",
+      "rules": [
+        {
+          "rule": "TRIM(revenue_code5)",
+          "source": [
+            {
+              "source_field": "revenue_code5",
+              "source_name": "Revenue Code 5",
+              "source_description": "Indicate hospital department or service type; used in UB-04 billing."
+            }
+          ],
+          "confidence_score": 0.7,
+          "reasoning": "FANOUT: revenue_code5 maps to SDL REVCODE4. Revenue code position 5"
+        }
+      ]
+    },
+    {
+      "target_field": "REVCODE5",
+      "target_description": "Additional revenue code (5)",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "ICD9PROCCODE1",
+      "target_description": "Additional ICD9 procedure code (1)",
+      "rules": [
+        {
+          "rule": "TRIM(icd_procedure_code1)",
+          "source": [
+            {
+              "source_field": "icd_procedure_code1",
+              "source_name": "ICD Procedure Code 1",
+              "source_description": "Legacy coding system for inpatient procedures."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "FANOUT: icd_procedure_code1 maps to SDL ICD9PROCCODE1. ICD procedure position 1"
+        }
+      ]
+    },
+    {
+      "target_field": "ICD9PROCCODE2",
+      "target_description": "Additional ICD9 procedure code (2)",
+      "rules": [
+        {
+          "rule": "TRIM(icd_procedure_code2)",
+          "source": [
+            {
+              "source_field": "icd_procedure_code2",
+              "source_name": "ICD Procedure Code 2",
+              "source_description": "Legacy coding system for inpatient procedures."
+            }
+          ],
+          "confidence_score": 0.8,
+          "reasoning": "FANOUT: icd_procedure_code2 maps to SDL ICD9PROCCODE2. ICD procedure position 2"
+        }
+      ]
+    },
+    {
+      "target_field": "ICD9PROCCODE3",
+      "target_description": "Additional ICD9 procedure code (3)",
+      "rules": [
+        {
+          "rule": "TRIM(icd_procedure_code3)",
+          "source": [
+            {
+              "source_field": "icd_procedure_code3",
+              "source_name": "ICD Procedure Code 3",
+              "source_description": "Legacy coding system for inpatient procedures."
+            }
+          ],
+          "confidence_score": 0.75,
+          "reasoning": "FANOUT: icd_procedure_code3 maps to SDL ICD9PROCCODE3. ICD procedure position 3"
+        }
+      ]
+    },
+    {
+      "target_field": "ICD9PROCCODE4",
+      "target_description": "Additional ICD9 procedure code (4)",
+      "rules": [
+        {
+          "rule": "TRIM(icd_procedure_code4)",
+          "source": [
+            {
+              "source_field": "icd_procedure_code4",
+              "source_name": "ICD Procedure Code 4",
+              "source_description": "Legacy coding system for inpatient procedures."
+            }
+          ],
+          "confidence_score": 0.7,
+          "reasoning": "FANOUT: icd_procedure_code4 maps to SDL ICD9PROCCODE4. ICD procedure position 4"
+        }
+      ]
+    },
+    {
+      "target_field": "ICD9PROCCODE5",
+      "target_description": "Additional ICD9 procedure code (5)",
+      "rules": [
+        {
+          "rule": "TRIM(icd_procedure_code5)",
+          "source": [
+            {
+              "source_field": "icd_procedure_code5",
+              "source_name": "ICD Procedure Code 5",
+              "source_description": "Legacy coding system for inpatient procedures."
+            }
+          ],
+          "confidence_score": 0.65,
+          "reasoning": "FANOUT: icd_procedure_code5 maps to SDL ICD9PROCCODE5. ICD procedure position 5"
+        }
+      ]
+    },
+    {
+      "target_field": "ICD9PROCCODE6",
+      "target_description": "Additional ICD9 procedure code (6)",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "DRGTYPE",
+      "target_description": "Type of DRG: APDRG, DRG, MSDRG",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "DRGIDENTIFIER",
+      "target_description": "C = CMS DRG, M = MS DRG",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "IPDAYS",
+      "target_description": "Inpatient days for admission line",
+      "rules": [
+        {
+          "rule": "CAST(DATE_DIFF(TO_DATE(discharge_date, 'YYYY-MM-DD'), TO_DATE(service_date, 'YYYY-MM-DD')) + 1 AS INT)",
+          "source": [
+            {
+              "source_field": "discharge_date",
+              "source_name": "Discharge Date",
+              "source_description": "End date of service; important for length-of-stay calculations."
+            }
+          ],
+          "confidence_score": 0.75,
+          "reasoning": "INDIRECT: IPDAYS derived as DATE_DIFF(discharge_date, service_date) + 1 (inclusive). Only valid for inpatient claims where both dates are present"
+        }
+      ]
+    },
+    {
+      "target_field": "DISCHSTATUS",
+      "target_description": "Patient discharge status",
+      "rules": [
+        {
+          "rule": "TRIM(discharge_status)",
+          "source": [
+            {
+              "source_field": "discharge_status",
+              "source_name": "Discharge Status",
+              "source_description": "Patient discharge status (e.g., home, transferred, expired)."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "STRAIGHT: discharge_status maps directly to DISCHSTATUS. 76.4% null in sample data \u2014 applies only to inpatient claims. TRIM applied."
+        }
+      ]
+    },
+    {
+      "target_field": "TYPEOFBILL",
+      "target_description": "Type of Bill (UB04/CMS) \u2014 3 chars",
+      "rules": [
+        {
+          "rule": "TRIM(type_of_bill)",
+          "source": [
+            {
+              "source_field": "type_of_bill",
+              "source_name": "Type of Bill",
+              "source_description": "UB-04 bill type code; identifies facility type and bill frequency."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "STRAIGHT: type_of_bill maps directly to TYPEOFBILL. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "CLAIMSTATUS",
+      "target_description": "Claim denied or not: Y/N",
+      "rules": [
+        {
+          "rule": "CASE WHEN UPPER(TRIM(adjudication_code)) IN ('PAID','P') THEN 'Y' WHEN UPPER(TRIM(adjudication_code)) IN ('DENIED','D') THEN 'N' WHEN UPPER(TRIM(adjudication_code)) IN ('REVERSAL','REVERSED','R','VOID') THEN 'N' ELSE NULL END",
+          "source": [
+            {
+              "source_field": "adjudication_code",
+              "source_name": "Adjudication Code",
+              "source_description": "Status of claim \u2014 Paid, Denied or Reversed."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "LOOKUP: Maps Argha adjudication_code to SDL CLAIMSTATUS Y/N. Paid \u2192 Y, Denied/Reversed/Void \u2192 N."
+        }
+      ]
+    },
+    {
+      "target_field": "ADJCODE",
+      "target_description": "Claim adjudication status: P = Paid, D = Denied, R = Reversal",
+      "rules": [
+        {
+          "rule": "CASE WHEN UPPER(TRIM(adjudication_code)) IN ('PAID','P') THEN 'P' WHEN UPPER(TRIM(adjudication_code)) IN ('DENIED','D') THEN 'D' WHEN UPPER(TRIM(adjudication_code)) IN ('REVERSAL','REVERSED','R','VOID') THEN 'R' ELSE NULL END",
+          "source": [
+            {
+              "source_field": "adjudication_code",
+              "source_name": "Adjudication Code",
+              "source_description": "Status of claim \u2014 Paid, Denied or Reversed."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "LOOKUP: Maps Argha adjudication_code to SDL ADJCODE (P/D/R). Real data distribution: P=77.9%, D=10.9%, R=7.9%, V=3.3%."
+        }
+      ]
+    },
+    {
+      "target_field": "PROVID",
+      "target_description": "Provider identification number",
+      "rules": [
+        {
+          "rule": "TRIM(provider_id)",
+          "source": [
+            {
+              "source_field": "provider_id",
+              "source_name": "Provider ID",
+              "source_description": "Internal provider identifier; links claims to provider master."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "STRAIGHT: provider_id maps directly to PROVID. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "PROVNAME",
+      "target_description": "Name of provider",
+      "rules": [
+        {
+          "rule": "TRIM(provider_name)",
+          "source": [
+            {
+              "source_field": "provider_name",
+              "source_name": "Provider Name",
+              "source_description": "Used for reporting and correspondence."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "STRAIGHT: provider_name maps directly to PROVNAME. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "PROVIDERFIRSTNAME",
+      "target_description": "First name of provider (if applicable)",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "PROVIDERLASTNAME",
+      "target_description": "Last name of provider (if applicable)",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "PROVNPI",
+      "target_description": "National Provider Identifier (NPI) number",
+      "rules": [
+        {
+          "rule": "TRIM(provider_npi)",
+          "source": [
+            {
+              "source_field": "provider_npi",
+              "source_name": "Provider NPI",
+              "source_description": "National Provider Identifier; required for HIPAA compliance."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "STRAIGHT: provider_npi maps directly to PROVNPI. 100% populated and distinct in sample data. NPI is a healthcare standard (+0.2). TRIM applied."
+        }
+      ]
+    },
+    {
+      "target_field": "PROVZIPCODE",
+      "target_description": "Provider ZIP code",
+      "rules": [
+        {
+          "rule": "TRIM(provider_zip)",
+          "source": [
+            {
+              "source_field": "provider_zip",
+              "source_name": "Provider ZIP Code",
+              "source_description": "Used for geographic network validation."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "STRAIGHT: provider_zip maps directly to PROVZIPCODE. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "SERVTYPECODE",
+      "target_description": "Type of Service (TOS) code",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "SERVTYPEDESC",
+      "target_description": "Type of Service (TOS) description",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "PROVTYPECODE",
+      "target_description": "Provider type code",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "PROVTYPEDESC",
+      "target_description": "Provider type description",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "SPECROLLUPCODE",
+      "target_description": "Higher-level provider specialty code",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "SPECROLLUPDESC",
+      "target_description": "Higher-level provider specialty description",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "NWKID",
+      "target_description": "Network code",
+      "rules": [
+        {
+          "rule": "TRIM(network_id)",
+          "source": [
+            {
+              "source_field": "network_id",
+              "source_name": "Network ID",
+              "source_description": "Identifier for provider network."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "STRAIGHT: network_id maps directly to NWKID. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "NWKNAME",
+      "target_description": "Description of network",
+      "rules": [
+        {
+          "rule": "TRIM(network_name)",
+          "source": [
+            {
+              "source_field": "network_name",
+              "source_name": "Network Name",
+              "source_description": "Provides context for adjudication."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "STRAIGHT: network_name maps directly to NWKNAME. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "INNWK",
+      "target_description": "In or out of network",
+      "rules": [
+        {
+          "rule": "CASE WHEN UPPER(TRIM(in_network)) = 'IN' THEN 'Y' WHEN UPPER(TRIM(in_network)) = 'OUT' THEN 'N' ELSE UPPER(TRIM(in_network)) END",
+          "source": [
+            {
+              "source_field": "in_network",
+              "source_name": "In Network Flag",
+              "source_description": "Participating (IN)/Non-participating (OUT) network. Impacts reimbursement rates."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "LOOKUP: Maps Argha in_network IN/OUT to SDL INNWK Y/N"
+        }
+      ]
+    },
+    {
+      "target_field": "NETWORKTYPE",
+      "target_description": "Domestic or Foreign",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "SERVICEUNITS",
+      "target_description": "Number of units",
+      "rules": [
+        {
+          "rule": "CAST(service_units AS INT)",
+          "source": [
+            {
+              "source_field": "service_units",
+              "source_name": "Service Units",
+              "source_description": "Units billed (e.g., visits, procedures)."
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "STRAIGHT: service_units maps directly to SERVICEUNITS. CAST to INT"
+        }
+      ]
+    },
+    {
+      "target_field": "PAIDAMT",
+      "target_description": "Amount paid",
+      "rules": [
+        {
+          "rule": "CAST(paid_amount AS DECIMAL(12,2))",
+          "source": [
+            {
+              "source_field": "paid_amount",
+              "source_name": "PAIDAMT",
+              "source_description": "Total Paid amount"
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "STRAIGHT: paid_amount maps directly to PAIDAMT. CAST to DECIMAL(12,2) for financial amount type compatibility"
+        }
+      ]
+    },
+    {
+      "target_field": "BILLEDAMT",
+      "target_description": "Amount billed",
+      "rules": [
+        {
+          "rule": "CAST(billed_amount AS DECIMAL(12,2))",
+          "source": [
+            {
+              "source_field": "billed_amount",
+              "source_name": "BILLEDAMT",
+              "source_description": "Total billed amount"
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "STRAIGHT: billed_amount maps directly to BILLEDAMT. CAST to DECIMAL(12,2) for financial amount type compatibility"
+        }
+      ]
+    },
+    {
+      "target_field": "ALLOWEDAMT",
+      "target_description": "Amount allowed under contract",
+      "rules": [
+        {
+          "rule": "CAST(allowed_amount AS DECIMAL(12,2))",
+          "source": [
+            {
+              "source_field": "allowed_amount",
+              "source_name": "ALLOWEDAMT",
+              "source_description": "Total allowed amount"
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "STRAIGHT: allowed_amount maps directly to ALLOWEDAMT. CAST to DECIMAL(12,2) for financial amount type compatibility"
+        }
+      ]
+    },
+    {
+      "target_field": "PPOSAVINGAMT",
+      "target_description": "PPO network savings amount",
+      "rules": [
+        {
+          "rule": "CAST(ppo_saving_amount AS DECIMAL(12,2))",
+          "source": [
+            {
+              "source_field": "ppo_saving_amount",
+              "source_name": "PPOSAVINGAMT",
+              "source_description": "Saving Amount from PPO network"
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "STRAIGHT: ppo_saving_amount maps directly to PPOSAVINGAMT. CAST to DECIMAL(12,2) for financial amount type compatibility"
+        }
+      ]
+    },
+    {
+      "target_field": "ENPAIDAMT",
+      "target_description": "Amount paid by enrollee",
+      "rules": [
+        {
+          "rule": "CAST(employee_paid_amount AS DECIMAL(12,2))",
+          "source": [
+            {
+              "source_field": "employee_paid_amount",
+              "source_name": "ENPAIDAMT",
+              "source_description": "Amount paid by employee"
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "STRAIGHT: employee_paid_amount maps directly to ENPAIDAMT. CAST to DECIMAL(12,2) for financial amount type compatibility"
+        }
+      ]
+    },
+    {
+      "target_field": "COINSAMT",
+      "target_description": "Coinsurance amount",
+      "rules": [
+        {
+          "rule": "CAST(coinsurance_amount AS DECIMAL(12,2))",
+          "source": [
+            {
+              "source_field": "coinsurance_amount",
+              "source_name": "COINSAMT",
+              "source_description": "Coinsurance amount"
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "STRAIGHT: coinsurance_amount maps directly to COINSAMT. CAST to DECIMAL(12,2) for financial amount type compatibility"
+        }
+      ]
+    },
+    {
+      "target_field": "COPAYAMT",
+      "target_description": "Copay amount",
+      "rules": [
+        {
+          "rule": "CAST(copay_amount AS DECIMAL(12,2))",
+          "source": [
+            {
+              "source_field": "copay_amount",
+              "source_name": "COPAYAMT",
+              "source_description": "Copay amount"
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "STRAIGHT: copay_amount maps directly to COPAYAMT. CAST to DECIMAL(12,2) for financial amount type compatibility"
+        }
+      ]
+    },
+    {
+      "target_field": "DEDUCTAMT",
+      "target_description": "Deductible amount",
+      "rules": [
+        {
+          "rule": "CAST(deductible_amount AS DECIMAL(12,2))",
+          "source": [
+            {
+              "source_field": "deductible_amount",
+              "source_name": "DEDUCTAMT",
+              "source_description": "Deductible amount"
+            }
+          ],
+          "confidence_score": 0.9,
+          "reasoning": "STRAIGHT: deductible_amount maps directly to DEDUCTAMT. CAST to DECIMAL(12,2) for financial amount type compatibility"
+        }
+      ]
+    },
+    {
+      "target_field": "NOTALLOWEDAMT",
+      "target_description": "Amount not allowed",
+      "rules": [
+        {
+          "rule": "CAST(not_allowed_amount AS DECIMAL(12,2))",
+          "source": [
+            {
+              "source_field": "not_allowed_amount",
+              "source_name": "NOTALLOWEDAMT",
+              "source_description": "Not allowed amount"
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "STRAIGHT: not_allowed_amount maps directly to NOTALLOWEDAMT. CAST to DECIMAL(12,2) for financial amount type compatibility"
+        }
+      ]
+    },
+    {
+      "target_field": "COBAMT",
+      "target_description": "Coordination of Benefits amount",
+      "rules": [
+        {
+          "rule": "CAST(cob_amount AS DECIMAL(12,2))",
+          "source": [
+            {
+              "source_field": "cob_amount",
+              "source_name": "COBAMT",
+              "source_description": "Coordination of Benefits amount"
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "STRAIGHT: cob_amount maps directly to COBAMT. CAST to DECIMAL(12,2) for financial amount type compatibility"
+        }
+      ]
+    },
+    {
+      "target_field": "PLANEXCLAMT",
+      "target_description": "Plan limit exclusion amount",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "LABTESTDATA",
+      "target_description": "Lab test reading based on procedure",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "SICCODE",
+      "target_description": "Standard Industrial Classification (SIC) code",
+      "rules": [
+        {
+          "rule": "CAST(sic_code AS DECIMAL(12,2))",
+          "source": [
+            {
+              "source_field": "sic_code",
+              "source_name": "SICCODE",
+              "source_description": "SIC code of Industry"
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "STRAIGHT: sic_code maps directly to SICCODE. CAST to DECIMAL(12,2) for financial amount type compatibility"
+        }
+      ]
+    },
+    {
+      "target_field": "SICDESC",
+      "target_description": "Standard Industrial Classification (SIC) description",
+      "rules": [
+        {
+          "rule": "CAST(sic_desc AS DECIMAL(12,2))",
+          "source": [
+            {
+              "source_field": "sic_desc",
+              "source_name": "SICDESC",
+              "source_description": "SIC description of Industry"
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "STRAIGHT: sic_desc maps directly to SICDESC. CAST to DECIMAL(12,2) for financial amount type compatibility"
+        }
+      ]
+    },
+    {
+      "target_field": "SSN",
+      "target_description": "Social Security Number of member",
+      "rules": [
+        {
+          "rule": "TRIM(subscriber_id)",
+          "source": [
+            {
+              "source_field": "subscriber_id",
+              "source_name": "Subscriber ID",
+              "source_description": "Links dependents to subscriber; sensitive field requiring HIPAA compliance."
+            }
+          ],
+          "confidence_score": 0.8,
+          "reasoning": "STRAIGHT: subscriber_id (Subscriber ID/SSN) maps to SSN. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "SOURCEFORM",
+      "target_description": "Source file format",
+      "rules": [
+        {
+          "rule": "TRIM(file_name)",
+          "source": [
+            {
+              "source_field": "file_name",
+              "source_name": "File Name",
+              "source_description": "Source file name. Helps trace back to original feed."
+            }
+          ],
+          "confidence_score": 0.75,
+          "reasoning": "STRAIGHT: file_name maps to SOURCEFORM as the source file identifier. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "SOURCETYPE",
+      "target_description": "Source type",
+      "rules": [
+        {
+          "rule": "TRIM(payer_name)",
+          "source": [
+            {
+              "source_field": "payer_name",
+              "source_name": "Payer Name",
+              "source_description": "Insurance payer name."
+            }
+          ],
+          "confidence_score": 0.7,
+          "reasoning": "STRAIGHT: payer_name maps to SOURCETYPE as the payer source identifier. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "MEM_UID",
+      "target_description": "Universal Member ID (Master Member ID)",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "PAIDDAYS",
+      "target_description": "",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "EMP_NBR",
+      "target_description": "",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "MEDELIGCATID",
+      "target_description": "",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "PRODUCTID",
+      "target_description": "",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "ICDTYPE",
+      "target_description": "Type of ICD: ICD9 (before 2015-10-15) or ICD10 (on or after 2015-10-15)",
+      "rules": [
+        {
+          "rule": "CASE WHEN TRIM(diagnosis_code) ~ '^[A-Z]' THEN 'ICD10' WHEN TRIM(diagnosis_code) ~ '^[0-9VE]' THEN 'ICD9' ELSE NULL END",
+          "source": [
+            {
+              "source_field": "diagnosis_code",
+              "source_name": "Primary Diagnosis Code",
+              "source_description": "ICD code format determines version."
+            }
+          ],
+          "confidence_score": 0.75,
+          "reasoning": "INDIRECT: Derives ICDTYPE from diagnosis_code format. ICD-10 codes start with a letter; ICD-9 codes start with digit, V, or E. 100% ICD-10 observed in sample data."
+        }
+      ]
+    },
+    {
+      "target_field": "CLMHEADERNUMBER",
+      "target_description": "Header claim number obtained from client",
+      "rules": [
+        {
+          "rule": "TRIM(claim_number)",
+          "source": [
+            {
+              "source_field": "claim_number",
+              "source_name": "Claim Number",
+              "source_description": "Unique identifier for the claim."
+            }
+          ],
+          "confidence_score": 0.75,
+          "reasoning": "STRAIGHT: claim_number maps to CLMHEADERNUMBER as the claim header identifier. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "NCHCLMTPYECD",
+      "target_description": "Medicare NCH Claim Type Code (10\u201382 range)",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "ADMTYPE",
+      "target_description": "Admission type: 1=Emergency, 2=Urgent, etc.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "ADMTISOURCE",
+      "target_description": "Admission source code",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "SRCRELFLAG",
+      "target_description": "Source relationship flag",
+      "rules": [
+        {
+          "rule": "TRIM(relationship)",
+          "source": [
+            {
+              "source_field": "relationship",
+              "source_name": "Relationship",
+              "source_description": "Relationship flag to identify member as Employee, Spouse or Dependent."
+            }
+          ],
+          "confidence_score": 0.7,
+          "reasoning": "STRAIGHT: relationship maps to SRCRELFLAG as an alternative relationship field. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "MDCR_NPMT_RSN_CD",
+      "target_description": "Medicare Non-Payment Reason Code",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "PROV_CCN",
+      "target_description": "CMS Certification Number (CCN)",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "CLM_ADJSMT_TYPE_CD",
+      "target_description": "Claim Adjustment Type Code: 0=Original, etc.",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "CLM_QLERY_CD",
+      "target_description": "Claims Query Code",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "PRNCPL_DIAG_CD",
+      "target_description": "Principal diagnosis code for admissions",
+      "rules": [
+        {
+          "rule": "TRIM(diagnosis_code)",
+          "source": [
+            {
+              "source_field": "diagnosis_code",
+              "source_name": "Primary Diagnosis Code",
+              "source_description": "ICD code; critical for medical necessity and reimbursement."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "STRAIGHT: diagnosis_code maps to PRNCPL_DIAG_CD as the principal diagnosis. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "ADMTG_DIAG_CD",
+      "target_description": "Admitting diagnosis code for admissions",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "HDR_FROM_DT",
+      "target_description": "Header claim from date (Statement Covers From Date)",
+      "rules": [
+        {
+          "rule": "TO_DATE(service_date, 'YYYY-MM-DD')",
+          "source": [
+            {
+              "source_field": "service_date",
+              "source_name": "Service Date",
+              "source_description": "Start date of medical service."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "STRAIGHT: service_date maps to HDR_FROM_DT as the header-level from date. TO_DATE applied"
+        }
+      ]
+    },
+    {
+      "target_field": "HDR_THRU_DT",
+      "target_description": "Header claim thru date (Statement Covers Through Date)",
+      "rules": [
+        {
+          "rule": "TO_DATE(discharge_date, 'YYYY-MM-DD')",
+          "source": [
+            {
+              "source_field": "discharge_date",
+              "source_name": "Discharge Date",
+              "source_description": "End date of service."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "STRAIGHT: discharge_date maps to HDR_THRU_DT as the header-level thru date. TO_DATE applied"
+        }
+      ]
+    },
+    {
+      "target_field": "OP_SRVC_TYP_CD",
+      "target_description": "Outpatient Service Type Code",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "PLANNUMBER",
+      "target_description": "Plan number",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "PLANNAME",
+      "target_description": "Plan name",
+      "rules": [
+        {
+          "rule": "TRIM(plan_name)",
+          "source": [
+            {
+              "source_field": "plan_name",
+              "source_name": "Plan Name",
+              "source_description": "Example: 'HMO Gold Plan'; used for benefit determination."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "STRAIGHT: plan_name maps directly to PLANNAME. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "PLANTYPE",
+      "target_description": "Plan type",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "POPULATIONTYPE",
+      "target_description": "Population type: CM=Commercial, MC=Medicare, MD=Medicaid",
+      "rules": [
+        {
+          "rule": "CASE WHEN UPPER(TRIM(population_type)) IN ('COMMERCIAL','CM') THEN 'CM' WHEN UPPER(TRIM(population_type)) IN ('MEDICARE','MC') THEN 'MC' WHEN UPPER(TRIM(population_type)) IN ('MEDICAID','MD') THEN 'MD' ELSE UPPER(TRIM(population_type)) END",
+          "source": [
+            {
+              "source_field": "population_type",
+              "source_name": "Population Type",
+              "source_description": "Determines regulatory rules and reporting."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "LOOKUP: Maps Argha population_type to SDL abbreviated codes (CM/MC/MD)"
+        }
+      ]
+    },
+    {
+      "target_field": "REFRNGPROVID",
+      "target_description": "Referring provider ID",
+      "rules": [
+        {
+          "rule": "TRIM(referring_provider_id)",
+          "source": [
+            {
+              "source_field": "referring_provider_id",
+              "source_name": "Referring Provider ID",
+              "source_description": "Identifies provider who referred patient."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "STRAIGHT: referring_provider_id maps directly to REFRNGPROVID as the provider role identifier. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "REFRNGPROVNAME",
+      "target_description": "Referring provider name",
+      "rules": [
+        {
+          "rule": "TRIM(referring_provider_name)",
+          "source": [
+            {
+              "source_field": "referring_provider_name",
+              "source_name": "Referring Provider Name",
+              "source_description": "Identifies provider who referred patient."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "STRAIGHT: referring_provider_name maps directly to REFRNGPROVNAME as the provider role identifier. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "REFERNGPROVNPI",
+      "target_description": "Referring provider NPI",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "BILLNGPROVID",
+      "target_description": "Billing provider ID",
+      "rules": [
+        {
+          "rule": "TRIM(billing_provider_id)",
+          "source": [
+            {
+              "source_field": "billing_provider_id",
+              "source_name": "Billing Provider ID",
+              "source_description": "Identifies provider who billed claim."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "STRAIGHT: billing_provider_id maps directly to BILLNGPROVID as the provider role identifier. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "BILLNGPROVNAME",
+      "target_description": "Billing provider name",
+      "rules": [
+        {
+          "rule": "TRIM(billing_provider_name)",
+          "source": [
+            {
+              "source_field": "billing_provider_name",
+              "source_name": "Billing Provider Name",
+              "source_description": "Identifies provider who billed claim."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "STRAIGHT: billing_provider_name maps directly to BILLNGPROVNAME as the provider role identifier. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "BILLNGPROVNPI",
+      "target_description": "Billing provider NPI",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "BILLNGPROVTAXID",
+      "target_description": "Billing provider tax ID",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "SRVCNGPROVID",
+      "target_description": "Servicing provider ID",
+      "rules": [
+        {
+          "rule": "TRIM(servicing_provider_id)",
+          "source": [
+            {
+              "source_field": "servicing_provider_id",
+              "source_name": "Servicing Provider ID",
+              "source_description": "Identifies provider who performed service."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "STRAIGHT: servicing_provider_id maps directly to SRVCNGPROVID as the provider role identifier. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "SRVCNGPROVNAME",
+      "target_description": "Servicing provider name",
+      "rules": [
+        {
+          "rule": "TRIM(servicing_provider_name)",
+          "source": [
+            {
+              "source_field": "servicing_provider_name",
+              "source_name": "Servicing Provider Name",
+              "source_description": "Identifies provider who performed service."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "STRAIGHT: servicing_provider_name maps directly to SRVCNGPROVNAME as the provider role identifier. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "SRVCNGPROVNPI",
+      "target_description": "Servicing provider NPI",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "ATNDNGPROVID",
+      "target_description": "Attending provider ID",
+      "rules": [
+        {
+          "rule": "TRIM(attending_provider_id)",
+          "source": [
+            {
+              "source_field": "attending_provider_id",
+              "source_name": "Attending Provider ID",
+              "source_description": "Identifies attending provider for inpatient claims."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "STRAIGHT: attending_provider_id maps directly to ATNDNGPROVID as the provider role identifier. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "ATNDNGPROVNAME",
+      "target_description": "Attending provider name",
+      "rules": [
+        {
+          "rule": "TRIM(attending_provider_name)",
+          "source": [
+            {
+              "source_field": "attending_provider_name",
+              "source_name": "Attending Provider Name",
+              "source_description": "Identifies attending provider for inpatient claims."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "STRAIGHT: attending_provider_name maps directly to ATNDNGPROVNAME as the provider role identifier. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "ATNDNGPROVNPI",
+      "target_description": "Attending provider NPI",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "OPRTNGPROVID",
+      "target_description": "Operating provider ID",
+      "rules": [
+        {
+          "rule": "TRIM(operating_provider_id)",
+          "source": [
+            {
+              "source_field": "operating_provider_id",
+              "source_name": "Operating Provider ID",
+              "source_description": "Identifies operating provider for surgical claims."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "STRAIGHT: operating_provider_id maps directly to OPRTNGPROVID as the provider role identifier. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "OPRTNGPROVNAME",
+      "target_description": "Operating provider name",
+      "rules": [
+        {
+          "rule": "TRIM(operating_provider_name)",
+          "source": [
+            {
+              "source_field": "operating_provider_name",
+              "source_name": "Operating Provider Name",
+              "source_description": "Identifies operating provider for surgical claims."
+            }
+          ],
+          "confidence_score": 0.85,
+          "reasoning": "STRAIGHT: operating_provider_name maps directly to OPRTNGPROVNAME as the provider role identifier. TRIM applied"
+        }
+      ]
+    },
+    {
+      "target_field": "OPRTNGPROVNPI",
+      "target_description": "Operating provider NPI",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "OTHERPROV1ID",
+      "target_description": "Other provider 1 ID",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "OTHERPROV1NAME",
+      "target_description": "Other provider 1 name",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "OTHERPROV1NPI",
+      "target_description": "Other provider 1 NPI",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "OTHERPROV2ID",
+      "target_description": "Other provider 2 ID",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "OTHERPROV2NAME",
+      "target_description": "Other provider 2 name",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "OTHERPROV2NPI",
+      "target_description": "Other provider 2 NPI",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "PAYMENT_TYPE_CD",
+      "target_description": "Payment type: FFS, P4P, CAP, BUN, DRG, OTH",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "POA_FIRSTDIAGCODE",
+      "target_description": "Present on Admission flag for first diagnosis",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "CVX",
+      "target_description": "Vaccine administered code",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "CPTIIMODIFIERCODE",
+      "target_description": "CPT Category II modifier",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "CPTIIMODIFIERCODE2",
+      "target_description": "CPT Category II modifier",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "PNNINDICATOR",
+      "target_description": "Diabetes eye exam indicator",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "HOSPITAL_ID",
+      "target_description": "Medicare Hospital ID",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "CPTII2",
+      "target_description": "Additional CPT Category II",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "RXHCC",
+      "target_description": "RXHCC Code",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "HCPCS2",
+      "target_description": "Additional HCPCS and CDT codes",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "ADMISSION_STATUS",
+      "target_description": "AHRQ PQI Medicaid transfer codes",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    },
+    {
+      "target_field": "SCCF",
+      "target_description": "Claim number for BCBS Association retrieval clients only",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": null,
+          "reasoning": "NO MATCH"
+        }
+      ]
+    }
+  ],
+  "joins": [],
+  "primary_table_name": "Claims",
+  "primary_table_alias": "p0",
+  "filter_condition": null,
+  "total_mappings": 178,
+  "reasoning": "Argha\u2192SDL expansion mapping. Argha is a 117-field subset of the 178-field SDL Med-Claims schema. 116 fields mapped via STRAIGHT, LOOKUP, FANOUT, and INDIRECT strategies. 62 NO MATCH fields reflect Argha's compact design vs SDL's comprehensive schema.",
+  "transformation_type": "flat"
+}

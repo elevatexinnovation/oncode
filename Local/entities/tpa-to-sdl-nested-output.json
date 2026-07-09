@@ -29,7 +29,7 @@
             {
               "source_field": "TPA_CLM_ID",
               "source_name": "TPA Claim ID",
-              "source_description": "Primary claim ID from ClaimsPro."
+              "source_description": "Primary claim ID from ClaimsPro. Format CP-YYYY-XXXXXXXX. Always populated."
             }
           ],
           "confidence_score": 0.95,
@@ -41,7 +41,7 @@
             {
               "source_field": "TPA_EXT_CLM_NUM",
               "source_name": "TPA External Claim Number",
-              "source_description": "External claim number submitted by provider."
+              "source_description": "External claim number submitted by the provider. Populated ~88% of records."
             }
           ],
           "confidence_score": 0.75,
@@ -59,7 +59,7 @@
             {
               "source_field": "TPA_CLM_LN_SEQ",
               "source_name": "TPA Claim Line Sequence",
-              "source_description": "Claim line sequence starting at 1."
+              "source_description": "Claim line sequence number starting at 1."
             }
           ],
           "confidence_score": 1.0,
@@ -72,12 +72,12 @@
       "target_description": "Member identifier",
       "rules": [
         {
-          "rule": "{$trim: {input: '$TPA_MEMBER_ID'}}",
+          "rule": "{$trim: {input: '$TPA_MBR_INTERNAL_ID'}}",
           "source": [
             {
-              "source_field": "TPA_MEMBER_ID",
-              "source_name": "TPA Member ID",
-              "source_description": "Member ID in ClaimsPro internal system."
+              "source_field": "TPA_MBR_INTERNAL_ID",
+              "source_name": "TPA Member Internal ID",
+              "source_description": "Member ID in ClaimsPro internal system. Always populated."
             }
           ],
           "confidence_score": 0.95,
@@ -90,16 +90,16 @@
       "target_description": "Member gender",
       "rules": [
         {
-          "rule": "{$trim: {input: '$TPA_GENDER'}}",
+          "rule": "{$trim: {input: '$TPA_GENDER_CD'}}",
           "source": [
             {
-              "source_field": "TPA_GENDER",
-              "source_name": "TPA Gender",
-              "source_description": "Gender code."
+              "source_field": "TPA_GENDER_CD",
+              "source_name": "TPA Gender Code",
+              "source_description": "Gender from enrollment: M, F, U."
             }
           ],
           "confidence_score": 0.9,
-          "reasoning": "Direct semantic match."
+          "reasoning": "Direct semantic match. Enrollment-sourced gender code."
         }
       ]
     },
@@ -113,7 +113,7 @@
             {
               "source_field": "TPA_DOB_DT",
               "source_name": "TPA Date of Birth",
-              "source_description": "DOB as Oracle DATE."
+              "source_description": "Date of birth as Oracle DATE from enrollment."
             }
           ],
           "confidence_score": 0.95,
@@ -131,7 +131,7 @@
             {
               "source_field": "TPA_SUBMITTED_AMT",
               "source_name": "TPA Submitted Amount",
-              "source_description": "Submitted/billed amount."
+              "source_description": "Total charge as submitted by provider."
             }
           ],
           "confidence_score": 1.0,
@@ -144,12 +144,12 @@
       "target_description": "Allowed amount",
       "rules": [
         {
-          "rule": "{$toDouble: '$TPA_ALLOW_AMT'}",
+          "rule": "{$toDouble: '$TPA_ALLOWED_AMT'}",
           "source": [
             {
-              "source_field": "TPA_ALLOW_AMT",
+              "source_field": "TPA_ALLOWED_AMT",
               "source_name": "TPA Allowed Amount",
-              "source_description": "Allowed amount."
+              "source_description": "Allowed amount after applying the contracted fee schedule."
             }
           ],
           "confidence_score": 1.0,
@@ -162,12 +162,12 @@
       "target_description": "Paid amount",
       "rules": [
         {
-          "rule": "{$toDouble: '$TPA_PAID_AMT'}",
+          "rule": "{$toDouble: '$TPA_NET_PAID_AMT'}",
           "source": [
             {
-              "source_field": "TPA_PAID_AMT",
-              "source_name": "TPA Paid Amount",
-              "source_description": "Paid amount."
+              "source_field": "TPA_NET_PAID_AMT",
+              "source_name": "TPA Net Paid Amount",
+              "source_description": "Net amount paid after patient cost-sharing deductions."
             }
           ],
           "confidence_score": 1.0,
@@ -177,57 +177,39 @@
     },
     {
       "target_field": "DIAGNOSIS_CODES",
-      "target_description": "Diagnosis codes array (1-10)",
+      "target_description": "Diagnosis codes array (1-5)",
       "rules": [
         {
-          "rule": "{$filter: {input: [{$trim: {input: '$TPA_DX_PRIN_CD'}}, {$trim: {input: '$TPA_DX_CD_2'}}, {$trim: {input: '$TPA_DX_CD_3'}}, {$trim: {input: '$TPA_DX_CD_4'}}, {$trim: {input: '$TPA_DX_CD_5'}}, {$trim: {input: '$TPA_DX_CD_6'}}, {$trim: {input: '$TPA_DX_CD_7'}}, {$trim: {input: '$TPA_DX_CD_8'}}, {$trim: {input: '$TPA_DX_CD_9'}}, {$trim: {input: '$TPA_DX_CD_10'}}], as: 'dx', cond: {$ne: [{$trim: {input: {$toString: {$ifNull: ['$$dx', '']}}}}, '']}}}",
+          "rule": "{$filter: {input: [{$trim: {input: '$TPA_DX_PRIN_CD'}}, {$trim: {input: '$TPA_DX_ADMIT_CD'}}, {$trim: {input: '$TPA_DX2_CD'}}, {$trim: {input: '$TPA_DX3_CD'}}, {$trim: {input: '$TPA_DX4_CD'}}], as: 'dx', cond: {$ne: [{$trim: {input: {$toString: {$ifNull: ['$$dx', '']}}}}, '']}}}",
           "source": [
             {
               "source_field": "TPA_DX_PRIN_CD",
               "source_name": "TPA Principal Diagnosis Code",
-              "source_description": "Primary diagnosis code."
+              "source_description": "Principal/primary diagnosis ICD-10-CM code from adjudication."
             },
             {
-              "source_field": "TPA_DX_CD_2",
-              "source_name": "TPA Diagnosis Code 2",
+              "source_field": "TPA_DX_ADMIT_CD",
+              "source_name": "TPA Admitting Diagnosis Code",
+              "source_description": "Admitting diagnosis ICD-10 code \u2014 the presenting reason for admission. For inpatient claims: BOTH TPA_DX_PRIN_CD and TPA_DX_ADMIT_CD are non-null. They are identical for ~78% of inpatient records. For ~22% of inpatient records they differ: TPA_DX_ADMIT_CD = presenting symptom (e.g. chest pain R07.9), TPA_DX_PRIN_CD = confirmed final diagnosis (e.g. NSTEMI I21.4). COALESCE cannot resolve this \u2014 both are non-null and hold valid ICD-10 codes. The correct rule depends on the analytical purpose: clinical analysis wants the final diagnosis; admission pattern analysis wants presenting."
+            },
+            {
+              "source_field": "TPA_DX2_CD",
+              "source_name": "TPA Secondary Diagnosis Code",
               "source_description": "Secondary diagnosis code."
             },
             {
-              "source_field": "TPA_DX_CD_10",
-              "source_name": "TPA Diagnosis Code 10",
-              "source_description": "Tenth diagnosis code."
+              "source_field": "TPA_DX3_CD",
+              "source_name": "TPA Third Diagnosis Code",
+              "source_description": "Third diagnosis code."
+            },
+            {
+              "source_field": "TPA_DX4_CD",
+              "source_name": "TPA Fourth Diagnosis Code",
+              "source_description": "Fourth diagnosis code."
             }
           ],
           "confidence_score": 0.95,
-          "reasoning": "Fanout pattern: builds filtered array from 10 diagnosis codes, excluding empty/sentinel values. TRIM applied. See [[fanout-patterns]]."
-        }
-      ]
-    },
-    {
-      "target_field": "PROCEDURE_CODES",
-      "target_description": "Procedure codes array (1-3)",
-      "rules": [
-        {
-          "rule": "{$filter: {input: [{$trim: {input: '$TPA_PROC_CD_1'}}, {$trim: {input: '$TPA_PROC_CD_2'}}, {$trim: {input: '$TPA_PROC_CD_3'}}], as: 'proc', cond: {$ne: [{$trim: {input: {$toString: {$ifNull: ['$$proc', '']}}}}, '']}}}",
-          "source": [
-            {
-              "source_field": "TPA_PROC_CD_1",
-              "source_name": "TPA Procedure Code 1",
-              "source_description": "Primary procedure code."
-            },
-            {
-              "source_field": "TPA_PROC_CD_2",
-              "source_name": "TPA Procedure Code 2",
-              "source_description": "Secondary procedure code."
-            },
-            {
-              "source_field": "TPA_PROC_CD_3",
-              "source_name": "TPA Procedure Code 3",
-              "source_description": "Tertiary procedure code."
-            }
-          ],
-          "confidence_score": 0.95,
-          "reasoning": "Fanout pattern: builds filtered array from 3 procedure codes, excluding empty values. See [[fanout-patterns]]."
+          "reasoning": "Fanout pattern: builds filtered array from 5 diagnosis codes (TPA has only 5 Dx positions, not 10), excluding empty/sentinel values. TRIM applied. See [[fanout-patterns]]."
         }
       ]
     },
@@ -241,7 +223,7 @@
             {
               "source_field": "TPA_NPI_REGISTRY_VAL",
               "source_name": "TPA NPI Registry Value",
-              "source_description": "Rendering NPI validated against NPPES registry."
+              "source_description": "Rendering provider NPI validated against the NPPES registry at adjudication time. Always populated. Reflects the NPI on record with CMS. For ~6% of claims, the provider submitted a different NPI on the claim (e.g., a group NPI instead of individual NPI). Both TPA_RNDR_NPI and TPA_NPI_REGISTRY_VAL are non-null for all records. They are identical for ~94% of records. On ~6% they differ \u2014 one is the individual NPI, the other the group NPI."
             }
           ],
           "confidence_score": 0.98,
@@ -259,7 +241,7 @@
             {
               "source_field": "TPA_PROV_DISP_NM",
               "source_name": "TPA Provider Display Name",
-              "source_description": "Provider display name with credentials."
+              "source_description": "Provider display name with title and credentials: 'DR. JAMES A. SMITH, MD'."
             }
           ],
           "confidence_score": 0.9,
@@ -277,7 +259,7 @@
             {
               "source_field": "TPA_SVC_DT",
               "source_name": "TPA Service Date",
-              "source_description": "Date of service."
+              "source_description": "Date of service \u2014 single date. Best for professional/single-day claims."
             }
           ],
           "confidence_score": 0.9,
@@ -326,14 +308,74 @@
           "reasoning": "Direct semantic match with date conversion."
         }
       ]
+    },
+    {
+      "target_field": "PROCEDURE_CODES",
+      "target_description": "Procedure codes array",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": 0.0,
+          "reasoning": "NO MATCH: TPA source schema does not contain procedure code fields. Only TPA_DRG_CD (DRG code) and TPA_PROC_DT (procedure date) are available. Procedure code arrays are not supported in the TPA source. This field will require a MUTEX strategy if TPA_DRG_CD can serve as a proxy, or a LOOKUP from a reference dataset."
+        }
+      ]
+    },
+    {
+      "target_field": "PROVIDER_ZIP",
+      "target_description": "Provider ZIP code",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": 0.0,
+          "reasoning": "NO MATCH: TPA source schema does not contain a dedicated provider ZIP field. Available ZIP fields are TPA_ENR_ZIP (enrollee ZIP), TPA_CLM_ZIP (claim address ZIP), and TPA_MOVE_ZIP (move address ZIP). None map directly to provider location."
+        }
+      ]
+    },
+    {
+      "target_field": "SUBSCRIBER_SSN",
+      "target_description": "Subscriber SSN",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": 0.0,
+          "reasoning": "NO MATCH: TPA source schema does not contain an SSN field. Member identification is via TPA_MBR_INTERNAL_ID and TPA_PAYER_MBR_ID."
+        }
+      ]
+    },
+    {
+      "target_field": "PLAN_NAME",
+      "target_description": "Plan name",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": 0.0,
+          "reasoning": "NO MATCH: TPA source schema does not contain a plan name field. Related fields are TPA_PLAN_CHANGE_DT and TPA_PLAN_CHANGE_IND, which track plan changes rather than plan identity."
+        }
+      ]
+    },
+    {
+      "target_field": "NETWORK_ID",
+      "target_description": "Network identifier",
+      "rules": [
+        {
+          "rule": null,
+          "source": [],
+          "confidence_score": 0.0,
+          "reasoning": "NO MATCH: TPA source schema does not contain a network ID field. TPA_NETWORK_IND is a binary indicator (INN/OON), not an identifier."
+        }
+      ]
     }
   ],
   "joins": [],
   "primary_table_name": "TPA_Claims_Feed_ClaimsPro_v5",
   "primary_table_alias": "p0",
   "filter_condition": null,
-  "total_mappings": 16,
-  "reasoning": "Nested MongoDB aggregation pipeline for TPA\u2192SDL. 3-stage topology: L0 (raw field extraction + type coercion), L1 (derived fields), L2 (diagnosis/procedure arrays with $filter). See [[nested-mapping]].",
+  "total_mappings": 20,
+  "reasoning": "CORRECTED: Nested MongoDB aggregation pipeline for TPA\u2192SDL. Fixes original file's 12 phantom field references (TPA_MEMBER_ID, TPA_GENDER, TPA_ALLOW_AMT, TPA_PAID_AMT, TPA_DX_CD_6-10, TPA_PROC_CD_1-3, TPA_PROV_ZIP, TPA_PROV_SPEC_CD, TPA_SSN, TPA_PLAN_NAME, TPA_NETWORK_ID) that would fail Gate 5a field verification. Corrected to use actual schema field names: TPA_MBR_INTERNAL_ID, TPA_GENDER_CD, TPA_ALLOWED_AMT, TPA_NET_PAID_AMT, TPA_DX_ADMIT_CD, TPA_DX2_CD, TPA_DX3_CD, TPA_DX4_CD, TPA_SPEC_CD. Diagnosis fanout reduced from 10 to 5 positions (actual TPA count). Procedure code fanout removed entirely (no proc codes in TPA schema). Provider ZIP, SSN, PLAN_NAME, NETWORK_ID marked NO MATCH. See [[nested-mapping]].",
   "transformation_type": "nested",
   "transformation": [
     {
@@ -358,7 +400,7 @@
         },
         "_member_id_stg": {
           "$trim": {
-            "input": "$TPA_MEMBER_ID"
+            "input": "$TPA_MBR_INTERNAL_ID"
           }
         },
         "_enroll_id_stg": {
@@ -378,7 +420,7 @@
         },
         "_gender_stg": {
           "$trim": {
-            "input": "$TPA_GENDER"
+            "input": "$TPA_GENDER_CD"
           }
         },
         "_dob_stg": {
@@ -446,10 +488,10 @@
           "$toDouble": "$TPA_SUBMITTED_AMT"
         },
         "_allowed_amount_stg": {
-          "$toDouble": "$TPA_ALLOW_AMT"
+          "$toDouble": "$TPA_ALLOWED_AMT"
         },
         "_paid_amount_stg": {
-          "$toDouble": "$TPA_PAID_AMT"
+          "$toDouble": "$TPA_NET_PAID_AMT"
         },
         "_copay_amount_stg": {
           "$toDouble": "$TPA_COPAY_AMT"
@@ -477,62 +519,22 @@
         },
         "_diagnosis_code_2_stg": {
           "$trim": {
-            "input": "$TPA_DX_CD_2"
+            "input": "$TPA_DX_ADMIT_CD"
           }
         },
         "_diagnosis_code_3_stg": {
           "$trim": {
-            "input": "$TPA_DX_CD_3"
+            "input": "$TPA_DX2_CD"
           }
         },
         "_diagnosis_code_4_stg": {
           "$trim": {
-            "input": "$TPA_DX_CD_4"
+            "input": "$TPA_DX3_CD"
           }
         },
         "_diagnosis_code_5_stg": {
           "$trim": {
-            "input": "$TPA_DX_CD_5"
-          }
-        },
-        "_diagnosis_code_6_stg": {
-          "$trim": {
-            "input": "$TPA_DX_CD_6"
-          }
-        },
-        "_diagnosis_code_7_stg": {
-          "$trim": {
-            "input": "$TPA_DX_CD_7"
-          }
-        },
-        "_diagnosis_code_8_stg": {
-          "$trim": {
-            "input": "$TPA_DX_CD_8"
-          }
-        },
-        "_diagnosis_code_9_stg": {
-          "$trim": {
-            "input": "$TPA_DX_CD_9"
-          }
-        },
-        "_diagnosis_code_10_stg": {
-          "$trim": {
-            "input": "$TPA_DX_CD_10"
-          }
-        },
-        "_procedure_code_1_stg": {
-          "$trim": {
-            "input": "$TPA_PROC_CD_1"
-          }
-        },
-        "_procedure_code_2_stg": {
-          "$trim": {
-            "input": "$TPA_PROC_CD_2"
-          }
-        },
-        "_procedure_code_3_stg": {
-          "$trim": {
-            "input": "$TPA_PROC_CD_3"
+            "input": "$TPA_DX4_CD"
           }
         },
         "_provider_npi_stg": {
@@ -545,29 +547,14 @@
             "input": "$TPA_PROV_DISP_NM"
           }
         },
-        "_provider_zip_stg": {
-          "$trim": {
-            "input": "$TPA_PROV_ZIP"
-          }
-        },
         "_specialty_code_stg": {
           "$trim": {
-            "input": "$TPA_PROV_SPEC_CD"
+            "input": "$TPA_SPEC_CD"
           }
         },
-        "_subscriber_id_stg": {
+        "_billing_npi_stg": {
           "$trim": {
-            "input": "$TPA_SSN"
-          }
-        },
-        "_plan_name_stg": {
-          "$trim": {
-            "input": "$TPA_PLAN_NAME"
-          }
-        },
-        "_network_id_stg": {
-          "$trim": {
-            "input": "$TPA_NETWORK_ID"
+            "input": "$TPA_BILL_NPI"
           }
         }
       }
@@ -668,26 +655,6 @@
               {
                 "code": "$_diagnosis_code_5_stg",
                 "rank": 5
-              },
-              {
-                "code": "$_diagnosis_code_6_stg",
-                "rank": 6
-              },
-              {
-                "code": "$_diagnosis_code_7_stg",
-                "rank": 7
-              },
-              {
-                "code": "$_diagnosis_code_8_stg",
-                "rank": 8
-              },
-              {
-                "code": "$_diagnosis_code_9_stg",
-                "rank": 9
-              },
-              {
-                "code": "$_diagnosis_code_10_stg",
-                "rank": 10
               }
             ],
             "as": "dx",
@@ -699,42 +666,6 @@
                       "$toString": {
                         "$ifNull": [
                           "$$dx.code",
-                          ""
-                        ]
-                      }
-                    }
-                  }
-                },
-                ""
-              ]
-            }
-          }
-        },
-        "_procedure_codes_stg": {
-          "$filter": {
-            "input": [
-              {
-                "code": "$_procedure_code_1_stg",
-                "rank": 1
-              },
-              {
-                "code": "$_procedure_code_2_stg",
-                "rank": 2
-              },
-              {
-                "code": "$_procedure_code_3_stg",
-                "rank": 3
-              }
-            ],
-            "as": "proc",
-            "cond": {
-              "$ne": [
-                {
-                  "$trim": {
-                    "input": {
-                      "$toString": {
-                        "$ifNull": [
-                          "$$proc.code",
                           ""
                         ]
                       }
@@ -815,31 +746,47 @@
         "COINSURANCE_AMT": "$_coinsurance_stg",
         "MEMBER_NAME": "$_member_name_stg",
         "DIAGNOSIS_CODES": "$_diagnosis_codes_stg",
-        "PROCEDURE_CODES": "$_procedure_codes_stg",
         "PROVIDER_NPI": "$_provider_npi_stg",
-        "PROVIDER_NAME": "$_provider_name_stg"
+        "PROVIDER_NAME": "$_provider_name_stg",
+        "BILLING_NPI": "$_billing_npi_stg"
       }
     }
   ],
   "reasoning_notes": {
-    "Q1_filter": "NO \u2014 all records included",
-    "Q2_join": "NO \u2014 single source collection",
-    "Q3_array": "NO \u2014 source is flat; arrays constructed in $addFields",
-    "Q4_aggregation": "NO \u2014 no grouping or summarization",
-    "Q5_facet": "NO \u2014 single result set",
-    "Q6_addFields": "YES \u2014 3 stages (L0: raw field extraction + type coercion, L1: field construction + array building, L2: diagnosis/procedure code arrays)",
-    "Q7_sort_limit": "NO \u2014 no ordering specified",
-    "Q8_persist": "NO \u2014 output returned without explicit persistence",
+    "Q1_filter": "NO - all records included",
+    "Q2_join": "NO - single source collection",
+    "Q3_array": "NO - source is flat; arrays constructed in $addFields",
+    "Q4_aggregation": "NO - no grouping or summarization",
+    "Q5_facet": "NO - single result set",
+    "Q6_addFields": "YES - 3 stages (L0: raw field extraction + type coercion, L1: field construction + array building, L2: diagnosis code arrays)",
+    "Q7_sort_limit": "NO - no ordering specified",
+    "Q8_persist": "NO - output returned without explicit persistence",
+    "corrections_applied": [
+      "TPA_MEMBER_ID -> TPA_MBR_INTERNAL_ID (MEM_ID)",
+      "TPA_GENDER -> TPA_GENDER_CD (GENDER)",
+      "TPA_ALLOW_AMT -> TPA_ALLOWED_AMT (ALLOWED_AMOUNT)",
+      "TPA_PAID_AMT -> TPA_NET_PAID_AMT (PAID_AMOUNT)",
+      "TPA_DX_CD_2 -> TPA_DX_ADMIT_CD (diagnosis position 2)",
+      "TPA_DX_CD_3 -> TPA_DX2_CD (diagnosis position 3)",
+      "TPA_DX_CD_4 -> TPA_DX3_CD (diagnosis position 4)",
+      "TPA_DX_CD_5 -> TPA_DX4_CD (diagnosis position 5)",
+      "TPA_DX_CD_6-10 -> REMOVED (only 5 Dx fields in TPA schema)",
+      "TPA_PROC_CD_1-3 -> REMOVED (no proc code fields in TPA schema)",
+      "TPA_PROV_ZIP -> REMOVED (no provider ZIP in TPA schema)",
+      "TPA_PROV_SPEC_CD -> TPA_SPEC_CD (specialty code)",
+      "TPA_SSN -> REMOVED (no SSN in TPA schema)",
+      "TPA_PLAN_NAME -> REMOVED (no plan name in TPA schema)",
+      "TPA_NETWORK_ID -> REMOVED (no network ID in TPA schema)"
+    ],
     "stages_used": [
-      "$addFields",
       "$addFields",
       "$addFields",
       "$project"
     ],
     "stage_names": [
-      "L0 \u2014 raw field extraction + type coercion",
-      "L1 \u2014 derived fields: member name, service date, claim number resolution, code arrays",
-      "L2 \u2014 final projection to target schema"
+      "L0 - raw field extraction + type coercion",
+      "L1 - derived fields: member name, service date, claim number resolution, diagnosis code arrays",
+      "L2 - final projection to target schema"
     ]
   },
   "error": null

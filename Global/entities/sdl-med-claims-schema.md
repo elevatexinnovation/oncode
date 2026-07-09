@@ -12,7 +12,7 @@ The SDL Med-Claims canonical schema defines 178 fields organized into 25 functio
 
 See [[mapping-patterns]] for the mapping strategies used to populate these fields, [[mapping-decision-trees]] for routing decisions, and [[flat-vs-nested-mapping]] for the structural comparison against the Argha target schema ([[argha-target-schema]]).
 
----
+***
 
 ## 1. Identity & Source (fields 1–4)
 
@@ -23,7 +23,7 @@ See [[mapping-patterns]] for the mapping strategies used to populate these field
 | 3 | CLMNUM | VARCHAR2 | 50 | Medical claim number — unique identifier generally derived from Claim Header Num, Claim Line Num, etc. |
 | 4 | CLAIMLINENUMBER | NUMBER | 4 | Claim line number |
 
----
+***
 
 ## 2. Claim Classification (fields 5–6)
 
@@ -32,7 +32,7 @@ See [[mapping-patterns]] for the mapping strategies used to populate these field
 | 5 | CLMTYPE | VARCHAR2 | 20 | Claim type: `MED`, `DEN`, `VIS`, `STD`, `RX-MED` |
 | 6 | CLMTYPEDESC | VARCHAR2 | 50 | Description of claim type — Medical (MED), Dental (DEN), Vision (VIS), Rx-Medical (RX-MED) |
 
----
+***
 
 ## 3. Claim Category (field 7)
 
@@ -40,7 +40,7 @@ See [[mapping-patterns]] for the mapping strategies used to populate these field
 |-----|-------------|-----------|--------|-------------|
 | 7 | CLMCATEGORY | VARCHAR2 | 20 | Claim category: `HI` = Hospital Inpatient, `HO` = Hospital Outpatient, `PB` = Professional, `LB` = Lab |
 
----
+***
 
 ## 4. Member Identity (fields 8–21)
 
@@ -61,7 +61,7 @@ See [[mapping-patterns]] for the mapping strategies used to populate these field
 | 20 | HOMEPHONE | VARCHAR2 | 20 | Residence phone number |
 | 21 | WORKPHONE | VARCHAR2 | 20 | Office phone number |
 
----
+***
 
 ## 5. Dates (fields 22–26)
 
@@ -73,7 +73,7 @@ See [[mapping-patterns]] for the mapping strategies used to populate these field
 | 25 | RCVDATE | DATE | — | Date claim received |
 | 26 | PAIDDATE | DATE | — | Date claim paid |
 
----
+***
 
 ## 6. Service Context (fields 27–31)
 
@@ -85,7 +85,7 @@ See [[mapping-patterns]] for the mapping strategies used to populate these field
 | 30 | SPECCODE | VARCHAR2 | 20 | Provider specialty code |
 | 31 | SPECDESC | VARCHAR2 | 70 | Provider specialty description |
 
----
+***
 
 ## 7. Diagnosis Codes (fields 32–53)
 
@@ -116,7 +116,7 @@ Ten diagnosis positions, each with a code and description.
 | 52 | TENTHDIAGCODE | VARCHAR2 | 20 | Additional diagnosis code |
 | 53 | TENTHDIAGDESC | VARCHAR2 | 250 | Description |
 
----
+***
 
 ## 8. Procedure Codes (fields 54–56)
 
@@ -126,7 +126,7 @@ Ten diagnosis positions, each with a code and description.
 | 55 | PROCCODE | VARCHAR2 | 20 | Primary procedure code (any type) |
 | 56 | PROCDESC | VARCHAR2 | 170 | Description of primary procedure |
 
----
+***
 
 ## 9. Revenue Codes (field 57)
 
@@ -134,7 +134,7 @@ Ten diagnosis positions, each with a code and description.
 |-----|-------------|-----------|--------|-------------|
 | 57 | REVCODE | VARCHAR2 | 20 | Revenue codes |
 
----
+***
 
 ## 10. DRG (field 58)
 
@@ -142,7 +142,7 @@ Ten diagnosis positions, each with a code and description.
 |-----|-------------|-----------|--------|-------------|
 | 58 | DRGCODE | VARCHAR2 | 20 | Diagnosis-Related Group code. For CMS data, maps from `DGNS_DRG_CD` in the Part A Claims Header File |
 
----
+***
 
 ## 11. Modifiers (fields 59–60)
 
@@ -151,7 +151,7 @@ Ten diagnosis positions, each with a code and description.
 | 59 | MODIFIERCODE | VARCHAR2 | 20 | Modifier codes of procedure |
 | 60 | MODIFIERDESC | VARCHAR2 | 70 | Description of modifier code |
 
----
+***
 
 ## 12. CPT Codes (fields 61–63)
 
@@ -161,7 +161,7 @@ Ten diagnosis positions, each with a code and description.
 | 62 | CPT4_2 | VARCHAR2 | 20 | Additional CPT code |
 | 63 | CPT4_3 | VARCHAR2 | 20 | Additional CPT code |
 
----
+***
 
 ## 13. HCPCS (field 64)
 
@@ -169,7 +169,7 @@ Ten diagnosis positions, each with a code and description.
 |-----|-------------|-----------|--------|-------------|
 | 64 | HCPCS | VARCHAR2 | 20 | Healthcare Common Procedure Coding System (HCPCS) code |
 
----
+***
 
 ## 14. CPT II (field 65)
 
@@ -177,7 +177,7 @@ Ten diagnosis positions, each with a code and description.
 |-----|-------------|-----------|--------|-------------|
 | 65 | CPTII | VARCHAR2 | 20 | Category II CPT codes for performance measurement (HEDIS) |
 
----
+***
 
 ## 15. Additional Codes (fields 66–79)
 
@@ -200,7 +200,7 @@ Additional modifier codes, revenue codes, and ICD9 procedure codes.
 | 78 | ICD9PROCCODE5 | VARCHAR2 | 20 | Additional ICD9 procedure code |
 | 79 | ICD9PROCCODE6 | VARCHAR2 | 20 | Additional ICD9 procedure code |
 
----
+***
 
 ## 16. DRG Metadata (fields 80–81)
 
@@ -209,7 +209,7 @@ Additional modifier codes, revenue codes, and ICD9 procedure codes.
 | 80 | DRGTYPE | VARCHAR2 | 20 | Type of DRG: `APDRG` (leading `A` — All Patient), `DRG` (leading `D` — Diagnosis Related Group), `MSDRG` (leading `M` — Medicare Severity) |
 | 81 | DRGIDENTIFIER | VARCHAR2 | 1 | `C` = CMS DRG, `M` = MS DRG |
 
----
+***
 
 ## 17. Inpatient Details (fields 82–84)
 
@@ -219,7 +219,7 @@ Additional modifier codes, revenue codes, and ICD9 procedure codes.
 | 83 | DISCHSTATUS | VARCHAR2 | 20 | Patient discharge status (2-digit UB04/CMS codes) |
 | 84 | TYPEOFBILL | VARCHAR2 | 3 | Type of Bill (UB04/CMS) — 3 chars: digit 1 = type of facility, digit 2 = bill classification, digit 3 = frequency. Example: `110` (Hospital, Inpatient Non-Payment/Zero claim) |
 
----
+***
 
 ## 18. Adjudication (fields 85–86)
 
@@ -228,7 +228,7 @@ Additional modifier codes, revenue codes, and ICD9 procedure codes.
 | 85 | CLAIMSTATUS | VARCHAR2 | 1 | Claim denied or not: `Y`/`N` |
 | 86 | ADJCODE | VARCHAR2 | 3 | Claim adjudication status: `P` = Paid, `D` = Denied, `R` = Reversal |
 
----
+***
 
 ## 19. Provider Identity (fields 87–102)
 
@@ -247,7 +247,7 @@ Additional modifier codes, revenue codes, and ICD9 procedure codes.
 | 97 | SPECROLLUPCODE | VARCHAR2 | 20 | Higher-level provider specialty code (if required) |
 | 98 | SPECROLLUPDESC | VARCHAR2 | 70 | Higher-level provider specialty description (if required) |
 
----
+***
 
 ## 20. Network (fields 99–102)
 
@@ -258,7 +258,7 @@ Additional modifier codes, revenue codes, and ICD9 procedure codes.
 | 101 | INNWK | VARCHAR2 | 1 | In or out of network |
 | 102 | NETWORKTYPE | VARCHAR2 | 20 | Domestic or Foreign |
 
----
+***
 
 ## 21. Service Units (field 103)
 
@@ -266,7 +266,7 @@ Additional modifier codes, revenue codes, and ICD9 procedure codes.
 |-----|-------------|-----------|--------|-------------|
 | 103 | SERVICEUNITS | NUMBER | 10 | Number of units. For CMS: maps from `CLM_LINE_SRVC_UNIT_QTY` (Part A Revenue / Part B Physician files) |
 
----
+***
 
 ## 22. Financial (fields 104–117)
 
@@ -287,7 +287,7 @@ Additional modifier codes, revenue codes, and ICD9 procedure codes.
 | 116 | SICCODE | VARCHAR2 | 20 | Standard Industrial Classification (SIC) code |
 | 117 | SICDESC | VARCHAR2 | 50 | Standard Industrial Classification (SIC) description |
 
----
+***
 
 ## 23. Member Extended (fields 118–120)
 
@@ -297,7 +297,7 @@ Additional modifier codes, revenue codes, and ICD9 procedure codes.
 | 119 | SOURCEFORM | VARCHAR2 | 20 | — |
 | 120 | SOURCETYPE | VARCHAR2 | 20 | — |
 
----
+***
 
 ## 24. Audit (field 121)
 
@@ -305,7 +305,7 @@ Additional modifier codes, revenue codes, and ICD9 procedure codes.
 |-----|-------------|-----------|--------|-------------|
 | 121 | MEM_UID | VARCHAR2 | 50 | Universal Member ID (Master Member ID) |
 
----
+***
 
 ## 25. Additional (fields 122–178)
 
@@ -369,7 +369,7 @@ Additional modifier codes, revenue codes, and ICD9 procedure codes.
 | 177 | ADMISSION_STATUS | VARCHAR2 | 2 | AHRQ PQI Medicaid transfer codes: `02` = Another hospital, `03` = Another facility including long-term care, `04` = Transfer from a hospital, `05` = Transfer from SNF/ICF, `06` = Transfer from another health care facility |
 | 178 | SCCF | VARCHAR2 | 17 | Claim number for BCBS Association retrieval clients only |
 
----
+***
 
 ## Key Field Details
 
@@ -404,7 +404,7 @@ Three-character UB04 format: digit 1 = facility type, digit 2 = bill classificat
 ### Financial Fields (pos 104–114)
 The financial block includes: PAIDAMT, BILLEDAMT, ALLOWEDAMT, PPOSAVINGAMT, ENPAIDAMT, COINSAMT, COPAYAMT, DEDUCTAMT, NOTALLOWEDAMT, COBAMT, PLANEXCLAMT. See [[evidence-priority]] for how profiled null-ratio evidence sources rank these amounts.
 
----
+***
 
 ## Related Pages
 

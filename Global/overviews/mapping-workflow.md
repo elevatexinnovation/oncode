@@ -152,7 +152,7 @@ Nested mapping output: JSON object with `transformation`, `reasoning`, `status`,
 3. Update `Global/_index.md` — add/update entries
 4. Append to `Global/_log.md` — chronological record of the mapping run
 
----
+***
 
 ## Related Pages
 

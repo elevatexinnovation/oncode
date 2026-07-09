@@ -2,7 +2,7 @@
 title: System Overview
 type: overview
 created: 2026-07-05
-updated: 2026-07-05
+updated: 2026-07-09
 sources: [AGENTS.md, FLAT_MAPPING_SYSTEM_PROMPT.md, JOIN_PLANNER_SYSTEM_PROMPT.md, NESTED_MAPPING_SYSTEM_PROMPT.md, direct_output.json]
 ---
 
@@ -71,9 +71,11 @@ See [[evidence-priority]] for the 5-tier ranking from profiled data (highest) to
 
 | Source | Type | Fields | Mapping Status |
 |--------|------|--------|---------------|
-| [[tpa-claims-source]] | Commercial TPA | ~85 | 28 fields mapped to Argha |
-| [[tmsis-source]] | Medicaid T-MSIS | ~130 | 0 fields mapped (NO MATCH) |
-| [[argha-target-schema]] | Target schema | 116 | Receives mappings from both sources |
+| [[tpa-claims-source]] | Commercial TPA | 117 (active) / 170 (total fields) | 62 fields mapped to Argha via [[tpa-to-argha-mapping-output]] |
+| [[tmsis-source]] | Medicaid T-MSIS | 177 | 46 fields mapped via [[tmsis-to-sdl-crosswalk]] (initial); 71 NO MATCH gaps |
+| [[argha-target-schema]] | Target schema | 117 | Receives mappings from both sources |
+
+> **Historical note**: The initial TPA→Argha mapping produced 28 fields; this was subsequently expanded to 62 after schema profiling. The initial T-MSIS→Argha effort produced 100% NO MATCH (see [[complex-mapping-output]]); the [[tmsis-to-sdl-crosswalk]] now identifies 46 mappable fields with 71 remaining NO MATCH gaps (see [[mapping-gaps]]).
 
 ## Known Patterns Discovered
 
@@ -82,4 +84,3 @@ From [[direct-mapping-output]], the TPA source exhibits:
 - **CONFLICT** patterns: member ID (plan change), names (legal changes), gender (self-report), address (move), provider name (org vs individual)
 - **COALESCE** patterns: phone numbers, address components, billing name
 
-> **OPEN QUESTION**: The T-MSIS source in [[complex-mapping-output]] failed to map to Argha entirely. A crosswalk between T-MSIS coded fields and Argha target fields needs to be built.

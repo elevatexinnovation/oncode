@@ -12,7 +12,7 @@ This page catalogs every **NO MATCH** field across all mapping scenarios, with r
 
 **Total documented gaps**: 71 (T-MSIS→Argha) + 0 (TPA→SDL, fully mapped)
 
----
+***
 
 ## Gap Category A: Missing Source Segment — Diagnosis Codes (20 fields)
 
@@ -31,7 +31,7 @@ This page catalogs every **NO MATCH** field across all mapping scenarios, with r
 
 **Resolution**: Obtain CIP.004 segment. Join via state + MSIS-ID + ICN-ORIG.
 
----
+***
 
 ## Gap Category B: Missing Source Segment — Modifier Codes (5 fields)
 
@@ -47,7 +47,7 @@ This page catalogs every **NO MATCH** field across all mapping scenarios, with r
 
 **Resolution**: Investigate whether T-MSIS stores modifiers within CPT code fields (space-delimited) or requires CIP.005 segment. If embedded in procedure code, use string parsing.
 
----
+***
 
 ## Gap Category C: Member Demographics Not in Claims Data (9 fields)
 
@@ -69,7 +69,7 @@ This page catalogs every **NO MATCH** field across all mapping scenarios, with r
 
 **Resolution**: Cross-file join to eligibility file using MSIS-ID as key. Fields 1–6 require address/phone file. Field 7–9 require member demographics file.
 
----
+***
 
 ## Gap Category D: Provider Names Not in Claims Data (5 fields)
 
@@ -96,7 +96,7 @@ See [[provider-role-hierarchy]] for role definitions.
 
 **Resolution**: Lookup via NPPES registry (NPI → provider name) or provider master file join. Also affects `PROVIDER_NAME` and `PROVIDER_NPI` which could map from billing provider fields.
 
----
+***
 
 ## Gap Category E: Network/Plan Information Not in Claims (5 fields)
 
@@ -116,7 +116,7 @@ See [[provider-role-hierarchy]] for role definitions.
 
 **Resolution**: Build plan ID → plan name lookup. Network participation may be derivable from provider contract status.
 
----
+***
 
 ## Gap Category F: Client-Defined Placeholders (10 fields)
 
@@ -126,7 +126,7 @@ See [[provider-role-hierarchy]] for role definitions.
 
 **Resolution**: No action needed. These are **designed** as NO MATCH. Candidates for occurrence codes or state notation.
 
----
+***
 
 ## Gap Category G: Schema Capacity Mismatches (9 fields)
 
@@ -153,7 +153,7 @@ See [[provider-role-hierarchy]] for role definitions.
 | `CLAIM_LINE_NUMBER` | `CIP_003_237` (LINE-NUM-ORIG) | STRAIGHT |
 | `PPO_SAVING_AMOUNT` | `CIP_003_255` (MEDICAID-FFS-EQUIVALENT-AMT) | INDIRECT |
 
----
+***
 
 ## Gap Category H: Administrative/System Fields (10 fields)
 
@@ -172,7 +172,7 @@ See [[provider-role-hierarchy]] for role definitions.
 
 **Resolution**: Populated by ETL pipeline or platform, not by mapping.
 
----
+***
 
 ## Gap Summary
 
