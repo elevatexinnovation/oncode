@@ -196,8 +196,8 @@ sources: []
 
 ## [2026-07-09] expand | Web source ingestion pipeline
 - **What**: Added web scraping capability to the knowledge base compiler — allows scraping client blog/news URLs and extracting structured knowledge into the existing Local/ structure.
-- **New script (1)**: `scripts/scrape_web.sh` — fetches URL content via curl+pandoc, saves raw markdown to `Local/web/<client>/`, updates source metadata.
+- **No script needed**: The agent's `webfetch` tool handles URL content fetching natively — raw content saved to `Local/web/<client>/`.
 - **New pages (3)**: `Local/web/_index` (web sources catalog), `Local/web/argha/sources` (source metadata), `Local/web/argha/extracted-knowledge` (accumulated insights template).
-- **AGENTS.md updated**: Added Web overlay section to Four-Layer+Web architecture, Web Ingest step (step 16) to Ingest workflow, `Local/web/` and `scripts/` to directory layout.
+- **AGENTS.md updated**: Added Web overlay section to Four-Layer+Web architecture, Web Ingest step (step 16) to Ingest workflow, `Local/web/` to directory layout.
 - **Global/knowledge-architecture.md updated**: Described Web overlay as optional enrichment layer.
 - **Local/_index.md updated**: Added Web Sources section with links to new pages.

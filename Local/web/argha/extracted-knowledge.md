@@ -23,7 +23,7 @@ Each scrape is analyzed for:
 
 ## Scrapes
 
-*No scrapes yet. Run `scripts/scrape_web.sh argha <url>` to begin.*
+*No scrapes yet. Provide a URL and I'll fetch it with `webfetch` to begin.*
 
 ---
 

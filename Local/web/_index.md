@@ -20,7 +20,7 @@ sources: [AGENTS.md]
 
 See [[../AGENTS#Ingest---Process-a-new-source|Web Ingest]] in AGENTS.md for the full workflow. Each web source follows:
 
-1. **Scrape** — `scripts/scrape_web.sh <client> <url>` saves raw content
+1. **Scrape** — Use `webfetch` to grab content, then write to `Local/web/<client>/<date>-<label>.md`
 2. **Extract** — LLM processes raw content for business context, field hints, overrides, terminology
 3. **Update** — Knowledge base pages updated with extracted insights
 4. **Log** — Entry appended to `Global/_log.md`
