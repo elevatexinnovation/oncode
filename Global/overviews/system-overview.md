@@ -71,7 +71,7 @@ See [[evidence-priority]] for the 5-tier ranking from profiled data (highest) to
 
 | Source | Type | Fields | Mapping Status |
 |--------|------|--------|---------------|
-| [[tpa-claims-source]] | Commercial TPA | 117 (active) / 170 (total fields) | 62 fields mapped to Argha via [[tpa-to-argha-mapping-output]] |
+| [[tpa-claims-source]] | Commercial TPA | 117 (active) / 170 (total fields) | 62 fields mapped to Argha via `tpa-to-argha-mapping-output.json` |
 | [[tmsis-source]] | Medicaid T-MSIS | 177 | 46 fields mapped via [[tmsis-to-sdl-crosswalk]] (initial); 71 NO MATCH gaps |
 | [[argha-target-schema]] | Target schema | 117 | Receives mappings from both sources |
 

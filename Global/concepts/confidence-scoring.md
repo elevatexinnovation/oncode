@@ -20,7 +20,7 @@ Final Score   = min(1.0, Base + Sum of Adjustments)
 
 ## Adjustment Table
 
-From `direct_output.json` (2026) and [[FLAT_MAPPING_SYSTEM_PROMPT.md]]:
+From `direct_output.json` (2026) and `FLAT_MAPPING_SYSTEM_PROMPT.md`:
 
 | Adjustment | Value | When Applied |
 |------------|-------|-------------|
