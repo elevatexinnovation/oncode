@@ -2,7 +2,7 @@
 title: Argha Target Schema
 type: entity
 created: 2026-07-05
-updated: 2026-07-08
+updated: 2026-07-10
 sources: [argha_claims.json, direct_output.json, complex_mapping_corresponding_output.json, sdl-med-claims.csv, direct_map_input_payload.json, complex_map_input_payload.json]
 ---
 
@@ -227,7 +227,7 @@ Argha fields **added** beyond SDL: `client_defined_1-10` (flex fields).
 
 ### 18. Units / Financial (x-pos 79–89)
 
-11 financial fields + 1 unit field.
+10 financial fields + 1 unit field.
 
 | # | Field | x-pos | x-datatype | Description |
 |---|-------|-------|------------|-------------|

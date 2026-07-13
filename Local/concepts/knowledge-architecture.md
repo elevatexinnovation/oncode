@@ -2,7 +2,7 @@
 title: Knowledge Architecture
 type: concept
 created: 2026-07-05
-updated: 2026-07-07
+updated: 2026-07-10
 sources: [AGENTS.md]
 ---
 
@@ -19,7 +19,7 @@ raw/       → Global/   → Local/   → AGENTS.md
 
 ### For Argha Client
 
-The `Local/` layer contains **Argha-specific overrides**:
+The `Local/` layer contains **Argha-specific overrides** (13 total files):
 
 | File | Purpose |
 |------|---------|
@@ -32,7 +32,11 @@ The `Local/` layer contains **Argha-specific overrides**:
 | `rules/tmsis-to-argha-rules.md` | T-MSIS Medicaid → Argha rule documentation |
 | `concepts/knowledge-architecture.md` | This file — architecture description (Argha perspective) |
 | `entities/tpa-to-sdl-nested-output.json` | Argha-specific nested pipeline output |
+| `entities/argha-to-sdl-mapping-output.json` | Argha→SDL expansion mapping output |
+| `web/_index.md` | Catalog of all web sources |
+| `web/argha/sources.md` | Argha web source metadata |
+| `web/argha/extracted-knowledge.md` | Accumulated insights from web scrapes |
 
 ## Inheritance
 
-Any file absent from `Local/` falls through to `Global/` transparently. This means Argha inherits all 17 concept pages, 10 entity pages, overviews, and comparisons from Global — only the 9 files above are unique to Argha.
+Any file absent from `Local/` falls through to `Global/` transparently. This means Argha inherits all Global concept pages, entity pages, overviews, and comparisons — only the 13 files above are unique to Argha.

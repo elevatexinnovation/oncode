@@ -201,3 +201,34 @@ sources: []
 - **AGENTS.md updated**: Added Web overlay section to Four-Layer+Web architecture, Web Ingest step (step 16) to Ingest workflow, `Local/web/` to directory layout.
 - **Global/knowledge-architecture.md updated**: Described Web overlay as optional enrichment layer.
 - **Local/_index.md updated**: Added Web Sources section with links to new pages.
+
+## [2026-07-10] audit | Comprehensive master KB audit + fixes
+- **What**: Full professional audit of all 46 files (28 Global .md + 5 JSON + 13 Local) against raw ground truth. All issues found and fixed.
+- **Critical fix — SIC description cast error** (`Local/entities/argha-to-sdl-mapping-output.json:1965`):
+  - `CAST(sic_desc AS DECIMAL(12,2))` → `TRIM(sic_desc)` — SIC description is a text VARCHAR2, not a numeric amount. Previous rule would have produced NULL for all non-numeric descriptions.
+- **Contradiction fixed** (`Global/entities/argha-to-sdl-mapping.md`):
+  - `SERVICEDATE` was listed in both the mapped section AND the NO MATCH list. Removed from NO MATCH (it maps via `service_date`).
+- **Financial field count fixed** (`Global/entities/argha-target-schema.md:230`):
+  - "11 financial fields + 1 unit field" → "10 financial fields + 1 unit field" (x-pos 80-89 = 10 financial fields, not 11).
+- **T-MSIS field counts fixed** (`Global/entities/tmsis-source.md`):
+  - "~150" → "177 header-level fields", "~40" → "49 line-level fields" — verified against raw JSON.
+  - Added documentation of embedded target schema (`params.target`, 117 fields) — previously undocumented.
+- **Local/ knowledge-architecture.md fixed**:
+  - Updated file table (9→13 files) and removed stale "17 concept pages, 10 entity pages" hardcoded count that was already out of date.
+  - Updated all stale `updated` dates (2026-07-07 → 2026-07-10).
+  - Bumped `Local/_index.md` date to match.
+- **Postgres data loaded**: `claims_sample_data` (1,000 rows, 177 cols) and `eligibility_sample_data` (1,000 rows, 63 cols) now live — previously only the CSVs existed but tables were empty.
+- **5 unresolved OPEN QUESTIONS** remain in Global/ (acceptable — they flag genuine ambiguities needing domain expert input).
+- **Pages total**: 46 (13 Local + 28 Global .md + 5 JSON outputs).
+
+## [2026-07-10] harden | AGENTS.md made robust for any chat agent
+- **What**: Restructured AGENTS.md to be self-sufficient for any agent landing fresh. Added 5 new sections.
+- **Your Role** (new): Explicit agent persona — healthcare claims mapping expert + KB curator with 5 core responsibilities.
+- **First Actions** (new): Step-by-step onboarding for fresh agents: read `_log.md` → `_index.md` → example output → real production JSON.
+- **Agent Guardrails** (new): 5 MUST rules (field protocol, gates, wrapping, citations, logging) + 6 MUST NOT rules (no guessing, no prefixes, no bare reasoning, no raw Q&A, no .md invention, no git commits).
+- **First Actions Checklist** (new): Decision tree — mapping / query / lint / ingest / health → which workflow to follow.
+- **Priority chain** added: `AGENTS.md > Local/ > Global/ > raw/`.
+- **Field counts updated**: All stale approximations replaced with exact verified counts (117 TPA, 177+49 T-MSIS, 117 Argha target).
+- **Postgres connection details** added: host, port, credentials, MCP auto-connect.
+- **Directory listing cleaned**: T-MSIS source now shows exact split (177 header + 49 line + 117 target embedded), no duplicate entries.
+- **Local/ listing expanded**: Added `argha-to-sdl-mapping-output.json` to entities/ and updated counts.

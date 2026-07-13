@@ -2,7 +2,7 @@
 title: T-MSIS Source
 type: entity
 created: 2026-07-05
-updated: 2026-07-05
+updated: 2026-07-10
 sources: [complex_map_input_payload.json, complex_mapping_corresponding_output.json]
 ---
 
@@ -15,7 +15,7 @@ sources: [complex_map_input_payload.json, complex_mapping_corresponding_output.j
 
 ## Overview
 
-A Medicaid T-MSIS IP (Inpatient) claims source with ~150 header-level fields (CIP_002_*) and ~40 line-level fields (CIP_003_*) (complex_map_input_payload.json, 2026), organized into two payload segments. Initial mapping attempt documented in `complex_mapping_corresponding_output.json` (2026). Uses opaque CMS field codes (`CIP_002_<number>`) rather than semantic names (complex_map_input_payload.json, 2026). This is the standardized CMS format used by all states for Medicaid/CHIP institutional claims reporting (UB-04 / 837I).
+A Medicaid T-MSIS IP (Inpatient) claims source with **177 header-level fields** (CIP_002_*) and **49 line-level fields** (CIP_003_*) (complex_map_input_payload.json, 2026), organized into two source payload segments plus an embedded target schema (see notes below). Initial mapping attempt documented in `complex_mapping_corresponding_output.json` (2026). Uses opaque CMS field codes (`CIP_002_<number>`) rather than semantic names (complex_map_input_payload.json, 2026). This is the standardized CMS format used by all states for Medicaid/CHIP institutional claims reporting (UB-04 / 837I).
 
 ## Key Characteristics
 
@@ -25,6 +25,7 @@ A Medicaid T-MSIS IP (Inpatient) claims source with ~150 header-level fields (CI
 - **Procedure codes 1-6**: Structured as repeating groups with code + flag + date triplets
 - **Occurrence codes**: 10 UB-04 occurrence code slots, each with effective date and end date
 - **Provider roles**: Distinct fields for billing, admitting, referring, servicing, and operating providers
+- **Embedded target**: The `complex_map_input_payload.json` file also contains an embedded target schema (`tmsis_claims_target`, 117 fields matching the Argha format) under `params.target` — this is the target specification for the complex mapping pipeline, not a third source payload.
 
 ## Join Chain: payload_0 → payload_1
 
@@ -35,7 +36,7 @@ T-MSIS data arrives in 2 payloads per claim that must be joined:
 | **Role** | Claim header | Claim line / detail |
 | **Cardinality** | 1 per claim | N per claim |
 | **Field prefix** | CIP_002_* | CIP_003_* |
-| **Field count** | ~150 | ~40 |
+| **Field count** | **177** | **49** |
 
 ### Join Key
 

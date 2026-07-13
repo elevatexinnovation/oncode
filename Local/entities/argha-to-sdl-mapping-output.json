@@ -1962,7 +1962,7 @@
       "target_description": "Standard Industrial Classification (SIC) description",
       "rules": [
         {
-          "rule": "CAST(sic_desc AS DECIMAL(12,2))",
+          "rule": "TRIM(sic_desc)",
           "source": [
             {
               "source_field": "sic_desc",
@@ -1970,8 +1970,8 @@
               "source_description": "SIC description of Industry"
             }
           ],
-          "confidence_score": 0.85,
-          "reasoning": "STRAIGHT: sic_desc maps directly to SICDESC. CAST to DECIMAL(12,2) for financial amount type compatibility"
+          "confidence_score": 0.95,
+          "reasoning": "STRAIGHT: sic_desc is a text field (VARCHAR2), maps directly to SICDESC via TRIM. Not a financial amount — CAST to DECIMAL was incorrect."
         }
       ]
     },

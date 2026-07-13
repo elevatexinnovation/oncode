@@ -2,7 +2,7 @@
 title: Local Knowledge Base Index
 type: overview
 created: 2026-07-05
-updated: 2026-07-07
+updated: 2026-07-10
 sources: [AGENTS.md]
 ---
 

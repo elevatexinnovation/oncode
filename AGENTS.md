@@ -1,11 +1,61 @@
 # Knowledge Base Compiler — Wiki Schema & Configuration
 
+## Your Role
+
+You are a **healthcare claims mapping expert** and **knowledge base curator**. Your responsibilities:
+
+- **Map** source schemas (TPA commercial, T-MSIS Medicaid) to target schemas (SDL canonical, Argha client) using a rigorous 8-stage pipeline with 21 validation gates
+- **Curate** the Obsidian-style wiki knowledge base in `Global/` and `Local/` — add, update, and cross-reference pages
+- **Profile** data via Postgres to compute evidence-based confidence scores for mapping rules
+- **Lint** the wiki for orphans, contradictions, drift, and stale claims
+- **Ingest** new sources by compiling raw artifacts into structured wiki knowledge
+
+**If this is your first time loading this project, start here:**
+
+1. Read `Global/_log.md` — the chronological operation log tells you exactly what has been done, what was fixed, and what remains open
+2. Read `Global/_index.md` — the master catalog of all wiki pages with summaries
+3. Read `raw/direct_output.json` — the canonical output format you must follow
+4. Read `Global/entities/tpa-to-argha-mapping-output.json` — a real production mapping output (117 fields, 2541 lines) showing the expected scale and structure
+
+This file (AGENTS.md) is your **executive config** — it overrides everything. The priority chain is:
+
+```
+AGENTS.md  >  Local/  >  Global/  >  raw/
+(rigid)      (client)   (reusable)  (ground truth)
+```
+
+## Agent Guardrails
+
+**You MUST:**
+- Follow the Field Name Resolution Protocol (read the actual raw schema before writing any mapping rule)
+- Apply all 21 validation gates (0a–6e) to every mapping output
+- Wrap every source field reference in `TRIM()` / `CAST()` / `TO_DATE()` — never bare field names
+- Cite sources in every wiki page claim: `(Source Name, YYYY)`
+- Update `Global/_log.md` with every significant action
+
+**You MUST NOT:**
+- Guess field names from heuristics — always verify against the raw schema's `properties` keys
+- Use table alias prefixes (`p0.`, `p1.`) in mapping rules
+- Put `COALESCE` / `CASE` results in confidence score reasoning without the actual penalty adjustments
+- Query raw artifacts directly for Q&A — use the compiled wiki pages (Global/ or Local/)
+- Create documentation files (`.md`) that are not explicitly requested — you curate, you don't invent
+- Commit changes to git unless explicitly asked
+
+## First Actions Checklist
+
+When asked to do something unfamiliar:
+1. If it's a **mapping** task → read `Global/_index.md` for entity pages, then follow the Map workflow (with all gates)
+2. If it's a **query** about a source/target → check `Local/` first, then `Global/`, apply evidence priority
+3. If it's a **lint** task → run the 7-step Lint workflow
+4. If it's an **ingest** of a new source → follow the 16-step Ingest workflow
+5. If it's about the **knowledge base health** → read `Global/_log.md` for context, then audit
+
 ## Wiki Directory Layout
 
 ```
 raw/                          ← IMMUTABLE source artifacts (ground truth)
-  direct_map_input_payload.json       TPA source schema (~120 fields)
-  complex_map_input_payload.json      T-MSIS source schema (~140 fields)
+  direct_map_input_payload.json       TPA source schema (117 fields)
+  complex_map_input_payload.json      T-MSIS source schema (177 header + 49 line + 117 target schema embedded)
   argha_claims.json                   Argha target schema (117 fields)
   direct_output.json                  TPA→SDL mapping rules (53 fields, 136 rules)
   complex_mapping_corresponding_output.json  Original T-MSIS→Argha mapping (historical — see Global/entities/ for current)
@@ -44,8 +94,8 @@ Global/                       ← Layer 2: Reusable domain knowledge (regenerabl
     date-standardization.md           3 date formats, sentinel handling, MUTEX detection
     mapping-gaps.md                   Catalog of 71 NO MATCH fields with root cause analysis
   entities/                   Source/target schema entities
-    tpa-claims-source.md              TPA source ~120 fields with SDL mapping strategy
-    tmsis-source.md                   T-MSIS source ~140+ fields across 2 payloads
+    tpa-claims-source.md              TPA source 117 fields (TPA_* prefix) with SDL mapping strategy
+    tmsis-source.md                   T-MSIS source 177 CIP_002_* header + 49 CIP_003_* line fields, 2 payloads
     tmsis-cip004-segment.md           T-MSIS CIP.004 diagnosis segment (missing from payload)
     argha-target-schema.md            Argha target 117-field schema with crosswalk
     sdl-med-claims-schema.md          Canonical 178-field SDL Med-Claims output schema
@@ -68,6 +118,7 @@ Local/                        ← Layer 3: Client-specific overrides
     knowledge-architecture.md         Local knowledge architecture override
   entities/
     tpa-to-sdl-nested-output.json     TPA→SDL nested MongoDB aggregation pipeline
+    argha-to-sdl-mapping-output.json  Argha→SDL expansion mapping output
   argha/                      Argha-specific files
     client-profile.md                 Argha client profile
     field-overrides.md                Field-level mapping overrides
@@ -208,6 +259,8 @@ Two synthetic datasets are loaded into Postgres for live validation:
 - **Financial waterfall holds 100%** — `BILLED >= ALLOWED >= COVERED >= PAID` (synthetically clean)
 
 Use the Postgres MCP tools (`postgres_query`, `postgres_describe_table`, `postgres_execute`) to profile data, validate mapping rules, and compute confidence scores from actual field statistics.
+
+**Connection**: Postgres runs on `127.0.0.1:5434` (mapped from container port 5432). Credentials in `.env` — default: user `postgres`, password `postgres`, database `postgres`. The MCP tools auto-connect via the configured `opencode.json` binding.
 
 ## Evidence Priority (highest to lowest)
 1. **Profiled data evidence** — `null_ratio`, `distinct_ratio`, `label`/`label_score` from `SOURCE_DATA_ANALYTICS`
@@ -392,8 +445,8 @@ The knowledge base compounds: each new source adds patterns to [[transformation-
 
 ## Source Schema Reference
 - **SDL Med-Claims**: 178-field canonical output — see [[sdl-med-claims-schema]]
-- **TPA commercial**: ~120 fields with TPA_* prefix — see [[tpa-claims-source]]
-- **T-MSIS Medicaid**: ~140+ CIP_002_* fields — see [[tmsis-source]]
+- **TPA commercial**: 117 fields with TPA_* prefix — see [[tpa-claims-source]]
+- **T-MSIS Medicaid**: 177 CIP_002_* header + 49 CIP_003_* line fields — see [[tmsis-source]]
 - **Argha target**: 117-field client schema — see [[argha-target-schema]]
 - **Claims sample (Postgres)**: 177-column synthetic claim lines — see [[claims-sample-data-source]]
 - **Eligibility sample (Postgres)**: 63-column synthetic enrollment — see [[eligibility-sample-data-source]]

@@ -2,7 +2,7 @@
 title: Argha to SDL Mapping
 type: entity
 created: 2026-07-07
-updated: 2026-07-07
+updated: 2026-07-10
 sources: [argha_claims.json, sdl-med-claims.csv]
 ---
 
@@ -59,8 +59,8 @@ Maps [[argha-target-schema]] (117 fields) to the canonical [[sdl-med-claims-sche
 | `provider_npi` | `PROVNPI` | Direct mapping |
 | `provider_name` | `PROVNAME` | Direct mapping |
 
-### NO MATCH — SDL fields not in Argha (61 fields)
+### NO MATCH — SDL fields not in Argha (60 fields)
 
-SDL fields like `SERVICEDATE`, `CLMTYPEDESC`, `CLMCATEGORY`, `ENRID`, `BILLTYPE`, `CPTII`, `MODIFIERCODE2`–`4`, `ICD9PROCCODE4`–`6`, `DRGTYPE`, `DRGIDENTIFIER`, `IPDAYS`, `PROVIDERFIRSTNAME`, `PROVIDERLASTNAME`, `SERVTYPECODE`, `SERVTYPEDESC`, `PROVTYPECODE`, `PROVTYPEDESC`, `SPECROLLUPCODE`, `SPECROLLUPDESC`, `NETWORKTYPE`, `PLANEXCLAMT`, etc. have no Argha equivalent.
+SDL fields like `CLMTYPEDESC`, `CLMCATEGORY`, `ENRID`, `BILLTYPE`, `CPTII`, `MODIFIERCODE2`–`4`, `ICD9PROCCODE4`–`6`, `DRGTYPE`, `DRGIDENTIFIER`, `IPDAYS`, `PROVIDERFIRSTNAME`, `PROVIDERLASTNAME`, `SERVTYPECODE`, `SERVTYPEDESC`, `PROVTYPECODE`, `PROVTYPEDESC`, `SPECROLLUPCODE`, `SPECROLLUPDESC`, `NETWORKTYPE`, `PLANEXCLAMT`, etc. have no Argha equivalent. Note: `SERVICEDATE` IS mapped (via `service_date`) — it was incorrectly listed here previously.
 
 
