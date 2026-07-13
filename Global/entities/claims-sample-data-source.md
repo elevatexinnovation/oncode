@@ -20,6 +20,25 @@ The `claims_sample_data` table (1,000 rows, 177 columns) is a **synthetic** medi
 | Date range | 2022-01-01 to 2026-01-30 |
 | Source systems | AMISYS, QNXT, FACETS, DELTA |
 | Data type | Synthetic — all NPIs unique, no sentinel dates |
+| Postgres storage | **All columns stored as `text`** — amounts, dates, NPIs all strings. CAST required for typed queries. |
+
+## Relationship to TPA Source Schema
+
+The Postgres column names **do not match** the TPA schema (`direct_map_input_payload.json` TPA_* fields). They are related but independently named:
+
+| Concept | Postgres column | TPA schema field |
+|---------|----------------|-----------------|
+| NPI | `SRV_PRVDR_NPI` | `TPA_NPI_REGISTRY_VAL` |
+| Last name | `MBR_LAST_NM` | `TPA_ENR_LNAME` |
+| First name | `MBR_FIRST_NM` | `TPA_ENR_FNAME` |
+| Billed amount | `BILLED_AMT` | `TPA_SUBMITTED_AMT` |
+| Allowed amount | `ALLOWED_AMT` | `TPA_ALLOWED_AMT` |
+| Paid amount | `PAID_AMT` | `TPA_NET_PAID_AMT` |
+| Member ID | `MEMBER_ID` | `TPA_PAYER_MBR_ID` |
+| Service start | `SRV_START_DT` | `TPA_SVC_DT` |
+| Service stop | `SRV_STOP_DT` | `TPA_TO_DT` |
+
+The Postgres data was generated from the same domain but uses a different naming convention. Map between them by concept, not by name. See [[tpa-claims-source]] for the TPA schema field catalog.
 
 ## Claim Type Distribution
 

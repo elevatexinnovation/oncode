@@ -72,6 +72,8 @@ These extend AGENTS.md's validation gates with SQL checks:
 ## Known Data Quality Issues
 
 ### Claims Sample Data
+- **All 177 columns are `text` type** in Postgres — amounts (`BILLED_AMT`, `ALLOWED_AMT`, `COVERED_AMT`, `PAID_AMT`), NPIs (`SRV_PRVDR_NPI`), and dates are stored as strings, not their logical types. CAST to DECIMAL/DATE/INT is required for comparison queries. This is a CSV import artifact.
+- **Column names differ from TPA schema**: Postgres uses `SRV_PRVDR_NPI`, `MBR_LAST_NM`, `BILLED_AMT` etc. The TPA source schema (`direct_map_input_payload.json`) uses `TPA_NPI_REGISTRY_VAL`, `TPA_ENR_LNAME`, `TPA_SUBMITTED_AMT`. These are related but separately named — do not assume the Postgres column name matches the TPA field name. See [[claims-sample-data-source]] for the full Postgres column catalog.
 - 16 FILLER columns are 100% null (dead weight)
 - Each row has unique NPI — unrealistic (synthetic)
 - No date sentinels (cleaner than real data)

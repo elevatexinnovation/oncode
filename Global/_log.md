@@ -232,3 +232,25 @@ sources: []
 - **Postgres connection details** added: host, port, credentials, MCP auto-connect.
 - **Directory listing cleaned**: T-MSIS source now shows exact split (177 header + 49 line + 117 target embedded), no duplicate entries.
 - **Local/ listing expanded**: Added `argha-to-sdl-mapping-output.json` to entities/ and updated counts.
+
+## [2026-07-13] fix | Live Postgres MCP profiling — 2 undocumented data quality gaps patched
+- **What**: Ran live profiling queries via Postgres MCP against `claims_sample_data` and `eligibility_sample_data`. All 6 KB claims verified accurate, but 2 nuances were undocumented.
+- **Gap 1 — All columns stored as `text`**: Every column in `claims_sample_data` is `text` type (CSV import artifact). Amounts, dates, and NPIs require CAST for proper comparison. Added to `data-profiling-validation.md` Known Data Quality Issues.
+- **Gap 2 — Postgres vs TPA column name mismatch**: Postgres uses `SRV_PRVDR_NPI`, `MBR_LAST_NM`, `BILLED_AMT` etc. while the TPA schema uses `TPA_NPI_REGISTRY_VAL`, `TPA_ENR_LNAME`, `TPA_SUBMITTED_AMT`. Added cross-reference mapping table (9 pairs) to `claims-sample-data-source.md` with guidance: "map by concept, not by name."
+- **KB pages updated**: `data-profiling-validation`, `claims-sample-data-source`
+- **AGENTS.md**: No change needed — all 14 links verified resolving.
+
+## [2026-07-13] generate | Postgres claims_sample_data → Argha mapping (live data MCP pipeline)
+- **What**: Full end-to-end mapping from Postgres `claims_sample_data` (1,000 rows, 177 cols) to Argha target (117 fields). Used live MCP profiling for evidence—first mapping output driven by actual data statistics, not just schema.
+- **Source profiling**: Queried `information_schema.columns` for field catalog (Gate 0a), profiled null ratios, distinct ratios, claim type distribution, financial averages, status code distribution via Postgres MCP.
+- **Pipeline stages**: Stage 0 (profile + catalog) → Stage 1 (skipped, single payload) → Stage 2 (classify 117 fields) → Stage 3 (decision trees: CONFLICT for member/subscriber overlap, MUTEX for DRG/CPT/HCPCS/dates, STRAIGHT for core fields) → Stage 4 (139 rules) → Stage 6 (validation).
+- **Output**: `Global/entities/pg-to-argha-mapping-output.json` — 56/117 mapped, 61 NO MATCH.
+- **Strategy breakdown**: STRAIGHT (42), CONFLICT (8), MUTEX (4), INDIRECT (1), STRAIGHT-low (2 — ICD procedure codes 95%+ null).
+- **NO MATCH root causes**: Member address/phone (missing from source), diagnosis positions 6-10 (only 5 in source), revenue 2-5 (single revenue col), modifier_code4 (3 modifier cols only), cpt4_code2-3 (single procedure col), provider role gaps (only rendering role), plan/population/SIC/email (no source), 10 flex fields (by design).
+- **Validation — All 5 gates pass**:
+  - Gate 6a: 71 unique source refs, 0 invalid (all verified against Postgres columns)
+  - Gate 6b: 117/117 Argha target fields present
+  - Gate 6c: 22 multi-rule fields, 0 undifferentiated scores
+  - Gate 6d: All 9 required top-level keys present
+  - Gate 6e: status=completed, type=flat, total_mappings=117
+- **KB consulted**: AGENTS.md, argha_claims.json (raw), claims-sample-data-source.md, field-name-resolution-protocol.md, confidence-scoring.md, mapping-patterns.md, mapping-decision-trees.md, evidence-priority.md, data-profiling-validation.md, amount-field-waterfall.md.
