@@ -35,6 +35,7 @@ sources: [AGENTS.md, direct_map_input_payload.json, complex_map_input_payload.js
 | [[date-standardization]] | 3 date formats, sentinel detection, MUTEX logic, TPA/T-MSIS date mapping | 5 |
 | [[mapping-gaps]] | Mapping gap catalog — 71 NO MATCH fields with root cause analysis | 2 |
 | [[data-profiling-validation]] | Live profiling framework for Postgres data validation | 4 |
+| [[security-guardrails]] | PHI/PII handling, credential safety, git safety, query safety | 3 |
 
 ## Entities
 | Page | Summary | Sources |

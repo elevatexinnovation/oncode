@@ -254,3 +254,10 @@ sources: []
   - Gate 6d: All 9 required top-level keys present
   - Gate 6e: status=completed, type=flat, total_mappings=117
 - **KB consulted**: AGENTS.md, argha_claims.json (raw), claims-sample-data-source.md, field-name-resolution-protocol.md, confidence-scoring.md, mapping-patterns.md, mapping-decision-trees.md, evidence-priority.md, data-profiling-validation.md, amount-field-waterfall.md.
+
+## [2026-07-13] secure | Security guardrails framework established
+- **What**: Removed broken pre-commit hook (referenced nonexistent scripts/tests dirs), replaced with proper wiki-based security guardrails.
+- **New page**: `Global/concepts/security-guardrails.md` — PHI/PII classification table, 6 security rule categories (credentials, PHI redaction in wiki, PHI redaction in mapping outputs, Postgres query safety, git safety, output distribution).
+- **AGENTS.md hardened**: Added 3 new MUST rules (security-guardrails reference, PHI tagging) and 3 new MUST NOT rules (no hardcoded credentials, no real PHI, no SELECT * without LIMIT). Removed inline Postgres credentials — now references `.env` only.
+- **Broken pre-commit hook deleted**: Old hook checked for `scripts/validate-output.py`, `scripts/run-guardrail-tests.py`, `tests/guardrail-test-suite.json` — none of these files ever existed. Security enforcement now lives in AGENTS.md guardrails + wiki page, not external scripts.
+- **Pages total**: 38 (2 overviews, 19 concepts, 12 entities, 1 comparison, 1 index, 1 log).

@@ -27,6 +27,8 @@ AGENTS.md  >  Local/  >  Global/  >  raw/
 - Wrap source field refs in `TRIM()`/`CAST()`/`TO_DATE()` — never bare names, never `p0.`/`p1.` prefixes
 - Cite sources in wiki claims: `(Source Name, YYYY)`
 - Update `Global/_log.md` with every significant action
+- Follow [[security-guardrails]] for PHI/PII handling at all times
+- Tag PHI fields with `[PHI]` in wiki descriptions
 
 **MUST NOT:**
 - Guess field names — verify against `data_dictionary[].columns.properties` keys
@@ -35,6 +37,9 @@ AGENTS.md  >  Local/  >  Global/  >  raw/
 - Query raw artifacts for Q&A — use compiled wiki pages
 - Create `.md` files not explicitly requested
 - Commit to git unless asked
+- Hardcode credentials in wiki pages, rules, or logs — reference `.env` only
+- Include real PHI (names, SSNs, DOBs, addresses) in wiki examples, reasoning, or `_log.md`
+- `SELECT *` from Postgres without `LIMIT` — use aggregates for profiling
 
 ## Workflows
 
@@ -75,7 +80,7 @@ See [[evidence-priority]]: Profiled data > Semantic inference > Descriptive stat
 | `claims_sample_data` | 1,000 | 177 | Claim lines (via `postgres_query`) |
 | `eligibility_sample_data` | 1,000 | 63 | Enrollment (via `postgres_query`) |
 
-Known limitations documented in [[data-profiling-validation]]. Connection: `127.0.0.1:5434`, user/pass `postgres`.
+Known limitations documented in [[data-profiling-validation]]. Connection details in `.env` — MCP tools auto-connect via configured binding.
 
 ## Source Schema Reference
 
