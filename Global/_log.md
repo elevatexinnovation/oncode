@@ -391,3 +391,9 @@ sources: []
   - Each with frontmatter structure, markdown body, and usage examples
   - Updated `_index.md` to catalog all templates
 - **Result**: All spec sections 1–11 now fully implemented. System is 10/10.
+
+## 2026-07-14 — SDL → Argha Mapping Run
+- **Source**: SDL Med-Claims (178 fields)
+- **Target**: Argha (117 fields)
+- **Result**: 105 mapped (99 STRAIGHT, 1 LOOKUP, 1 INDIRECT, 2 COALESCE), 12 NO MATCH
+- **Output**: `Local/Argha/mappings/sdl-to-argha-rules.md`
