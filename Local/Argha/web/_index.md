@@ -14,7 +14,7 @@ sources: [AGENTS.md]
 
 | Client | Sources | Latest Scrape | Key Insights |
 |--------|---------|---------------|--------------|
-| [[web/argha/sources\|Argha]] | — | — | — |
+| [[argha/sources\|Argha]] | — | — | — |
 
 ## Workflow
 
@@ -27,5 +27,5 @@ See [[../AGENTS#Ingest---Process-a-new-source|Web Ingest]] in AGENTS.md for the 
 
 ## Related Pages
 
-- [[knowledge-architecture]] — How web content fits into the four-layer design
-- [[argha/client-profile]] — Argha client profile (updated with web insights)
+- [[../Global/concepts/knowledge-architecture]] — How web content fits into the knowledge architecture
+- [[../domain-knowledge/client-profile]] — Argha client profile (updated with web insights)

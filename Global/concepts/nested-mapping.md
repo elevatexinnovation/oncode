@@ -2,7 +2,7 @@
 title: Nested Mapping
 type: concept
 created: 2026-07-05
-updated: 2026-07-05
+updated: 2026-07-14
 sources: [NESTED_MAPPING_SYSTEM_PROMPT.md, argha_claims.json]
 ---
 
@@ -31,6 +31,18 @@ Before writing any pipeline stages, answer all 8 questions. A stage not justifie
 | Q7 | Explicit ordering or limits? | `$sort` / `$limit` / `$skip` |
 | Q8 | Explicitly save results? | `$merge` / `$out` |
 
+## Schema Parsing Rules (Section 1)
+
+When parsing source and target schemas (NESTED_MAPPING_SYSTEM_PROMPT.md, 2026):
+
+1. **Field Paths**: Dot-join JSON property keys for nested paths (e.g., `properties.name.properties.first` → `name.first`)
+2. **Array Fields**: Source arrays → `$unwind` before access. Target arrays → wrap in `[...]` in `$project` (never `$unwind` a target array)
+3. **$ref/allOf/anyOf/oneOf**: Resolve and merge all properties into one object at the declared key prefix
+4. **const/enum**: `const` → `{"$literal":"val"}`; `enum` → `$switch`/`$cond` mapping to allowed strings — never pass raw codes unmapped
+5. **Required vs optional**: Required fields MUST appear in `$project` (use `$ifNull` for default). Optional fields — omit entirely if source cannot populate; never emit null/""/[] placeholders
+6. **x-dateFormat**: Source dates may have different formats (CCYYMMDD, M/d/yyyy, etc.) — use to apply correct parsing
+7. **x-dataType**: Semantic type hint beyond JSON Schema type (e.g., "string" with x-dataType: "date")
+
 ## Topological Staging
 
 **The #1 cause of broken pipelines**: sibling fields in the same `$addFields` stage are MISSING to each other. MongoDB evaluates all expressions against the document as it existed BEFORE the stage.
@@ -50,18 +62,50 @@ Replace bare null checks with:
 {"$ne": [{"$trim": {"input": {"$toString": {"$ifNull": ["$field", ""]}}}}, ""]}
 ```
 
-### Defensive Type Coercion
-- Target string: `{"$ifNull": [{"$toString": "$src"}, "$$REMOVE"]}`
-- Target numeric: `{"$ifNull": [{"$toDouble": "$src"}, "$$REMOVE"]}`
-- Always `$toString` source fields before `$switch`/`$eq`/`$concat` comparisons
+### Intermediate Staging Naming Convention
 
-### Partial Object Construction
-For optional sub-fields (e.g., FHIR Period with only start date):
-```json
-{"target_obj": {"$cond": {"if": <presence check>,
-  "then": {"start": {"$ifNull": ["$x", "$$REMOVE"]}, "end": {"$ifNull": ["$y", "$$REMOVE"]}},
-  "else": "$$REMOVE"}}}
-```
+| Suffix | Purpose | Example |
+|--------|---------|---------|
+| `_stg` | Intermediate value consumed only by a later stage (never `$project` directly) | `name_parts`, `name_family` |
+| `_obj` | Fully-assembled array element consumed by `$project` via `$filter` | `name_1_obj`, `telecom_1_obj` |
+| `_present_stg` | Named presence flag — only for multi-consumer exception | `gender_present_stg` |
+
+Build each `_obj` as: `{"$cond": {"if": <presence check>, "then": {sub-fields}, "else": "$$REMOVE"}}`
+
+### Partial/Sparse Object Rule
+
+When a target object has MULTIPLE independently-optional sub-fields (e.g., Period with "start" and "end"):
+- CORRECT: Build as ONE literal, gating EACH key via `$ifNull`-with-`$$REMOVE`
+- WRONG: `$mergeObjects` of several `$cond` branches with bare `{}` fallback — breaks in downstream Spark translators
+
+### Defensive Type Coercion (Section 3.4)
+
+Source schema declared types are NOT guaranteed BSON types. Numeric-looking fields (zip codes, IDs, NPIs, gender codes) are frequently stored as int32.
+
+- **Target string**: `{"$ifNull": [{"$toString": "$src"}, "$$REMOVE"]}` — `$toString` INSIDE `$ifNull` (NOT the reverse). `$toString(null)` returns null, not `$$REMOVE`
+- **Target numeric**: `{"$ifNull": [{"$toDouble": "$src"}, "$$REMOVE"]}`
+- **Target boolean**: `{"$toBool": "$src"}` or `{"$eq": [{"$toInt": "$src"}, 1]}`
+- **Always `$toString` first**: In `$switch`/`$eq`/`$concat` operands — `{"$eq": [{"$toString": "$Gender"}, "1"]}` not `{"$eq": ["$Gender", "1"]}`
+- **`$trim`/`$ltrim`/`$rtrim`**: REQUIRE `{"input": "..."}` object form — bare expression `{"$trim": "$field"}` is a SYNTAX ERROR
+- **`$substr`/`$substrBytes`**: First arg MUST resolve to string — always wrap: `{"$substr": [{"$toString": "$src"}, 0, 4]}`
+- **`$literal` scope**: Wraps EXACTLY ONE scalar — never wrap multi-key objects. `$literal` disables expression evaluation RECURSIVELY for its entire argument
+
+### Final $project Rules (Section 3.5)
+
+1. Absolute last stage. Set `"_id": 0`
+2. Do NOT list `_stg` or `_obj` fields as top-level output keys — inclusion-list semantics drop all unlisted fields
+3. Reconstruct exact target nesting with target schema property key names
+4. Required vs optional fields: see Schema Parsing Rule 5
+5. **Array output fields** — always use `$filter` to strip `$$REMOVE` entries:
+   ```json
+   {"target_array": {"$filter": {"input": ["$v_1_obj", "$v_2_obj", ...],
+     "as": "item", "cond": {"$ne": ["$$item", "$$REMOVE"]}}}
+   ```
+6. **Optional nested object** (non-array):
+   ```json
+   {"target_obj": {"$cond": {"if": {"$ne": ["$staging_obj", "$$REMOVE"]},
+     "then": "$staging_obj", "else": "$$REMOVE"}}}
+   ```
 
 ## Output Structure
 

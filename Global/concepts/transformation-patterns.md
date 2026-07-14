@@ -2,7 +2,7 @@
 title: Transformation Patterns Reference
 type: concept
 created: 2026-07-05
-updated: 2026-07-05
+updated: 2026-07-14
 sources: [direct_output.json, FLAT_MAPPING_SYSTEM_PROMPT.md, NESTED_MAPPING_SYSTEM_PROMPT.md]
 ---
 
@@ -157,6 +157,7 @@ This page catalogs every transformation function used in healthcare claims mappi
 - **Description**: Return the first non-null value from a list.
 - **Syntax**: `COALESCE(expr1, expr2, ...)`
 - **Example**: `COALESCE(TRIM(TPA_HOME_PH), TRIM(TPA_PRIMARY_PH))` for `HOME_PHONE` (direct_output.json, 2026)
+- **Example**: `COALESCE(TRIM(TPA_PHONE_MOBILE), TRIM(TPA_PHONE_HOME), TRIM(TPA_PHONE_BILLING))` for `PHONE_NUMBER` — mobile > home > billing (promoted from DemoHealth project, 2026)
 - **Example**: `COALESCE(TO_DATE(TPA_TO_DT, 'YYYY-MM-DD'), TO_DATE(TPA_DISCH_DT, 'YYYY-MM-DD'))` for `TO_DATE` (direct_output.json, 2026)
 - **Example**: `COALESCE(TRIM(TPA_BILL_ORG_NM), TRIM(TPA_BILL_DBA_NM))` for `BILLING_NAME` (direct_output.json, 2026)
 - **Warning**: COALESCE fails for MUTEX scenarios where both fields are non-null but one has a sentinel value (e.g., `COALESCE(TRIM(TPA_INST_SVC_CAT), TRIM(TPA_PRO_BENEFIT_CAT))` always picks `TPA_INST_SVC_CAT`, returning `'PROF-NA'` for professional claims — see [[mapping-patterns#mutex-mapping]]).

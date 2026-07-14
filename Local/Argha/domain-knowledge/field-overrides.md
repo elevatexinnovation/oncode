@@ -28,4 +28,4 @@ For Argha, CONFLICT strategies are preferred over plain COALESCE:
 - **Member name**: Prefer `TPA_LEGAL_FNAME`/`TPA_LEGAL_LNAME` over enrollment names
 - **Member ID**: Prefer `TPA_PAYER_MBR_ID` over `TPA_MBR_INTERNAL_ID`
 
-See [[rules/tpa-to-argha-rules]] for the full Argha-specific rule set.
+See [[Argha/mappings/tpa-to-argha-rules]] for the full Argha-specific rule set.

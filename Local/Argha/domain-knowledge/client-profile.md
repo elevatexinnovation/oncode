@@ -22,4 +22,4 @@ sources: [argha_claims.json]
 
 ## Overrides
 
-See [[argha/field-overrides]] for source-to-target mapping deviations from Global defaults.
+See [[Argha/domain-knowledge/field-overrides]] for source-to-target mapping deviations from Global defaults.

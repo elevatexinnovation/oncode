@@ -2,7 +2,7 @@
 title: Join Planning
 type: concept
 created: 2026-07-05
-updated: 2026-07-05
+updated: 2026-07-14
 sources: [JOIN_PLANNER_SYSTEM_PROMPT.md]
 ---
 
@@ -10,29 +10,51 @@ sources: [JOIN_PLANNER_SYSTEM_PROMPT.md]
 
 The Join Planner identifies a **minimal join chain** connecting all tables into a single flat structure, which the Schema Merger (defined in `JOIN_PLANNER_SYSTEM_PROMPT.md`) then unifies.
 
-## Matching Strategy (Applied in Order)
+## Join Condition Rules
 
+Each `join_condition` must follow: `parent_alias.column_name = child_alias.column_name` (JOIN_PLANNER_SYSTEM_PROMPT.md, 2026). The column_name is the property key EXACTLY as it appears in the JSON schema — never fabricated or reformatted.
+
+**Matching strategy** (apply in order):
 1. **Exact name match** — Compare the `"name"` attribute of columns across tables
 2. **Semantic similarity** — If no exact match, use best semantic match validated by descriptions
-3. **Indirect path** — Route through an intermediate table if no direct match exists
-4. **Chain reordering** — Reorder so adjacent tables share columns
+3. **Cross-check**: Always confirm the match makes logical sense by comparing both columns' descriptions
+4. **Indirect path** — Route through an intermediate table if no direct match exists
+5. **Chain reordering** — Reorder so adjacent tables share columns
 
-## Join Rules
+**Fallback**: If no match exists between any pair, set `"join_condition": "NO_MATCH_FOUND"` — NEVER use `1=1`.
 
-| Rule | Requirement |
-|------|-------------|
-| Join type | Always LEFT JOIN |
-| Parent-child | Parent must be primary or previously-joined child |
-| Chain continuity | All tables in one continuous chain |
-| Multiple matches | Combine with AND |
-| Alias | Exactly 3 characters, unique per table |
+## Schema Merger
 
-## Critical Constraints
+After the join plan is built, the Schema Merger (JOIN_PLANNER_SYSTEM_PROMPT.md) produces a unified merged schema. Key rules:
 
-- **NEVER** use `1=1` or any constant as a join condition
-- Every `join_condition` must follow: `alias.column_name = alias.column_name`
-- Column names must match the schema property keys exactly
-- Always include `primary_table_name` and `primary_table_alias`
+### Alias Rules
+- Every column gets the alias prefix of its source table (e.g., `mcon.contact_relationship`, `cc.class_value`, `me.family_id`)
+
+### Deduplication Rules
+- If a field appears in multiple tables AND the **primary table** contains it → use primary table alias
+- If a field appears in multiple tables but NOT in the primary table → use the highest-level parent table's alias
+
+### Field Mapping Guide
+| Source Field | Output Key | Notes |
+|-------------|------------|-------|
+| column code/name | property key | Use aliased form: `alias.column_name` |
+| name | `name` | Preserve original display name without alias |
+| type/data type | `type` | JSON types: string, number, integer, boolean |
+| type/data type | `x-datatype` | Preserve original source datatype (VARCHAR2, NUMBER, etc.) |
+| description | `description` | Copy directly from source |
+| maxLength | `maxLength` | Copy directly; null if absent |
+| x-startPos / x-endPos | `x-startPos` / `x-endPos` | Copy directly; null if absent |
+| date format | `x-dateFormat` | Copy if present; null if absent |
+| merged field order | `x-pos` | 1-based integer across merged properties |
+
+### Type Normalization for `type` field
+- `VARCHAR2`, `TEXT`, `CHAR` → `string`
+- `NUMBER`, `NUMERIC`, `FLOAT`, `DECIMAL` → `number`
+- `INTEGER`, `INT`, `BIGINT` → `integer`
+- `BOOLEAN` → `boolean`
+- `DATE`, `TIMESTAMP`, `DATETIME` → `string` (with `x-dateFormat` populated if known)
+
+Note: `x-datatype` always retains the **original** source datatype before normalization.
 
 ## Output Structure
 
@@ -52,13 +74,6 @@ The Join Planner identifies a **minimal join chain** connecting all tables into 
   ]
 }
 ```
-
-## Schema Merger
-
-After the join plan is built, the Schema Merger produces a merged schema:
-- Every column gets an alias prefix (e.g., `mc.member_id`)
-- Deduplication: if a field exists in the primary table, use its alias; otherwise use the highest-level parent
-- Preserve all metadata (description, x-datatype, x-dateFormat, etc.)
 
 ## Relationship to Mapping
 

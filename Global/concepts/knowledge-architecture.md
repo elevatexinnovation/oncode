@@ -2,58 +2,94 @@
 title: Knowledge Architecture
 type: concept
 created: 2026-07-05
-updated: 2026-07-09
+updated: 2026-07-14
 sources: [AGENTS.md, direct_output.json]
 ---
 
 # Knowledge Architecture
 
-## Four-Layer + Web Design
+## Two-Level Design
 
-A **Web overlay** (`Local/web/`) enriches the architecture by adding scraped blog/news content as client-specific context. Raw scrapes are stored in `Local/web/<client>/` alongside an `extracted-knowledge.md` that accumulates LLM-processed insights. These insights flow into the existing `Local/` structure — client profiles, field overrides, and mapping rules — making the knowledge base responsive to unstructured sources like press releases and blog posts. (AGENTS.md, 2026)
+The system uses a **two-level knowledge architecture**: Global (shared) and Local (project-specific).
 
-The system uses a **four-layer knowledge architecture** to separate immutable sources, reusable domain rules, client-specific overrides, and configuration. (AGENTS.md, 2026)
+```
+Knowledge Base
+├── Global/       ← Reusable across all projects
+└── Local/        ← Project-specific, isolated per project
+    ├── Project A/
+    ├── Project B/
+    └── Project C/
+```
 
-### Global Knowledge (`Global/`)
-**Reusable across all clients**. Contains:
+## Global Knowledge Base (`Global/`)
+
+**Reusable across all projects**. Contains:
 
 | Layer | Contents | Examples |
 |-------|----------|---------|
 | **Concepts** | Domain patterns, formulas, rules | [[mapping-patterns]], [[evidence-priority]], [[confidence-scoring]] |
 | **Entities** | Canonical source/target definitions | [[tpa-claims-source]], [[argha-target-schema]] |
+| **Relationships** | Entity-relationship definitions | [[relationships/_index]] |
+| **Layouts** | Standard layout definitions | [[layouts/_index]] |
+| **Templates** | Reusable KB templates | [[templates/_index]] |
+| **Mappings** | Shared mapping definitions | [[mappings/_index]] |
 | **Comparisons** | Side-by-side analyses | [[flat-vs-nested-mapping]] |
 | **Overviews** | System synthesis | [[system-overview]] |
 
-### Local Knowledge (`Local/`)
-**Client-specific**. Extends or overrides Global but never erases it. Files in `Local/` mirror the `Global/` structure; any file present in `Local/` takes precedence for that client, while absent files fall back to `Global/`. The `Local/` directory currently contains 9 files — 6 client-specific (no Global counterpart) and 3 genuine overrides (diverged from Global).
+## Local Knowledge Base (`Local/<Project>/`)
 
-| Layer | Contents |
-|-------|----------|
-| **Client Profile** | Client-specific business rules and characteristics |
-| **Field Overrides** | Field-level mapping overrides diverging from Global |
-| **Value Set Mappings** | Client-specific code translations |
-| **Mapping Rules** | Client-specific rule sets for each source→target pair |
+**Project-specific**. Each project has its own isolated Local KB.
 
-## Layer Architecture
+Each project contains:
+| Directory | Purpose |
+|-----------|---------|
+| `documents/` | Uploaded PDFs, CSV files, datasets |
+| `analytics/` | Analytics and profiling generated from project data |
+| `domain-knowledge/` | Project-specific domain knowledge |
+| `mappings/` | User-defined mapping rules |
+| `learned/` | Knowledge learned from user interactions |
+| `web/` | Web-scraped sources |
 
-Following the [[system-overview]] architecture (AGENTS.md, 2026):
+Every project KB automatically inherits all knowledge from the Global KB.
+
+## Knowledge Isolation
+
+Projects are strictly isolated:
 
 ```
-raw/       → Global/   → Local/   → AGENTS.md
-(immutable)  (reusable)  (override)  (executive config)
+Project A Query:
+✓ Global KB
+✓ Project A KB
+✗ Project B KB
+✗ Project C KB
 ```
-
-Optionally, a **Web overlay** (`Local/web/<client>/`) sits alongside `Local/` to store scraped blog/news content as raw markdown per scrape date, plus an `extracted-knowledge.md` that accumulates LLM-processed insights. These insights flow into client profile, field overrides, and mapping rules — making the knowledge base responsive to unstructured sources like press releases and blog posts. (AGENTS.md, 2026)
 
 ## Inheritance Rules
 
 1. Local knowledge **extends** Global — never redefines a concept from scratch. (AGENTS.md, 2026)
-2. When Local and Global conflict for the same field, Local wins for that client, but the Global definition is preserved. (AGENTS.md, 2026)
+2. When Local and Global conflict for the same field, Local wins for that project, but the Global definition is preserved. (AGENTS.md, 2026)
 3. All mapping decisions cite their evidence with source (Evidence from [[evidence-priority]]).
 4. Contradictions between Global and Local are flagged as `> **CONTRADICTION**` blocks. (AGENTS.md, 2026)
 
+## Knowledge Promotion
+
+Project knowledge can be promoted to Global after review:
+
+```
+Project Knowledge → Review / Approval → Global Knowledge Base
+```
+
+Once promoted, every project automatically inherits it.
+
+## Layer Architecture
+
+```
+raw/           → Global/   → Local/<Project>/   → AGENTS.md
+(immutable)     (reusable)  (project-specific)    (executive config)
+```
+
 ## Relationship to Mapping Outputs
 
-Output from the two engines [[mapping-patterns]] flows back into the knowledge base (direct_output.json, 2026):
+Output from the mapping engines [[mapping-patterns]] flows back into the knowledge base (direct_output.json, 2026):
 - `direct_output.json` → updates [[tpa-claims-source]] entity, strengthens [[mapping-patterns]] patterns
 - `complex_mapping_corresponding_output.json` → reveals gaps in [[tmsis-source]] entity, triggers new pattern discovery

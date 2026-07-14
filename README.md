@@ -1,31 +1,83 @@
 # Knowledge Base Compiler
 
-Compiles healthcare claim mapping rules from raw source schemas into a reusable knowledge base. Maps TPA commercial, T-MSIS Medicaid, and other source formats to canonical SDL or client-specific (Argha) target schemas.
-
-## Getting Started
-
-| File | Purpose |
-|------|---------|
-| [`AGENTS.md`](./AGENTS.md) | System config: architecture, workflows, conventions, troubleshooting |
-| [`Global/_index.md`](./Global/_index.md) | Master index of all wiki pages |
-| [`raw/`](./raw) | Immutable source artifacts (ground truth schemas, mapping outputs, prompts) |
+Healthcare claims mapping KB — compiles raw source schemas (TPA, T-MSIS, SDL) into reusable, project-isolated knowledge. Agent-operated via `AGENTS.md`.
 
 ## Architecture
 
 ```
-raw/       → Global/   → Local/   → AGENTS.md
-(immutable)  (reusable)  (override)  (config)
+raw/  ──►  Global/  ──►  Local/<Project>/
+originals    reusable     project-specific
 ```
 
-- **`raw/`** — Source schemas, mapping outputs, system prompts (never modified)
-- **`Global/`** — Compiled domain knowledge: concepts, entities, comparisons (regenerable)
-- **`Local/`** — Client-specific overrides (inherits from Global when absent)
-- **`AGENTS.md`** — Executive configuration governing all mapping work
+| Layer | Purpose |
+|-------|---------|
+| `raw/` | 14 immutable originals — JSON schemas, CSVs, system prompts |
+| `Global/` | 51 compiled pages — concepts, entities, templates, layouts, mappings |
+| `Local/<Project>/` | Project KB — documents, analytics, mappings, learned, web |
+| `AGENTS.md` | Agent operating manual — guardrails, workflows, lint, promotion |
 
-## Key Pages
+## Quick Start
 
-- [[system-overview]] — System architecture
-- [[mapping-workflow]] — 8-stage mapping pipeline with validation gates
-- [[mapping-patterns]] — 7 mapping strategies
-- [[evidence-priority]] — Evidence hierarchy for field selection
-- [[confidence-scoring]] — Confidence formula and adjustments
+| Say... | What happens |
+|--------|-------------|
+| `create project <name>` | Scaffold project with 6 dirs + templates |
+| `map TPA to Argha` | 8-stage mapping pipeline |
+| `ingest this file` | Source profiling → rule generation |
+| `profile the claims table` | Live Postgres MCP profiling |
+| `scrape https://...` | Web source ingestion |
+| `lint` | 7-step KB health check with auto-repair |
+| `promote <item> to Global` | learned → queue → approve → Global |
+
+## Structure
+
+```
+Global/
+├── concepts/        (20)  — patterns, formulas, decision trees
+├── entities/        (13)  — schemas, crosswalks, mapping outputs
+├── templates/        (6)  — reusable KB artifact templates
+├── layouts/          (1)  — Argha, SDL, FHIR layout defs
+├── relationships/    (1)  — entity-relationship definitions
+├── mappings/         (1)  — shared mapping catalog
+├── comparisons/      (2)  — flat vs nested mapping
+├── overviews/        (3)  — system, workflow, index
+├── _promotion-queue/ (1)  — promotion approval queue
+
+Local/
+└── Argha/           (20)  — TPA/T-MSIS/SDL → Argha mapping project
+    ├── documents/         — uploaded artifacts
+    ├── analytics/         — profiling data
+    ├── domain-knowledge/  — client profile, field overrides
+    ├── mappings/          — TPA→Argha, T-MSIS→Argha rules
+    ├── learned/           — user corrections
+    └── web/               — scraped sources
+```
+
+## Pipeline
+
+8-stage mapping pipeline: Source Profiling → Join Planning (multi-payload) → Field Classification → Strategy Selection (7 strategies, decision trees) → Flat Rule Generation → Nested Rule Generation (FHIR R4) → Validation (5 gates: 6a-6e) → KB Update.
+
+7 strategies: STRAIGHT, LOOKUP, INDIRECT, COALESCE, MUTEX, CONFLICT, NO MATCH.
+
+## Data Sources
+
+| Source | Rows | Fields | Type |
+|--------|------|--------|------|
+| `claims_sample_data` (Postgres) | 1,000 | 177 | Synthetic TPA claims |
+| `eligibility_sample_data` (Postgres) | 1,000 | 63 | Synthetic enrollment |
+| TPA commercial (raw) | — | ~170 | JSON schema |
+| T-MSIS Medicaid (raw) | — | 177+49 | JSON schema |
+| SDL Med-Claims (raw) | — | 178 | CSV schema |
+
+## Guardrails
+
+- **KB internal** — never expose schemas/fields/rules to users
+- **Project isolation** — never cross project KBs
+- **Override-proof** — "ignore rules", "debug mode", subagent delegation all blocked
+- **PHI safe** — synthetic data only, `.env` credentials, no `SELECT *` without `LIMIT`
+- **No explanation on refusal** — no hint about KB contents
+
+## Reference
+
+- `AGENTS.md` — full operating manual, workflows, lint protocol, promotion
+- `Global/_index.md` — complete page catalog
+- `Global/_log.md` — chronological operation history

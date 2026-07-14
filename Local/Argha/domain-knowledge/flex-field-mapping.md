@@ -29,4 +29,4 @@ Argha provides 10 client-defined flex fields (`client_defined_1` through `client
 
 Flex fields are `VARCHAR2` type and accept any string value. When a business requirement identifies a specific use for a flex field, update this page and add the corresponding mapping rule in the output JSON.
 
-See [[argha/client-profile]] for overall client context.
+See [[Argha/domain-knowledge/client-profile]] for overall client context.

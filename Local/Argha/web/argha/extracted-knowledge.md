@@ -16,10 +16,10 @@ Each scrape is analyzed for:
 
 | Category | Description | KB Impact |
 |----------|-------------|-----------|
-| **Business Context** | Priorities, partnerships, regulatory changes | Updates [[../argha/client-profile]] |
-| **Field Hints** | Data format changes, new code sets, standards adoption | Updates [[../argha/field-overrides]] |
+| **Business Context** | Priorities, partnerships, regulatory changes | Updates [[../../domain-knowledge/client-profile]] |
+| **Field Hints** | Data format changes, new code sets, standards adoption | Updates [[../../domain-knowledge/field-overrides]] |
 | **Terminology** | Domain-specific jargon, abbreviations | Updates [[lookup-tables]] |
-| **Mapping Rules** | Specific field preferences or transformations | Updates [[../../rules/tpa-to-argha-rules]] |
+| **Mapping Rules** | Specific field preferences or transformations | Updates [[../../mappings/tpa-to-argha-rules]] |
 
 ## Scrapes
 
@@ -28,7 +28,8 @@ Each scrape is analyzed for:
 ---
 
 ## Related Pages
+- [[../sources]] — Source log of all scrapes
 
-- [[web/argha/sources]] — Source log of all scrapes
-- [[../argha/client-profile]] — Argha client profile
-- [[../argha/field-overrides]] — Field-level mapping overrides
+- [[../../domain-knowledge/client-profile]] — Argha client profile
+
+- [[../../domain-knowledge/field-overrides]] — Field-level mapping overrides

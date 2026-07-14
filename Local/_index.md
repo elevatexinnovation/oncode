@@ -1,37 +1,32 @@
 ---
-title: Local Knowledge Base Index
+title: Local Knowledge Bases — Project Catalog
 type: overview
-created: 2026-07-05
-updated: 2026-07-10
-sources: [AGENTS.md]
+created: 2026-07-14
+updated: 2026-07-14
+
 ---
 
-# Local Knowledge Base Index
+# Local Knowledge Bases — Project Catalog
 
-> **Inheritance**: Files absent from `Local/` fall back to `Global/`. Files present here override Global for this client. See [[../AGENTS#Four-Layer-System|Four-Layer System]].
+> **Architecture**: Every project has its own Local Knowledge Base. Project Local KBs inherit from the [[Global/_index|Global Knowledge Base]]. Knowledge is strictly isolated between projects. See [[../AGENTS|Agent Guide]] for access rules.
 
-## Client: Argha
+## Projects
 
-### Client-Specific Files
-| Page | Summary |
-|------|---------|
-| [[argha/client-profile]] | Argha client profile and key characteristics |
-| [[argha/field-overrides]] | Field-level mapping overrides (Argha vs SDL) |
-| [[argha/value-set-mappings]] | Argha-specific code translations |
-| [[argha/flex-field-mapping]] | Client-defined flex field mapping |
+| Project | Description | KB Path |
+|---------|-------------|---------|
+| **Argha** | Healthcare claims mapping — TPA/T-MSIS → Argha target | [[Argha/_index\|Local/Argha/]] |
+## Knowledge Isolation Rules
 
-### Mapping Rules
-| Page | Summary |
-|------|---------|
-| [[rules/tpa-to-argha-rules]] | TPA commercial → Argha rule set |
-| [[rules/tmsis-to-argha-rules]] | T-MSIS Medicaid → Argha rule set |
+When working inside a project:
+- ✅ **Global KB** — always accessible (shared across all projects)
+- ✅ **Current Project KB** — fully accessible
+- ❌ **Other Project KBs** — never accessible
+- ❌ **Cross-project knowledge leakage** — prohibited
 
-### Web Sources
-| Page | Summary |
-|------|---------|
-| [[web/_index]] | Catalog of all web sources |
-| [[web/argha/sources]] | Argha web source log |
-| [[web/argha/extracted-knowledge]] | Accumulated insights from scraped Argha web content |
+## Creating a New Project
 
-### Inherited from Global (fallback)
-All concept pages, entity pages, overviews, and comparisons not listed above inherit from `Global/`.
+To create a new project:
+1. Create `Local/<ProjectName>/` with its own `_index.md`
+2. Add subdirectories: `documents/`, `analytics/`, `domain-knowledge/`, `mappings/`, `learned/`, `web/`
+3. Register the project in this catalog
+4. The project automatically inherits all `Global/` knowledge

@@ -2,7 +2,7 @@
 title: Mapping Patterns
 type: concept
 created: 2026-07-05
-updated: 2026-07-05
+updated: 2026-07-14
 sources: [FLAT_MAPPING_SYSTEM_PROMPT.md, direct_output.json, complex_mapping_corresponding_output.json]
 ---
 
@@ -88,6 +88,56 @@ For every target field, ask these 5 questions before moving on:
 - **Hard cap**: Max 3 rules per target field
 - **Relative pruning**: Drop any rule whose confidence is >0.25 below the top score
 - **Order**: Generate all → sort → cap → prune → emit
+
+## Processing Workflow
+
+The flat mapping engine follows this 11-step workflow (FLAT_MAPPING_SYSTEM_PROMPT.md, 2026):
+
+1. **Parse source** — Extract all field codes, names, descriptions, and metadata from source input
+2. **Parse target** — Extract all target columns; these drive the mapping iteration
+3. **Check user_query** — Note any filter intent for the final filter_condition
+4. **For each target field**: (a) Scan all source fields for semantic matches; (b) Identify primary candidate; (c) Identify all secondary candidates (similarity > 0.5); (d) Classify relationship (COALESCE/MUTEX/CONFLICT); (e) Emit one rule per distinct derivation strategy; (f) Assign differentiated confidence scores
+5. **Classify** mapping type per rule based on match characteristics
+6. **Validate** against lookup tables if referenced
+7. **Generate** Spark SQL transformation per rule
+8. **Calculate** confidence score per rule using the formula
+9. **Format** each target field as JSON object with `rules` array
+10. **Derive** `filter_condition` from `user_query` if applicable
+11. **Append** `filter_condition` as the final array element
+
+## Confidence Scoring Formula
+
+Base Score = Description Similarity (0.0–0.8)
+
+**Adjustments**:
+- Healthcare standard alignment: +0.2
+- Data type compatibility: -0.1 if mismatch
+- Lookup validation: +0.1 if confirmed
+- Multi-field complexity: -0.1 for indirect
+- Sentinel/placeholder risk (MUTEX wrong field): -0.15
+- Conflict subset coverage penalty (CONFLICT single-field): -0.10 per conflict % above 10%
+
+Evidence ranking per [[evidence-priority]]: higher-tier evidence earns a confidence edge. When analytics show a field is all/near-all null, it must rank below any populated alternative.
+
+Final Score = min(1.0, Base + Adjustments).
+
+## Sentinel Value Awareness
+
+When a source field contains a placeholder/sentinel/default (e.g., "contains 'N/A' for professional claims", "populated with 0.00 for inpatient", "sentinel date '1900-01-01'"):
+- DO NOT use that field in a COALESCE without a sentinel guard
+- DO flag the sentinel risk explicitly in the reasoning of any naive rule
+- DO emit the CASE WHEN guarded version as the primary rule
+
+## Output Specification
+
+The flat mapping engine returns a JSON array with this structure:
+```json
+[{"target_field": "...", "target_description": "...", "rules": [...]}, "...filter_condition..."]
+```
+
+Each rule object contains: `rule` (Spark SQL or null), `source` (array of {source_field, source_name, source_description}), `confidence_score`, `reasoning` (≤40 words for matched, ≤10 for NO MATCH). The last array element is always the `filter_condition` string.
+
+Critical rules: Include ALL target columns; prioritize semantic meaning over exact name matches; validate lookup references; HIPAA compliance (no PHI in transformations); respect x-dateFormat; always append filter_condition.
 
 ## Coverage Across Source Schemas
 

@@ -2,7 +2,7 @@
 title: Knowledge Base Index
 type: overview
 created: 2026-07-05
-updated: 2026-07-09
+updated: 2026-07-14
 sources: [AGENTS.md, direct_map_input_payload.json, complex_map_input_payload.json, argha_claims.json, direct_output.json, complex_mapping_corresponding_output.json, message.txt, FLAT_MAPPING_SYSTEM_PROMPT.md, JOIN_PLANNER_SYSTEM_PROMPT.md, NESTED_MAPPING_SYSTEM_PROMPT.md, sdl-med-claims.csv, healthcare rules.xlsx, claims_sample_data.csv, eligibility_sample_data.csv]
 ---
 
@@ -36,6 +36,7 @@ sources: [AGENTS.md, direct_map_input_payload.json, complex_map_input_payload.js
 | [[mapping-gaps]] | Mapping gap catalog — 71 NO MATCH fields with root cause analysis | 2 |
 | [[data-profiling-validation]] | Live profiling framework for Postgres data validation | 4 |
 | [[security-guardrails]] | PHI/PII handling, credential safety, git safety, query safety | 3 |
+| [[field-name-resolution-protocol]] | 3-step protocol preventing field name guessing and phantom fields | 1 |
 
 ## Entities
 | Page | Summary | Sources |
@@ -52,9 +53,40 @@ sources: [AGENTS.md, direct_map_input_payload.json, complex_map_input_payload.js
 | [[argha-to-sdl-mapping]] | Argha→SDL field-level crosswalk — 30 fields mapped directly | 2 |
 | [[claims-sample-data-source]] | Claims sample data (Postgres) — 1,000 rows, 177 columns, synthetic TPA claims | 2 |
 | [[eligibility-sample-data-source]] | Eligibility sample data (Postgres) — 1,000 rows, 63 columns, synthetic enrollment | 2 |
+| [[fhir-r4-target-schema]] | FHIR R4 target — Patient, EOB, Claim, Coverage resources with nested patterns | 1 |
 | **Output files** | |
 | `tpa-to-argha-mapping-output.json` | TPA→Argha flat mapping output — 62/117 mapped, 55 NO MATCH | — |
 
+
+## Relationships
+| Page | Summary | Sources |
+|------|---------|---------|
+| [[relationships/_index]] | Source-to-target entity relationship definitions | — |
+
+## Layouts
+| Page | Summary | Sources |
+|------|---------|---------|
+| [[layouts/_index]] | Standard layout definitions (Argha, SDL, FHIR) | — |
+
+## Templates
+| Page | Summary | Sources |
+|------|---------|---------|
+| [[templates/_index]] | Catalog of all reusable templates | — |
+| [[templates/new-project]] | Scaffold for creating new projects with 6 directories | — |
+| [[templates/client-profile]] | Template for project client profile pages | — |
+| [[templates/field-overrides]] | Template for Global→Local field override tables | — |
+| [[templates/mapping-rules]] | Template for source→target mapping rule sets | — |
+| [[templates/learned-pattern]] | Template for recording knowledge from user interactions | — |
+
+## Mappings
+| Page | Summary | Sources |
+|------|---------|---------|
+| [[mappings/_index]] | Shared mapping definitions across all projects | — |
+
+## Queue
+| Page | Summary |
+|------|---------|
+| [[_promotion-queue]] | Promotion queue — items pending/approved/rejected/rolled-back |
 
 ## Comparisons
 | Page | Summary | Sources |

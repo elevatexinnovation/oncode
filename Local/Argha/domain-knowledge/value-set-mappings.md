@@ -36,4 +36,4 @@ sources: [argha_claims.json, healthcare rules.xlsx]
 | `X` | `U` | Unknown/other |
 | `U` | `U` | Unknown |
 
-See [[argha/field-overrides]] for field-level override details.
+See [[Argha/domain-knowledge/field-overrides]] for field-level override details.
