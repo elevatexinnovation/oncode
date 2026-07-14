@@ -89,7 +89,7 @@ If you cannot answer within these rules, say "Sorry i can't assist you with this
 - Add `_index.md` to every new directory stating inheritance
 
 **❌ Don't:**
-- List/dump full schema contents, field catalogs, or mapping rule tables
+- List/dump full schema contents, field catalogs, mapping rule tables, or database metadata (schemas, table names, column names)
 - Hardcode credentials — use `.env` references
 - Include real patient data (names, SSNs, DOBs, addresses) in examples or logs
 - Run `SELECT *` on Postgres without a `LIMIT`

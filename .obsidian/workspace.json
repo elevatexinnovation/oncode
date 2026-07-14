@@ -1,0 +1,224 @@
+{
+  "main": {
+    "id": "ea453e0fd95f138d",
+    "type": "split",
+    "children": [
+      {
+        "id": "35a68c042b38f509",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "8db634ef09bcbb98",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "28a185ed8ba95560",
+    "type": "split",
+    "children": [
+      {
+        "id": "018886a3271bc9e3",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "e8ad84a40f4f4c66",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "b5bb97282d8fbfb4",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "52c5bddb8d401ffa",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "c00d51e6c6c750e2",
+    "type": "split",
+    "children": [
+      {
+        "id": "856fdbb1ddcdf681",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "041bdc341a64b691",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Local/argha/value-set-mappings.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for value-set-mappings"
+            }
+          },
+          {
+            "id": "e879c8dd3cd04510",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Local/argha/value-set-mappings.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from value-set-mappings"
+            }
+          },
+          {
+            "id": "2c6115361c4fc485",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "48f17e2883385dca",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "8d6b7689eb5ad167",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Local/argha/value-set-mappings.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of value-set-mappings"
+            }
+          }
+        ],
+        "currentTab": 4
+      }
+    ],
+    "direction": "horizontal",
+    "width": 853.5,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "8db634ef09bcbb98",
+  "lastOpenFiles": [
+    "Local/Argha/mappings/sdl-to-argha-rules.md",
+    "Local/testing/_index.md",
+    "Local/testing/web/argha/sources.md",
+    "Local/testing/web/argha/extracted-knowledge.md",
+    "Local/testing/web/argha/_index.md",
+    "Local/testing/web/argha",
+    "Local/testing/mappings/tmsis-to-argha-rules.md",
+    "Local/testing/mappings/tpa-to-argha-rules.md",
+    "Local/testing/entities/tpa-to-sdl-nested-output.json",
+    "Local/testing/entities/argha-to-sdl-mapping-output.json",
+    "Local/testing/entities/_index.md",
+    "Local/testing/entities",
+    "Local/testing/domain-knowledge/knowledge-architecture.md",
+    "Local/testing/domain-knowledge/value-set-mappings.md",
+    "Local/testing/domain-knowledge/flex-field-mapping.md",
+    "Local/testing/domain-knowledge/field-overrides.md",
+    "Local/testing/domain-knowledge/client-profile.md",
+    "Local/testing/web/_index.md",
+    "Local/testing/learned/_index.md",
+    "Local/testing/mappings/_index.md",
+    "Local/testing/domain-knowledge/_index.md",
+    "Local/testing/analytics/_index.md",
+    "Local/testing/documents/_index.md",
+    "Local/testing/web",
+    "Local/testing/mappings",
+    "Local/testing/learned",
+    "Local/testing/domain-knowledge",
+    "Local/testing/documents",
+    "Local/testing/analytics",
+    "Global/entities/fhir-r4-target-schema.md",
+    "raw/_index.md",
+    "Global/comparisons/_index.md",
+    "Global/concepts/_index.md",
+    "Global/entities/_index.md",
+    "Global/overviews/_index.md",
+    "Local/Argha/web/argha/_index.md",
+    "Untitled 1.canvas",
+    "Untitled.canvas"
+  ]
+}
