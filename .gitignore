@@ -17,6 +17,9 @@ Thumbs.db
 # Environment
 .env
 
+# Credentials
+.credentials/
+
 # Python / uv
 .venv/
 __pycache__/

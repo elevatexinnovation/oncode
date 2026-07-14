@@ -11,6 +11,13 @@
         "PG_PASSWORD": "${PG_PASSWORD}",
         "PG_DATABASE": "${PG_DATABASE}"
       }
+    },
+    "google-drive": {
+      "type": "local",
+      "command": ["npx", "-y", "@piotr-agier/google-drive-mcp"],
+      "env": {
+        "GOOGLE_DRIVE_OAUTH_CREDENTIALS": "${GOOGLE_DRIVE_OAUTH_CREDENTIALS}"
+      }
     }
   }
 }

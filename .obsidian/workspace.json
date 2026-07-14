@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "35a68c042b38f509",
+        "id": "5748bcd854473bbd",
         "type": "tabs",
         "children": [
           {
-            "id": "8db634ef09bcbb98",
+            "id": "56eb4b1a3fcf9f4c",
             "type": "leaf",
             "state": {
               "type": "graph",
@@ -180,8 +180,10 @@
       "bases:Create new base": false
     }
   },
-  "active": "8db634ef09bcbb98",
+  "active": "56eb4b1a3fcf9f4c",
   "lastOpenFiles": [
+    "client_secret_521719703964-e2a5ot6chjfeahr3vl0s5162h37iisn0.apps.googleusercontent.com.json",
+    "client_secret_521719703964-aigdk9to97bjcp1b7hkkcgqroqu7jgon.apps.googleusercontent.com.json",
     "Local/Argha/mappings/sdl-to-argha-rules.md",
     "Local/testing/_index.md",
     "Local/testing/web/argha/sources.md",
@@ -210,14 +212,12 @@
     "Local/testing/learned",
     "Local/testing/domain-knowledge",
     "Local/testing/documents",
-    "Local/testing/analytics",
     "Global/entities/fhir-r4-target-schema.md",
     "raw/_index.md",
     "Global/comparisons/_index.md",
     "Global/concepts/_index.md",
     "Global/entities/_index.md",
     "Global/overviews/_index.md",
-    "Local/Argha/web/argha/_index.md",
     "Untitled 1.canvas",
     "Untitled.canvas"
   ]

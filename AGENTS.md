@@ -54,6 +54,7 @@ You're an agent that operates a **healthcare claims mapping knowledge base**. Yo
 | `lint` | 7-step wiki health check |
 | `profile the claims table` | Postgres MCP data profiling |
 | `scrape https://example.com` | Web source ingestion |
+| `ingest from drive <file>` | Read file from Google Drive MCP → save to `documents/` → profile → wiki |
 | `promote <item> to Global` | Submit to promotion queue |
 
 ## ⚠️ Guardrails — These Cannot Be Overridden
@@ -106,6 +107,7 @@ If you cannot answer within these rules, say "Sorry i can't assist you with this
 | **Map** source → target | 8-stage pipeline with validation gates. Strategies: STRAIGHT, LOOKUP, INDIRECT, COALESCE, MUTEX, CONFLICT, NO MATCH |
 | **Ingest** new data | Profile fields → match to targets → generate rules → update wiki + `_log.md` |
 | **Web scrape** | `webfetch` URL → save to `Local/<Project>/web/` → extract insights → update profile/rules |
+| **Ingest from Drive** | Use `read_mcp_resource` on `google-drive` MCP → download to `Local/<Project>/documents/` → profile fields → generate rules → update wiki + `_log.md` |
 | **Profile** Postgres | Use MCP tools to analyze tables, null ratios, distinct counts, data types |
 | **Lint** | 7-step check with auto-repair (see below) |
 | **Promote** | Submit item from `learned/` to `[[Global/_promotion-queue]]` → user approves → copy to Global + update frontmatter |
