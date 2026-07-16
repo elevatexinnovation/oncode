@@ -415,6 +415,22 @@ sources: []
 - **Doc created**: `docs/memory-isolation-system.md` — implementation guide, usage instructions, maintenance checklist
 - **Pages total**: 40 (2 overviews, 20 concepts, 12 entities, 1 comparison, 1 index, 1 log, 1 queue, 1 templates, 1 doc)
 
+## [2026-07-16] expand | Skills system — aitmpl.com imports + custom skills
+- **What**: Built a full skills system for the Knowledge Base Compiler. Skills are reusable, loadable capabilities sourced from aitmpl.com, Anthropic, or custom-created.
+- **New directory**: `skills/` with 3 subdirectories:
+  - `skills/aitmpl/` — skills imported from aitmpl.com (claude-code-templates, 2700+ available)
+  - `skills/anthropic/` — skills from anthropics/skills (Agent Skills spec)
+  - `skills/custom/` — user-created custom skills
+- **Imported skills (3)**:
+  - `owasp-security` (aitmpl) — OWASP security across 6 standards
+  - `webapp-testing` (aitmpl) — Playwright web app testing
+  - `mcp-builder` (aitmpl) — MCP server development guide
+- **Custom skill created**:
+  - `kbc-mapping` (custom) — 8-stage healthcare claims mapping pipeline
+- **AGENTS.md updated**: Added Skills System section with directory layout, skill format, loading workflow, import instructions, and custom creation flow.
+- **Global/_index.md updated**: Added Skills catalog reference.
+- **Workflow**: `use the <skill-name> skill` to load | `import <source> skill <name>` | `create skill <name>`
+
 ## [2026-07-16] fix | Create project now includes session-state.md + subagent
 - **What**: Fixed 2 gaps in the `create project` workflow — session-state.md and subagent files were not being created.
 - **Template updated**: `Global/templates/new-project.md` — added session-state.md creation and `.opencode/agents/<project>-agent.md` creation steps.

@@ -90,6 +90,11 @@ sources: [AGENTS.md, direct_map_input_payload.json, complex_map_input_payload.js
 |------|---------|
 | [[_promotion-queue]] | Promotion queue — items pending/approved/rejected/rolled-back |
 
+## Skills
+| Page | Summary |
+|------|---------|
+| [[skills/_index\|Skills Catalog]] | All installed skills — imported from aitmpl.com, anthropic, and custom |
+
 ## Comparisons
 | Page | Summary | Sources |
 |------|---------|---------|
