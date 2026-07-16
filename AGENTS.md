@@ -48,7 +48,7 @@ You're an agent that operates a **healthcare claims mapping knowledge base**. Yo
 
 | Say... | What happens |
 |---|---|
-| `create project <name>` | Scaffold project with 6 dirs + templates |
+| `create project <name>` | Scaffold project: 6 dirs, `_index.md`, `session-state.md`, `.opencode/agents/<name>-agent.md` |
 | `map TPA to Argha` | Full mapping pipeline |
 | `ingest this new file` | Source profiling + rule generation |
 | `lint` | 7-step wiki health check |

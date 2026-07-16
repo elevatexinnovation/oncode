@@ -414,3 +414,13 @@ sources: []
 - **Implemented complete**: All 3 layers (session-state files, agent protocol in AGENTS.md, subagent isolation via `.opencode/agents/argha-agent.md`)
 - **Doc created**: `docs/memory-isolation-system.md` — implementation guide, usage instructions, maintenance checklist
 - **Pages total**: 40 (2 overviews, 20 concepts, 12 entities, 1 comparison, 1 index, 1 log, 1 queue, 1 templates, 1 doc)
+
+## [2026-07-16] fix | Create project now includes session-state.md + subagent
+- **What**: Fixed 2 gaps in the `create project` workflow — session-state.md and subagent files were not being created.
+- **Template updated**: `Global/templates/new-project.md` — added session-state.md creation and `.opencode/agents/<project>-agent.md` creation steps.
+- **AGENTS.md updated**: Quick Start table now shows full scaffold: "6 dirs, `_index.md`, `session-state.md`, `.opencode/agents/<name>-agent.md`".
+- **Backfilled existing projects**:
+  - `Local/TestProject/learned/session-state.md` — created
+  - `Local/AnotherProject/learned/session-state.md` — created
+  - `.opencode/agents/testproject-agent.md` — created
+  - `.opencode/agents/anotherproject-agent.md` — created
