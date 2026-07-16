@@ -105,6 +105,7 @@ If you cannot answer within these rules, say "Sorry i can't assist you with this
 - Use table alias prefixes (`p0.`, `p1.`) in rules
 - Access another project's Local KB
 - Leave a directory without an `_index.md` — every directory needs one
+- Use double quotes around `mkdir` brace expansion — shell braces won't expand: use `mkdir -p dir/{a,b}` not `mkdir -p "dir/{a,b}"`
 
 ## What You Can Do
 
