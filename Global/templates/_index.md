@@ -18,3 +18,4 @@ Reusable templates for common knowledge base artifacts. Copy and adapt when crea
 | Field Overrides | Document overrides to Global defaults | [[templates/field-overrides\|field-overrides.md]] |
 | Mapping Rules | Structure for source→target rule sets | [[templates/mapping-rules\|mapping-rules.md]] |
 | Learned Pattern | Record knowledge from user interactions | [[templates/learned-pattern\|learned-pattern.md]] |
+| Session State | Per-project working memory for agent context | [[templates/session-state\|session-state.md]] |

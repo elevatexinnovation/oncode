@@ -397,3 +397,20 @@ sources: []
 - **Target**: Argha (117 fields)
 - **Result**: 105 mapped (99 STRAIGHT, 1 LOOKUP, 1 INDIRECT, 2 COALESCE), 12 NO MATCH
 - **Output**: `Local/Argha/mappings/sdl-to-argha-rules.md`
+
+## [2026-07-16] isolate | Memory isolation system implemented
+- **What**: Built complete memory isolation system to prevent context bleed between projects when switching mid-session.
+- **Problem solved**: Agent conversation memory was shared across projects — switching from Project A to Project B carried residual field names, schemas, and decisions from A into B.
+- **AGENTS.md hardened**:
+  - Added **Memory Isolation — ABSOLUTE RULE** guardrail to the Guardrails section
+  - Added **Session State Management** section — explains `session-state.md` purpose and location
+  - Added **Project Switching Protocol** — 5-step SAVE → ACKNOWLEDGE → FORGET → LOAD → CONFIRM workflow
+  - Added **Memory Isolation Rules** — cross-project referencing is prohibited
+- **New files created**:
+  - `Global/concepts/memory-isolation.md` — full system documentation (3-layer architecture: file-based, agent protocol, subagent isolation)
+  - `Global/templates/session-state.md` — reusable template for per-project session state files
+  - `Local/Argha/learned/session-state.md` — current Argha project session state with mapping status, decisions, next steps
+- **Indexes updated**: `Global/_index.md` (memory-isolation concept + session-state template), `Global/templates/_index.md` (session-state template entry)
+- **Implemented complete**: All 3 layers (session-state files, agent protocol in AGENTS.md, subagent isolation via `.opencode/agents/argha-agent.md`)
+- **Doc created**: `docs/memory-isolation-system.md` — implementation guide, usage instructions, maintenance checklist
+- **Pages total**: 40 (2 overviews, 20 concepts, 12 entities, 1 comparison, 1 index, 1 log, 1 queue, 1 templates, 1 doc)

@@ -37,6 +37,7 @@ sources: [AGENTS.md, direct_map_input_payload.json, complex_map_input_payload.js
 | [[data-profiling-validation]] | Live profiling framework for Postgres data validation | 4 |
 | [[security-guardrails]] | PHI/PII handling, credential safety, git safety, query safety | 3 |
 | [[field-name-resolution-protocol]] | 3-step protocol preventing field name guessing and phantom fields | 1 |
+| [[memory-isolation]] | Multi-layer memory isolation: session-state files, agent protocol, subagent isolation | 1 |
 
 ## Entities
 | Page | Summary | Sources |
@@ -77,6 +78,7 @@ sources: [AGENTS.md, direct_map_input_payload.json, complex_map_input_payload.js
 | [[templates/field-overrides]] | Template for Global→Local field override tables | — |
 | [[templates/mapping-rules]] | Template for source→target mapping rule sets | — |
 | [[templates/learned-pattern]] | Template for recording knowledge from user interactions | — |
+| [[templates/session-state]] | Template for per-project working memory (session-state.md) | — |
 
 ## Mappings
 | Page | Summary | Sources |
