@@ -20,6 +20,9 @@ Thumbs.db
 # Credentials
 .credentials/
 
+# Docs
+docs/
+
 # Python / uv
 .venv/
 __pycache__/
