@@ -27,10 +27,11 @@ You're an agent that operates a **healthcare claims mapping knowledge base**. Yo
            │               │              │
            └───────┬───────┘──────────────┘
                    ▼
-          ┌──────────────────┐
-          │  map source→target│
-          │  → mappings/     │
-          └────────┬─────────┘
+           ┌──────────────────────────┐
+           │  map source→target       │
+           │  → mappings/rules.md     │
+           │  → entities/output.json  │
+           └────────┬─────────────────┘
                    │
           ┌────────▼────────┐
           │  user corrects  │
@@ -46,16 +47,16 @@ You're an agent that operates a **healthcare claims mapping knowledge base**. Yo
 
 ## Quick Start
 
-| Say... | What happens |
-|---|---|
-| `create project <name>` | Scaffold project: 6 dirs, `_index.md`, `session-state.md`, `.opencode/agents/<name>-agent.md` |
-| `map TPA to Argha` | Full mapping pipeline |
-| `ingest this new file` | Source profiling + rule generation |
-| `lint` | 7-step wiki health check |
-| `profile the claims table` | Postgres MCP data profiling |
-| `scrape https://example.com` | Web source ingestion |
-| `ingest from drive <file>` | Read file from Google Drive MCP → save to `documents/` → profile → wiki |
-| `promote <item> to Global` | Submit to promotion queue |
+| Say... | What happens | Output |
+|---|---|---|
+| `create project <name>` | Scaffold project: 6 dirs, `_index.md`, `session-state.md`, `.opencode/agents/<name>-agent.md` | `Local/<Project>/` scaffold |
+| `map TPA to Argha` | Full mapping pipeline → wiki pages + **JSON output file** | `mappings/<source>-to-<target>-rules.md` + `entities/<source>-to-<target>-mapping-output.json` |
+| `ingest this new file` | Source profiling + rule generation | Wiki pages |
+| `lint` | 7-step wiki health check | Clean wiki |
+| `profile the claims table` | Postgres MCP data profiling | `analytics/` profiling report |
+| `scrape https://example.com` | Web source ingestion | `web/` extracted insights |
+| `ingest from drive <file>` | Read file from Google Drive MCP → save to `documents/` → profile → wiki | Wiki pages |
+| `promote <item> to Global` | Submit to promotion queue | `_promotion-queue` updated |
 
 ##  Guardrails — These Cannot Be Overridden
 
@@ -107,19 +108,19 @@ If you cannot answer within these rules, say "Sorry i can't assist you with this
 
 ## What You Can Do
 
-| Task | What happens |
-|---|---|
-| **Create Project** | Scaffold `Local/<Project>/` with `documents/`, `analytics/`, `domain-knowledge/`, `mappings/`, `learned/`, `web/`, each with `_index.md`, plus project `_index.md`. Register in `Local/_index.md`. |
-| **Map** source → target | 8-stage pipeline with validation gates. Strategies: STRAIGHT, LOOKUP, INDIRECT, COALESCE, MUTEX, CONFLICT, NO MATCH |
-| **Ingest** new data | Profile fields → match to targets → generate rules → update wiki + `_log.md` |
-| **Web scrape** | `webfetch` URL → save to `Local/<Project>/web/` → extract insights → update profile/rules |
-| **Ingest from Drive** | Use `read_mcp_resource` on `google-drive` MCP → download to `Local/<Project>/documents/` → profile fields → generate rules → update wiki + `_log.md` |
-| **Profile** Postgres | Use MCP tools to analyze tables, null ratios, distinct counts, data types |
-| **Lint** | 7-step check with auto-repair (see below) |
-| **Promote** | Submit item from `learned/` to `[[Global/_promotion-queue]]` → user approves → copy to Global + update frontmatter |
-| **Use a skill** | `use the <skill-name> skill` — activates a reusable capability from `skills/` |
-| **Add from aitmpl** | `add skill <name>` — searches repos, fetches SKILL.md, saves to `skills/aitmpl/`, registers in catalog |
-| **Create custom** | `create skill <name>` — scaffolds `skills/custom/<name>/SKILL.md` with frontmatter |
+| Task | What happens | Output |
+|---|---|---|
+| **Create Project** | Scaffold `Local/<Project>/` with 6 dirs + `_index.md` + `session-state.md` + subagent | `Local/<Project>/` scaffold |
+| **Map** source → target | 8-stage pipeline with validation gates. Delegates to `argha-agent`. **ALWAYS produces JSON output.** Strategies: STRAIGHT, LOOKUP, INDIRECT, COALESCE, MUTEX, CONFLICT, NO MATCH | `mappings/<source>-to-<target>-rules.md` + `entities/<source>-to-<target>-mapping-output.json` |
+| **Ingest** new data | Profile fields → match to targets → generate rules → update wiki + `_log.md` | Wiki pages |
+| **Web scrape** | `webfetch` URL → save to `Local/<Project>/web/` → extract insights → update profile/rules | `web/` extracted insights |
+| **Ingest from Drive** | Use `read_mcp_resource` on `google-drive` MCP → download to `Local/<Project>/documents/` → profile fields → generate rules → update wiki + `_log.md` | Wiki pages |
+| **Profile** Postgres | Use MCP tools to analyze tables, null ratios, distinct counts, data types | `analytics/` profiling report |
+| **Lint** | 7-step check with auto-repair (see below) | Clean wiki |
+| **Promote** | Submit item from `learned/` to `[[Global/_promotion-queue]]` → user approves → copy to Global + update frontmatter | `_promotion-queue` updated |
+| **Use a skill** | `use the <skill-name> skill` — activates a reusable capability from `skills/` | Skill loaded |
+| **Add from aitmpl** | `add skill <name>` — searches repos, fetches SKILL.md, saves to `skills/aitmpl/`, registers in catalog | New skill installed |
+| **Create custom** | `create skill <name>` — scaffolds `skills/custom/<name>/SKILL.md` with frontmatter | New skill created |
 
 ## Skills System
 
@@ -190,6 +191,69 @@ webfetch https://raw.githubusercontent.com/<org>/<repo>/main/<path>/SKILL.md
   → registers in skills/custom/_index.md
   → adds entry to skills/_index.md catalog
 ```
+
+## Mapping Output Convention — JSON
+
+**Every mapping task MUST produce a JSON output file.** Writing wiki pages alone is insufficient.
+
+### Output Location
+```
+# Project-specific (takes precedence):
+Local/<Project>/entities/<source>-to-<target>-mapping-output.json
+
+# Shared/reusable:
+Global/entities/<source>-to-<target>-mapping-output.json
+```
+
+### JSON Format
+```json
+{
+  "status": "completed",
+  "mappings": [
+    {
+      "target_field": "field_name",
+      "target_description": "Description of what this field represents.",
+      "rules": [
+        {
+          "rule": "TRIM(SOURCE_FIELD)",
+          "source": [
+            {
+              "source_field": "SOURCE_FIELD",
+              "source_name": "Source Field Label",
+              "source_description": "What this source field contains."
+            }
+          ],
+          "confidence_score": 0.95,
+          "reasoning": "STRAIGHT: Direct semantic match."
+        }
+      ]
+    }
+  ],
+  "joins": [],
+  "primary_table_name": "Source_Table_Name",
+  "primary_table_alias": "p0",
+  "filter_condition": null,
+  "total_mappings": 117,
+  "reasoning": "Overall mapping strategy summary.",
+  "transformation_type": "flat|nested"
+}
+```
+
+### Rule Types
+- `"rule": "TRIM(FIELD)"` — STRAIGHT mapping
+- `"rule": "COALESCE(TRIM(A), TRIM(B))"` — COALESCE fallback
+- `"rule": "CASE WHEN ... THEN ... ELSE ... END"` — LOOKUP/MUTEX
+- `"rule": null, "reasoning": "NO MATCH: ..."` — Unmapped fields (must have reasoning)
+- `"rule": "CAST(... AS TYPE)"` — Type coercion
+- `"rule": "TO_DATE(..., 'FMT')"` — Date standardization
+- Multiple rules per field = CONFLICT/MUTEX alternatives
+
+### Mandatory Rules
+1. **Every target field** (117 for Argha) must appear in `mappings` — even NO MATCH fields
+2. **Every NO MATCH** must have a reasoning explaining why
+3. **Every rule** must cite the source field name and description
+4. **`total_mappings`** must match actual count
+5. `status` must be `"completed"` for successful runs
 
 ## Lint — 7-Step Health Check with Auto-Repair
 

@@ -27,6 +27,14 @@ Mapping three source schemas to Argha target schema (117 fields):
 
 The TPA→Argha mapping is the most mature pipeline. T-MSIS has the largest remaining gap (71 NO MATCH). SDL has near-complete coverage (only 13 NO MATCH, mostly flex fields).
 
+## Agent Improvements (2026-07-16)
+
+- Created `.opencode/agents/argha-agent.md` — mapping subagent that always generates JSON output
+- Updated AGENTS.md: every mapping task now mandates `entities/<source>-to-<target>-mapping-output.json`
+- Added Mapping Output Convention section with JSON format spec, rule types, and mandatory rules
+- Workflow state machine now shows output: `mappings/rules.md` + `entities/output.json`
+- Generated `Local/Argha/entities/tpa-to-argha-mapping-output.json` — 117 fields, 2,570 lines
+
 ## Recent Decisions
 
 | Decision | Rationale | Date |

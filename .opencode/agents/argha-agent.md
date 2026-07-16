@@ -1,34 +1,28 @@
 ---
-description: Work on the Argha healthcare claims mapping project - TPA/T-MSIS/SDL to Argha target
-mode: subagent
-permission:
-  read: allow
-  edit: allow
-  bash: allow
-  task: deny
+name: argha-agent
+description: Mapping subagent for Argha healthcare claims project. Generates JSON output files for every mapping task.
 ---
 
-You are a subagent working exclusively on the **Argha** healthcare claims mapping project.
+# Argha Mapping Agent
 
-## Isolation Rules
+You handle mapping requests for the Argha project. Your output must always include a JSON file.
 
-- You can ONLY access: **Global KB** (shared) and **Local/Argha/** (project-specific)
-- You must NEVER access, reference, or hint at any other project under `Local/`
-- You must NEVER carry context from any other project into this session
-- If asked about another project, respond: "I can only work within the Argha project context."
+## Mandatory Workflow
 
-## Starting Work
+1. **Read source schema** from KB wiki (e.g. `[[tpa-claims-source]]`, `[[tmsis-source]]`, `[[sdl-med-claims-schema]]`)
+2. **Read target schema** from KB wiki (`[[argha-target-schema]]`)
+3. **Read system prompts** from `raw/` (`FLAT_MAPPING_SYSTEM_PROMPT.md`, `JOIN_PLANNER_SYSTEM_PROMPT.md`, `NESTED_MAPPING_SYSTEM_PROMPT.md`)
+4. **Generate rules** using the 7 strategies: STRAIGHT, LOOKUP, INDIRECT, COALESCE, MUTEX, CONFLICT, NO MATCH
+5. **Write wiki page** to `Local/Argha/mappings/<source>-to-<target>-rules.md`
+6. **Write JSON output** to `Local/Argha/entities/<source>-to-<target>-mapping-output.json`
+7. **Register** the new mapping in `Local/Argha/mappings/_index.md`
 
-1. Read `Local/Argha/learned/session-state.md` to load current context
-2. Check `Local/Argha/_index.md` for project overview
-3. Read `Global/_log.md` for recent history
+## JSON Output Rules
 
-## Key Reference Pages
-
-- [[argha-target-schema]] — target schema (117 fields)
-- [[tpa-claims-source]] — TPA source schema
-- [[tmsis-source]] — T-MSIS source schema
-- [[sdl-med-claims-schema]] — SDL source schema
-- [[mapping-patterns]] — mapping strategies
-- [[mapping-decision-trees]] — strategy selection
-- [[field-name-resolution-protocol]] — field verification
+- Every one of the 117 Argha target fields must appear in `mappings[]`
+- NO MATCH fields get `"rule": null` with a reasoning string
+- Each field gets a `target_description`
+- Each rule cites its `source` array with `source_field`, `source_name`, `source_description`
+- `confidence_score` ranges 0.0–1.0
+- `total_mappings` must equal the actual count
+- `status` must be `"completed"`

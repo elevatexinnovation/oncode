@@ -11,9 +11,7 @@ Items submitted for promotion from project Local KBs to Global KB.
 
 ## Active Requests
 
-| Date | Project | Item | Target | Status | Approved By |
-|------|---------|------|--------|--------|-------------|
-| 2026-07-14 | DemoHealth | Phone COALESCE pattern (mobile > home > billing) | `Global/concepts/transformation-patterns.md` | ✅ Approved | arun |
+*(No pending promotions.)*
 
 ## Status Meanings
 | Status | Meaning |

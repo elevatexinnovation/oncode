@@ -301,8 +301,8 @@ Custom attributes for client-specific needs (e.g., employer group, wellness prog
 | Source | Target Used | Fields Mapped | Status |
 |--------|-------------|--------------|--------|
 | [[tpa-claims-source]] | `Unified_Claims_Data_Warehouse_sublayout_1` (SDL) | 28 of 178 SDL fields | Completed — see [[direct-mapping-output]] |
-| [[tpa-claims-source]] | Argha | 62 of 117 | **Completed** — 25 STRAIGHT, 15 CONFLICT, 4 COALESCE, 1 MUTEX, 3 LOOKUP, 5 DERIVED, 9 INDIRECT, 55 NO MATCH. Output: `tpa-to-argha-mapping-output.json`. See [[Local/rules/tpa-to-argha-rules]] and [[Local/argha/field-overrides]]. |
-| [[tmsis-source]] | Argha | 46 of 117 | **Completed** — first automated output ([[complex-mapping-output]]) returned 100% NO MATCH. Revised mapping via [[tmsis-to-sdl-crosswalk]] produces 46 actual rules. See [[Local/rules/tmsis-to-argha-rules]]. |
+| [[tpa-claims-source]] | Argha | 62 of 117 | **Completed** — 25 STRAIGHT, 15 CONFLICT, 4 COALESCE, 1 MUTEX, 3 LOOKUP, 5 DERIVED, 9 INDIRECT, 55 NO MATCH. Output: `tpa-to-argha-mapping-output.json`. See [[Local/Argha/mappings/tpa-to-argha-rules]] and [[Local/Argha/domain-knowledge/field-overrides]]. |
+| [[tmsis-source]] | Argha | 46 of 117 | **Completed** — first automated output ([[complex-mapping-output]]) returned 100% NO MATCH. Revised mapping via [[tmsis-to-sdl-crosswalk]] produces 46 actual rules. See [[Local/Argha/mappings/tmsis-to-argha-rules]]. |
 | [[argha-to-sdl-mapping]] | SDL | 30 of 178 | **Completed** — field-level crosswalk mapping Argha field names to SDL equivalents. |
 
 **NO MATCH root causes** (55 for TPA, 71 for T-MSIS):
@@ -314,13 +314,13 @@ Custom attributes for client-specific needs (e.g., employer group, wellness prog
 
 The `direct_output.json` maps TPA source fields to **SDL** target field names (`CLAIM_NUMBER`, `MEM_ID`, `FROMDATE`, etc.), **not** to Argha names (`claim_number`, `member_id`, `service_date`, etc.). The TPA→Argha mapping (`tpa-to-argha-mapping-output.json`) applies 61 mapping rules using 7 strategies (STRAIGHT, CONFLICT, COALESCE, MUTEX, LOOKUP, DERIVED, INDIRECT). The `complex_mapping_corresponding_output.json` (T-MSIS → Argha) originally returned **NO MATCH for every field** because T-MSIS uses CMS-coded names (CIP_002_*) with verbose Medicaid-oriented descriptions that fell below the semantic similarity threshold. A revised expert-driven mapping via [[tmsis-to-sdl-crosswalk]] raised this to 46 fields.
 
-**All 117 fields have been classified** — every field has a strategy assignment. The NO MATCH fields (55 for TPA, 71 for T-MSIS) are genuine source schema limitations, not KB gaps. See `tpa-to-argha-mapping-output.json` and [[Local/rules/tpa-to-argha-rules]] for the complete rule sets.
+**All 117 fields have been classified** — every field has a strategy assignment. The NO MATCH fields (55 for TPA, 71 for T-MSIS) are genuine source schema limitations, not KB gaps. See `tpa-to-argha-mapping-output.json` and [[Local/Argha/mappings/tpa-to-argha-rules]] for the complete rule sets.
 
 ***
 
 ## T-MSIS Mappings (via [[tmsis-to-sdl-crosswalk]])
 
-The [[tmsis-to-sdl-crosswalk]] page documents the expert-driven mapping of ~80 T-MSIS CIP_002/CIP_003 fields to Argha equivalents. The resulting [[Local/rules/tmsis-to-argha-rules]] produces 46 actual mapping rules. Key confirmed mappings:
+The [[tmsis-to-sdl-crosswalk]] page documents the expert-driven mapping of ~80 T-MSIS CIP_002/CIP_003 fields to Argha equivalents. The resulting [[Local/Argha/mappings/tmsis-to-argha-rules]] produces 46 actual mapping rules. Key confirmed mappings:
 
 | Argha Field | T-MSIS Source | Strategy |
 |-------------|---------------|----------|
@@ -427,7 +427,7 @@ Per [[evidence-priority]], the field documentation above reflects:
 - [[transformation-patterns]] — 27 transformation functions
 - [[mapping-decision-trees]] — 6 decision trees for strategy selection
 - [[lookup-tables]] — Field type definitions, claim number formats, code sets
-- [[Local/rules/tpa-to-argha-rules]] — TPA→Argha rule set (56 mapped fields)
-- [[Local/rules/tmsis-to-argha-rules]] — T-MSIS→Argha rule set (46 mapped fields)
-- [[Local/argha/field-overrides]] — Argha-specific naming and strategy overrides
-- [[Local/argha/client-profile]] — Argha client profile
+- [[Local/Argha/mappings/tpa-to-argha-rules]] — TPA→Argha rule set (56 mapped fields)
+- [[Local/Argha/mappings/tmsis-to-argha-rules]] — T-MSIS→Argha rule set (46 mapped fields)
+- [[Local/Argha/domain-knowledge/field-overrides]] — Argha-specific naming and strategy overrides
+- [[Local/Argha/domain-knowledge/client-profile]] — Argha client profile
