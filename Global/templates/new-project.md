@@ -9,7 +9,7 @@ created: 2026-07-14
 Use this template when creating a new project. Execute:
 
 ```bash
-mkdir -p Local/<ProjectName>/{documents,analytics,domain-knowledge,mappings,learned,web}
+mkdir -p Local/<ProjectName>/{documents,analytics,domain-knowledge,mappings,learned,web,skills/custom,skills/aitmpl}
 ```
 
 Then create `Local/<ProjectName>/_index.md`:

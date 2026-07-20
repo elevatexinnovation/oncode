@@ -40,5 +40,10 @@ updated: 2026-07-14
 | [[Argha/web/sources]] | Argha web source metadata |
 | [[Argha/web/extracted-knowledge]] | Accumulated insights from scraped Argha web content |
 
+## Skills
+| Page | Summary |
+|------|---------|
+| [[Argha/skills/_index]] | Project-scoped skills catalog |
+
 ## Inherited from Global (fallback)
 All concept pages, entity pages, overviews, relationships, layouts, templates, mappings, and comparisons not listed above inherit from `Global/`.

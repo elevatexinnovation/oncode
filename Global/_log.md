@@ -430,3 +430,15 @@ sources: []
 - **Template updated**: `Global/templates/new-project.md` — added session-state.md creation and `.opencode/agents/<project>-agent.md` creation steps.
 - **AGENTS.md updated**: Quick Start table now shows full scaffold: "6 dirs, `_index.md`, `session-state.md`, `.opencode/agents/<name>-agent.md`".
 - **Projects backfilled**: Argha project session-state.md and argha-agent.md created.
+
+## [2026-07-20] restructure | Skills moved to project-scoped only
+- **What**: Skills are now project-isolated. Removed global `skills/` directory — each project has its own skills in `Local/<Project>/skills/`.
+- **Changes**:
+  - Removed root `skills/` directory (was shared across all projects)
+  - Created `Local/Argha/skills/` with `_index.md` and `aitmpl/` + `custom/` subdirs
+  - Updated AGENTS.md: Skills System section now reflects project-scoped paths, Quick Start and What You Can Do tables updated
+  - Updated `Local/Argha/_index.md` — added Skills section
+  - Updated `Global/_index.md` — removed Skills catalog entry (no longer global)
+  - Updated Project KB Structure table — added `skills/` directory
+- **Loading**: `use the <skill-name> skill` now reads from `Local/<ActiveProject>/skills/<type>/<name>/SKILL.md`
+- **Isolation**: No project can access another project's skills

@@ -15,6 +15,7 @@ updated: 2026-07-14
 | Project | Description | KB Path |
 |---------|-------------|---------|
 | **Argha** | Healthcare claims mapping — TPA/T-MSIS → Argha target | [[Argha/_index\|Local/Argha/]] |
+| **Vamos** | New project — scope TBD | [[Vamos/_index\|Local/Vamos/]] |
 ## Knowledge Isolation Rules
 
 When working inside a project:

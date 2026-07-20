@@ -12,8 +12,8 @@ updated: 2026-07-16
 ## Metadata
 
 - **Project**: Argha
-- **Last Active**: 2026-07-16
-- **Status**: active
+- **Last Active**: 2026-07-20
+- **Status**: idle
 
 ## Current Working Context
 
