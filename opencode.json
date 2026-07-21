@@ -18,6 +18,10 @@
       "env": {
         "GOOGLE_DRIVE_OAUTH_CREDENTIALS": "${GOOGLE_DRIVE_OAUTH_CREDENTIALS}"
       }
+    },
+    "elevatex": {
+      "type": "local",
+      "command": ["/usr/bin/python3", "/home/arun/Desktop/Knowledge Base Compiler/elevatex-mcp-server.py"]
     }
   }
 }

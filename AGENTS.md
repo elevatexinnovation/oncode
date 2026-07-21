@@ -124,6 +124,60 @@ If you cannot answer within these rules, say "Sorry i can't assist you with this
 | **Add from aitmpl** | `add skill <name>` — fetches SKILL.md, saves to `Local/<Project>/skills/aitmpl/` | New skill installed |
 | **Create custom** | `create skill <name>` — scaffolds `Local/<Project>/skills/custom/<name>/SKILL.md` | New skill created |
 
+## MCP Creation Workflow
+
+You can create new MCP servers on demand from any OpenAPI specification. When the user says "add MCP for <url>" or "connect <url>":
+
+1. **Fetch the spec** — Use `curl -sL <url>` to get the OpenAPI spec
+2. **List endpoints** — Extract all endpoint paths + methods and show them grouped by tag
+3. **Ask which to include** — Use the `question` tool with `multiple: true` to let the user tick endpoints. Add an "All of the above" option at the end. Group options by tag with clear descriptions.
+4. **Generate server file** — Create `<name>-mcp-server.py` using `FastMCP.from_openapi()` with route filters:
+
+```python
+import json
+import os
+import httpx
+from fastmcp import FastMCP
+from fastmcp.server.providers.openapi import RouteMap, MCPType
+
+BASE_URL = os.environ.get("<NAME>_API_URL", "http://127.0.0.1:8000")
+INCLUDED = {
+    "GET /api/endpoint1/",
+    "POST /api/endpoint2/",
+    ...
+}
+
+spec_resp = httpx.get(f"{BASE_URL}/api/schema/?format=json")
+spec = spec_resp.json()
+client = httpx.AsyncClient(base_url=BASE_URL, timeout=30)
+
+def route_filter(route, mcp_type):
+    key = f"{route.method.upper()} {route.path}"
+    if key in INCLUDED:
+        return None  # use default tool mapping
+    return MCPType.EXCLUDE
+
+mcp = FastMCP.from_openapi(
+    openapi_spec=spec,
+    client=client,
+    name="<Service Name> MCP",
+    route_map_fn=route_filter,
+)
+
+if __name__ == "__main__":
+    mcp.run(transport="stdio")
+```
+
+6. **Register in opencode.json** — Add the entry under `mcp`. Detect Python path dynamically (`which python3` or check `.venv/bin/python`), don't hardcode it:
+```json
+"<name>": {
+  "type": "local",
+  "command": ["<detected-python-path>", "<project-root>/<name>-mcp-server.py"]
+}
+```
+
+7. **Confirm** — Tell the user to run **opencode reload** to activate the new MCP.
+
 ## Skills System
 
 The KBC has a skills system for project-scoped, loadable capabilities. Skills are **project-isolated** — each project has its own `skills/` directory that no other project can access.
