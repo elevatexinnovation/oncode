@@ -1,17 +1,16 @@
-import json
 import os
 import httpx
 from fastmcp import FastMCP
-from fastmcp.server.providers.openapi import MCPType
+from fastmcp.server.providers.openapi import RouteMap, MCPType
 
-BASE_URL = os.environ.get("ELEVATEX_API_URL", "http://127.0.0.1:8000")
+BASE_URL = os.environ.get("ELEVATE_X_API_URL", "https://api.elevate-x.co")
 INCLUDED = {
     "GET /api/about/",
     "GET /api/contact/",
     "POST /api/contact/submit/",
     "GET /api/courses/",
-    "GET /api/courses/categories/",
     "GET /api/courses/{id}/",
+    "GET /api/courses/categories/",
     "POST /api/courses/enquiry/",
     "GET /api/faq/",
     "GET /api/gallery/",
@@ -21,9 +20,9 @@ INCLUDED = {
     "GET /api/insights/{id}/",
     "GET /api/portfolio/",
     "GET /api/services/",
+    "GET /api/services/{id}/",
     "GET /api/services/industry/",
     "GET /api/services/industry/{id}/",
-    "GET /api/services/{id}/",
     "GET /api/success-stories/",
     "GET /api/success-stories/{id}/",
     "GET /api/teams/",
@@ -49,9 +48,10 @@ def route_filter(route, mcp_type):
 mcp = FastMCP.from_openapi(
     openapi_spec=spec,
     client=client,
-    name="ElevateX API MCP",
+    name="ElevateX MCP",
     route_map_fn=route_filter,
 )
+
 
 if __name__ == "__main__":
     mcp.run(transport="stdio")

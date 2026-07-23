@@ -19,9 +19,9 @@
         "GOOGLE_DRIVE_OAUTH_CREDENTIALS": "${GOOGLE_DRIVE_OAUTH_CREDENTIALS}"
       }
     },
-    "elevatex": {
+    "elevate-x": {
       "type": "local",
-      "command": ["/usr/bin/python3", "/home/arun/Desktop/Knowledge Base Compiler/elevatex-mcp-server.py"]
+      "command": ["/home/arun/Desktop/Knowledge Base Compiler/.venv/bin/python", "/home/arun/Desktop/Knowledge Base Compiler/elevate-x-mcp-server.py"]
     }
   }
 }
