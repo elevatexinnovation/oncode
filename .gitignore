@@ -27,3 +27,11 @@ docs/
 .venv/
 __pycache__/
 *.pyc
+
+
+# Node Module
+node_modules
+
+# Workspace tenant data — private user content, never committed (see security-guardrails: data at rest)
+workspaces/*
+!workspaces/.gitkeep
