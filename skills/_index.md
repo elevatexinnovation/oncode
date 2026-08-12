@@ -28,6 +28,7 @@ skill-name/
 ### From aitmpl.com
 
 - [[skills/aitmpl/docx/SKILL.md|docx]] — DOCX creation, editing, and analysis
+- [[skills/aitmpl/frontend-design/SKILL.md|frontend-design]] — Distinctive, intentional visual design for building UI without generic AI aesthetics
 
 ### Custom
 

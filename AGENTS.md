@@ -522,8 +522,12 @@ Run it interactively — never register endpoints the user didn't pick:
    // workspaces/<Workspace>/opencode.json
    { "$schema": "https://opencode.ai/config.json",
      "mcp": { "<name>": { "type": "local",
-       "command": ["<detected-python-path>", "workspaces/<Workspace>/<name>-mcp-server.py"] } } }
+       "command": ["<detected-python-path>", "<name>-mcp-server.py"] } } }
    ```
+
+   The script path is **relative to the workspace dir** — opencode resolves it against the
+   workspace-scoped working directory. Use `opencode serve --dir` or launch from the workspace
+   folder so the workspace tier (and its connectors) is in scope.
 
    The base URL is non-secret and may be a literal or `${<NAME>_API_URL}`; any API key stays a
    `${VAR}` reference the user sets in `.env` — **no credentials in files** (hard guardrail).

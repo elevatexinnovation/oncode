@@ -3,4 +3,6 @@ name = "knowledge-base-compiler"
 version = "0.1.0"
 description = "Knowledge Base Compiler — Wiki Schema & Configuration"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "fastmcp>=3.4.7",
+]

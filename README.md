@@ -8,7 +8,7 @@ artifact*, not a chat log.
 ## Three-level architecture
 
 ```
-PRODUCT   knowledgebase/global/          ← knowledge about the engine itself
+PRODUCT   knowledgebase/global/          ← knowledge about the engine itself (Orchestrated by Ruflo)
 │  inherited by ↓
 └── WORKSPACE   workspaces/<Workspace>/
       ├── raw/                            ← inject source docs / data here (immutable)
@@ -55,6 +55,8 @@ PRODUCT   knowledgebase/global/          ← knowledge about the engine itself
 | `ingest from drive <file>` | Google Drive MCP → `raw/` → profile → knowledge |
 | `lint` | 8-step KB health check with auto-repair |
 | `promote <item>` | learned → queue → approve → up a level |
+| `npx ruflo swarm init` | Initialize a multi-agent swarm for complex background compilation tasks |
+| `npx ruflo agent spawn -t <type>` | Spawn a specific agent (e.g., extractor, taxonomy) |
 
 ## Connected Services
 

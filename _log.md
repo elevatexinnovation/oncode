@@ -169,9 +169,16 @@ Per-workspace operations live in each workspace's own `_log.md`.
   `mappings/` category itself (business logic), the engine never assumes it. Confirmed the
   `people`/`finances`/`agreements` terms are illustrative examples of extensibility, not hardcoded
   categories — the agent generating them from real data is the intended behavior. 0 broken links.
+- 2026-08-11 — **Created LumbiniIctCampus workspace.** Scaffolded `workspaces/LumbiniIctCampus/` with the five-category starter set, `lumbiniictcampus_agent.md`, and registered in [[workspaces/_index|workspace registry]]. No business logic yet — profile/workflow left as `(to be defined)`.
 - 2026-07-23 — **Workspaces gitignored (privacy).** Workspace tenant folders hold real user data
   (e.g. Shivautomation employee salaries), so they must never be committed. Added `workspaces/*`
   (keeping a `.gitkeep`) to `.gitignore` and `git rm --cached` the already-tracked tenant files so
   they stop being tracked; working files stay on disk. NOTE: Shivautomation was accidentally committed
   in `fc4e549` via a broad `git add -A`; it remains in history until a purge. Concrete implementation
   of the security-guardrails "data at rest" caveat.
+- 2026-08-11 — **Created Amoebalabs workspace.** Scaffolded `workspaces/Amoebalabs/` with the five-category starter set, `amoebalabs_agent.md`, and registered in [[workspaces/_index|workspace registry]]. No business logic yet — profile/workflow left as `(to be defined)`.
+- 2026-08-11 — **Created ElevateX workspace.** Scaffolded `workspaces/ElevateX/` with the five-category starter set, `elevatex_agent.md`, and registered in [[workspaces/_index|workspace registry]]. No business logic yet — profile/workflow left as `(to be defined)`.
+- 2026-08-11 — **Recreated ElevateX workspace (fresh scaffold).** Previous ElevateX entry lacked on-disk content; rebuilt `workspaces/ElevateX/` from scratch with the five-category starter set, workspace root/`knowledgebase`/`raw` indexes, `elevatex_agent.md` stub, `_log.md`, `_promotion-queue.md`, and registered in [[workspaces/_index|workspace registry]]. Profile/workflow left as `(to be defined)`.
+- 2026-08-11 — **Created AmeobaLabs workspace.** Scaffolded `workspaces/AmeobaLabs/` with the five-category starter set, workspace root/`knowledgebase`/`raw` indexes, `ameobalabs_agent.md` stub, `_log.md`, `_promotion-queue.md`, and registered in [[workspaces/_index|workspace registry]]. No business logic yet — profile/workflow left as `(to be defined)`.
+- 2026-08-12 — **Workspace reset.** Deleted both remaining workspaces (AmeobaLabs, ElevateX) at the owner's request to start fresh. Registry emptied; product global remains intact (higher tiers stand alone).
+

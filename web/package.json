@@ -1,0 +1,15 @@
+{
+  "name": "rebanta-brain-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Live chat demo UI for the knowledge-base copilot engine",
+  "scripts": {
+    "dev": "node dev.mjs",
+    "build": "npm --prefix app run build",
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
