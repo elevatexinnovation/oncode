@@ -60,10 +60,14 @@ PRODUCT   knowledgebase/global/          ← knowledge about the engine itself (
 
 ## Connected Services
 
+Connectors are opt-in per workspace — the product tier ships with none pre-wired. Connect one via
+the web UI's **Connectors** panel, or in chat (`add MCP for <url>`, or during `configure workspace`).
+
 | Service | MCP Server | Config |
 |---------|------------|--------|
-| **PostgreSQL** | `mcp-postgres-server` | `opencode.json` → `.env` (Postgres 16, `docker compose up -d`, port 5433) |
-| **Google Drive** | `@piotr-agier/google-drive-mcp` | `opencode.json` → OAuth credentials in `.env` |
+| **PostgreSQL** | `mcp-postgres-server` | Workspace-tier `opencode.json` → `.env` (Postgres 16, `docker compose up -d`, port 5433) |
+| **Google Drive** | `@piotr-agier/google-drive-mcp` | Workspace-tier `opencode.json` → OAuth credentials in `.env` |
+| **Gmail** | `@gongrzhe/server-gmail-autoauth-mcp` | Workspace-tier `opencode.json` → OAuth credentials in `.env` |
 
 ## Guardrails
 

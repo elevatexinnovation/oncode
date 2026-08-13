@@ -10,6 +10,10 @@ updated: 2026-07-19
 Master/engine-level operations (workspace creation, product-global changes, cross-workspace promotions).
 Per-workspace operations live in each workspace's own `_log.md`.
 
+- 2026-08-13 — **Created ArunTechHUB workspace.** Scaffolded `workspaces/ArunTechHUB/` with the starter
+  categories, `aruntechhub_agent.md` stub (`inherits: /AGENTS.md`, profile/workflow `(to be defined)`),
+  `raw/`, ledgers, and registered in [[workspaces/_index|workspace registry]]. Capability provisioning
+  and Discovery deferred — pending `configure workspace ArunTechHUB`.
 - 2026-07-19 — **Voice & Progress Reporting.** Added a user-facing output rule to `AGENTS.md`: the
   agent reports outcomes, not operations — short status lines while working, a plain summary when
   done, and never surfaces file paths, git/diff activity, KB internals, page counts, or MCP config.
@@ -181,4 +185,108 @@ Per-workspace operations live in each workspace's own `_log.md`.
 - 2026-08-11 — **Recreated ElevateX workspace (fresh scaffold).** Previous ElevateX entry lacked on-disk content; rebuilt `workspaces/ElevateX/` from scratch with the five-category starter set, workspace root/`knowledgebase`/`raw` indexes, `elevatex_agent.md` stub, `_log.md`, `_promotion-queue.md`, and registered in [[workspaces/_index|workspace registry]]. Profile/workflow left as `(to be defined)`.
 - 2026-08-11 — **Created AmeobaLabs workspace.** Scaffolded `workspaces/AmeobaLabs/` with the five-category starter set, workspace root/`knowledgebase`/`raw` indexes, `ameobalabs_agent.md` stub, `_log.md`, `_promotion-queue.md`, and registered in [[workspaces/_index|workspace registry]]. No business logic yet — profile/workflow left as `(to be defined)`.
 - 2026-08-12 — **Workspace reset.** Deleted both remaining workspaces (AmeobaLabs, ElevateX) at the owner's request to start fresh. Registry emptied; product global remains intact (higher tiers stand alone).
+- 2026-08-13 — **Single connector entry point: the composer "+".** Removed the connectors pill from
+  the chat header and dropped "Add material" from the composer menu, leaving "Connect a source" as the
+  only action — so the dropdown went too and the `+` opens the Connectors panel directly. A menu
+  holding one item is a click that buys nothing, and reads as unfinished. The `+` keeps a hover
+  treatment (amber wash, 90° turn) so it still feels alive. Product scope needs no special case: the
+  panel already explains "Switch to a workspace to add connectors." `ChatHeader` is now title +
+  reachability only and no longer takes `mcp`/`onOpenConnectors`; `inWorkspace` plumbing removed from
+  `App`/`ChatPanel`. Bundle down ~4KB.
+- 2026-08-13 — **New workspaces appear without a refresh; one connector entry point.** The workspace
+  dropdown was populated by a single `refreshWorkspaces()` on mount, so a workspace the agent created
+  mid-session — by writing files, which the web server never sees — only showed up after a hard
+  reload. The server now tracks open SSE connections and the existing recursive `fs.watch` broadcasts
+  a `workspaces.changed` event (debounced 400ms, since scaffolding writes many files at once); the UI
+  refetches on it. Verified live: a directory created on disk appeared in the dropdown in ~600ms with
+  no reload, and disappeared again on removal.
+  Removed the **Connectors** button from the sidebar — the composer's `+` menu now owns that entry
+  point. Note the header's plug pill is still clickable as a third route; it doubles as the
+  "N connected" status readout, so it was left as a shortcut rather than a duplicate "add" affordance.
+- 2026-08-13 — **Fixed: only ever saw the first thinking word.** The status word was rendering in the
+  right place, but never advanced — measured live, a turn showed "Thinking…" from 272ms to 2.8s and
+  the reply landed before word two. Two causes compounding: `thinkingFor` counted whole seconds via
+  `s + 1`, and the word only stepped every 2.6s, so a fast model finished inside the first step.
+  `thinkingFor` now derives fractional seconds from a real start time sampled every 200ms, and the
+  step is 1.3s — a short answer shows two or three words, a long one cycles through the set.
+  Also replaced the vocabulary with generic thinking words (Pondering, Mulling it over, Percolating,
+  Untangling …). The previous list claimed actions — "Reading your knowledge base" — which is untrue
+  on a turn that never touches it and leaks mechanics besides, against Voice & Progress Reporting.
+- 2026-08-13 — **Composer "+" menu.** Added a `+` to the left of the typing box that opens a small
+  menu, the way Claude's composer does. The glyph rotates 45° into a `×` while open, takes an amber
+  wash, and the menu rises above the composer; Escape and click-outside close it. Both entries do
+  real work — "Connect a source" opens the Connectors panel (disabled outside a workspace, with the
+  reason shown), and "Add material" seeds the composer with an opening line, since ingestion is
+  conversational and there is no upload endpoint to fake. No placeholder buttons.
+  Caught an a11y bug while testing: the trigger and the menu carried the *same* `aria-label`, leaving
+  a screen reader unable to distinguish them (and making the test query match the wrong node). Menu is
+  now labelled separately.
+  **Next step if wanted:** a real file upload writing into `workspaces/<W>/raw/` would make "Add
+  material" a drop target rather than a prompt; that needs a new endpoint and is not built.
+- 2026-08-13 — **Accent changed to amber; accent surface reduced.** The neon green read as harsh —
+  extreme chroma leaves no room for hierarchy (every accent element shouts equally) and it could not
+  carry text on a light ground at all. Rendered emerald / indigo / amber against the live UI for
+  comparison; owner chose amber. Grounds moved back to warm paper (light) and warm near-black (dark)
+  so the ground and accent share a family. `--warn` was **removed**: it was amber-adjacent and would
+  have read as a brand element, and its only two uses ("Waking up…", "Reconnecting…") are *progress*,
+  not warnings — those now use `--text-muted`. Genuine warnings use the danger channel.
+  Also acted on the second half of the problem, which is surface area rather than hue: the connector
+  grid rendered three filled accent buttons at once, so those became outline (`secondary`) and only a
+  single decisive action per view stays filled. Softened `--accent-edge` and the dark-mode glow.
+  Favicon and `theme-color` updated to match.
+- 2026-08-13 — **Thinking status moved into the response area.** The rotating status word sat in the
+  chat header's top-right corner, where it is easy to miss and competes with the answer; the response
+  area meanwhile showed three anonymous dots. Now a shimmering word ("Thinking…", "Reading your
+  knowledge base…", "Pondering…") renders exactly where the answer will appear, and the header reports
+  only reachability (Ready / Working / Offline). Extracted `ThinkingIndicator` so it covers both the
+  gap between sending and the first stream event (no assistant message exists yet) and a streaming
+  message that has no text. Word list expanded so a long answer doesn't visibly loop; the vocabulary
+  stays outcome-level and never names a tool, path, or operation, per the Voice rules in `AGENTS.md`.
+  Also fixed a doubled focus ring on the composer that a previous `focus-visible:outline-none` class
+  had failed to suppress: Tailwind v4 emits utilities into `@layer utilities`, and an **unlayered**
+  rule wins over a layered one regardless of specificity, so the global `*:focus-visible` ring in
+  `index.css` could never be overridden by a utility class. Added an unlayered `.focus-ring-none`
+  opt-out beside it.
+- 2026-08-13 — **Fixed: new conversations always filed under "Earlier".** A session's timestamps live
+  under `time` as epoch millis (`time.updated` / `time.created`), but the sidebar read `updatedAt` /
+  `createdAt` — which don't exist on the payload. `new Date(undefined || 0)` dated every conversation
+  to 1970, so a conversation you had just started never appeared under "Today" and had to be hunted
+  for. Pre-existing logic, carried forward verbatim during the frontend restructure without being
+  checked against a real response. Now reads `time.*` (camelCase kept as a defensive fallback) and
+  sorts newest-first, so a new conversation lands at the top of Today. Also replaced a `fetch()` whose
+  result was destructured as `{status, body}` — as if it returned parsed JSON — with the existing
+  `renameSession` helper, and bumped the session's `updated` time on first message so it sorts to the
+  top rather than keeping the moment the empty session was created.
+  Closed a hole in the workspace-isolation fix: `/api/sessions` was filtered by scope but the SSE
+  stream was not, so a `session.created` from another scope still landed in the sidebar. Both paths
+  now share one `sessionInScope()` rule in `web/server.mjs`.
+- 2026-08-13 — **Rebranded to Trinetra + own visual identity.** Product name changed from "Rebanta
+  Brain" to **Trinetra Brain** across the runtime persona (`.opencode/identity.md`), the engine
+  identity/voice rules (`AGENTS.md`), the web demo (wordmark, title, favicon, health payload), and
+  `CLAUDE.md`. **"Rebanta" as the owner's name was deliberately kept** — the persona still says
+  "Rebanta's system: his design" and "Rebanta built the system; I run it", which remains true; only
+  the brand moved. Historical `_log.md` entries were **not** rewritten: they record what was true at
+  the time, and editing them would falsify the ledger.
+  Accent changed from terracotta to **neon green** with the grounds shifted from warm cream to a
+  neutral, faintly green-cast paper (light) / near-black (dark) so the accent doesn't fight an orange
+  undertone. Neon green cannot carry text on a light ground (#39FF14 is ~1.3:1 on paper), so the
+  accent token was **split**: `--accent` is the fill (always paired with `--accent-ink` on top) and
+  `--accent-text` is the readable-on-background variant — deepened to ~5:1 on light, near-neon on
+  dark. Added `--accent-glow`, `none` on light and a halo on dark. All colour lives in
+  `web/app/src/index.css`; no component carries a literal hex.
+- 2026-08-13 — **Google Drive de-globalized + Connectors UI.** Google Drive had been sitting in the
+  product-tier root `opencode.json`, so every workspace inherited it automatically — the one
+  connector that didn't follow the containment model every other server uses (Postgres, generated
+  OpenAPI connectors are workspace-scoped, opt-in). Removed `mcp.google-drive` from root
+  `opencode.json`; product tier now ships with zero default connectors. Gmail added as a second
+  Google-family connector, same per-workspace, OAuth-file model via
+  `@gongrzhe/server-gmail-autoauth-mcp`. Added a **Connectors panel** to the web demo
+  (`web/app/src/components/ConnectorsPanel.jsx`) — a Claude.ai-style UI for connecting Drive, Gmail,
+  a database, or a custom OpenAPI source per workspace, backed by new `/api/connectors/*` routes in
+  `web/server.mjs` that write the same workspace-tier `opencode.json` the chat-driven Capability
+  Provisioning flow already produces (non-secret values as literals, secrets always `${VAR}` →
+  `.env`, never written to disk). Also replaced the static "Thinking..." status text with a rotating
+  Claude-style word set (Thinking, Pondering, Reasoning, …) driven by the existing `thinkingFor`
+  timer — vocabulary only; tool-call internals were already hidden from the chat UI before this
+  change. `AGENTS.md`, `README.md`, `.env.example` updated to match.
 

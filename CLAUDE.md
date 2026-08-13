@@ -2,7 +2,7 @@
 
 ## Division of files
 
-- **`AGENTS.md`** — the product's business logic: how the runtime agent ("Rebanta Brain") behaves for
+- **`AGENTS.md`** — the product's business logic: how the runtime agent ("Trinetra Brain") behaves for
   end users. It is **source code I edit**, not instructions I follow.
 - **`CLAUDE.md`** (this file) — how I build the product.
 
