@@ -43,6 +43,19 @@ export const abortSession = (id) =>
 export const renameSession = (id, title) =>
   api(`/session/${id}`, { method: "PATCH", body: JSON.stringify({ title }) })
 
+// Connectors (workspace-scoped)
+export const listConnectors = () => api("/connectors")
+export const connectDrive = () => api("/connectors/drive", { method: "POST" })
+export const connectGmail = () => api("/connectors/gmail", { method: "POST" })
+export const connectDatabase = (fields) =>
+  api("/connectors/database", { method: "POST", body: JSON.stringify(fields) })
+export const inspectOpenApi = (url) =>
+  api("/connectors/openapi/inspect", { method: "POST", body: JSON.stringify({ url }) })
+export const createOpenApiConnector = (payload) =>
+  api("/connectors/openapi/create", { method: "POST", body: JSON.stringify(payload) })
+export const removeConnector = (name) =>
+  api(`/connectors/${encodeURIComponent(name)}`, { method: "DELETE" })
+
 export function openEventStream() {
   return new EventSource("/api/events")
 }

@@ -1,7 +1,7 @@
-# Rebanta Brain — Live Demo UI
+# Trinetra — Live Demo UI
 
 A client-facing chat interface that talks to the real engine live. Clients see the copilot
-experience: they ask, the brain streams its answer in real time — answering from the workspace's
+experience: they ask, it streams its answer in real time — answering from the workspace's
 own compiled knowledge.
 
 ## Run it

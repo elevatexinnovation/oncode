@@ -12,9 +12,10 @@ import {
   listWorkspaces,
   openEventStream,
   reloadEngine,
+  renameSession,
   sendMessage,
   switchWorkspace,
-} from "../lib/api"
+} from "../shared/api/client"
 
 export function useBrain() {
   const [sessions, setSessions] = useState([])
@@ -46,6 +47,9 @@ export function useBrain() {
   const roleMap = useRef(new Map())
   const modelRef = useRef(model)
   modelRef.current = model
+  // Set below, once refreshWorkspaces exists; lets handleEvent call it without
+  // taking it as a dependency (which would re-subscribe the event stream).
+  const refreshWorkspacesRef = useRef(null)
 
   const applyPart = useCallback((activeId, evt) => {
     const props = evt.properties || {}
@@ -179,6 +183,11 @@ export function useBrain() {
           })
           break
         }
+        // Pushed by the server when workspaces/ changes on disk — the agent
+        // creates workspaces by writing files, so nothing else tells the UI.
+        case "workspaces.changed":
+          refreshWorkspacesRef.current?.()
+          break
         case "session.deleted":
           setSessions((prev) => prev.filter((s) => s.id !== evt.properties?.sessionID))
           break
@@ -301,15 +310,18 @@ export function useBrain() {
       try {
         await sendMessage(targetId, trimmed, modelId)
         if (firstMessage) {
+          // Name the conversation after its opening line, and bump its
+          // timestamp so it sorts to the top of Today rather than keeping the
+          // moment the empty session was created.
           const title = autoTitle(trimmed)
-          const { status, body } = await fetch(`/api/session/${targetId}`, {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ title }),
-          })
-          if (status === 200) {
-            setSessions((prev) => prev.map((s) => (s.id === targetId ? { ...s, title: body?.title || title } : s)))
-          }
+          const updated = await renameSession(targetId, title).catch(() => null)
+          setSessions((prev) =>
+            prev.map((s) =>
+              s.id === targetId
+                ? { ...s, ...(updated || {}), title: updated?.title || title, time: { ...s.time, updated: Date.now() } }
+                : s,
+            ),
+          )
         }
       } catch (e) {
         setError(String(e.message || e))
@@ -367,7 +379,11 @@ export function useBrain() {
       setThinkingFor(0)
       return
     }
-    const t = setInterval(() => setThinkingFor((s) => s + 1), 1000)
+    // Fractional seconds from a real start time, sampled well under the status
+    // word's step. Counting whole seconds meant a fast reply finished before
+    // the word ever advanced, so only the first one was ever seen.
+    const start = Date.now()
+    const t = setInterval(() => setThinkingFor((Date.now() - start) / 1000), 200)
     return () => clearInterval(t)
   }, [busy])
 
@@ -411,6 +427,8 @@ export function useBrain() {
     } catch {}
   }, [])
 
+  refreshWorkspacesRef.current = refreshWorkspaces
+
   const selectWorkspace = useCallback(
     async (name) => {
       if (!name || name === activeWorkspace) return
@@ -428,6 +446,7 @@ export function useBrain() {
     },
     [activeWorkspace],
   )
+
   // Keep MCP status fresh so servers added/edited while running show up without
   // a page refresh. The engine restarts on config change; poll picks it back up.
   useEffect(() => {
