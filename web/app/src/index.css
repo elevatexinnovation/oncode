@@ -10,7 +10,7 @@
 }
 
 /* ── Design Tokens ──────────────────────────────────────────────────────────
-   Trinetra. Warm paper and ink, with a single amber signal.
+   Trinetra. White ground and ink, with a single blue signal.
 
    The accent is split — `--accent` is the FILL (always paired with
    `--accent-ink` on top), and `--accent-text` is the readable-on-background
@@ -21,8 +21,8 @@
   /* Grounds — clean white */
   --bg-page: #ffffff;
   --bg-surface: #ffffff;
-  --bg-raised: #f5f5f4;
-  --bg-sunken: #eeeeec;
+  --bg-raised: #f6f6f6;
+  --bg-sunken: #efefef;
   --bg-hover: rgba(23, 23, 23, 0.05);
   --bg-active: rgba(23, 23, 23, 0.075);
 
@@ -35,12 +35,12 @@
   --line-soft: rgba(23, 23, 23, 0.12);
   --line-strong: rgba(23, 23, 23, 0.2);
 
-  --accent: #d99b3d;
-  --accent-hover: #c78a2c;
-  --accent-ink: #1a1206;
-  --accent-text: #8a5a08;
-  --accent-wash: rgba(217, 155, 61, 0.13);
-  --accent-edge: rgba(217, 155, 61, 0.32);
+  --accent: #6495ed;
+  --accent-hover: #4a7fe8;
+  --accent-ink: #ffffff;
+  --accent-text: #3564c9;
+  --accent-wash: rgba(100, 149, 237, 0.13);
+  --accent-edge: rgba(100, 149, 237, 0.32);
   --accent-glow: none;
 
   --ok: #2f7d3c;
