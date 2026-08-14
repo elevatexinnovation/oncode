@@ -14,24 +14,60 @@ Thumbs.db
 
 .obsidian/graph.json
 
-# Environment
+# Environment & secrets
 .env
-
-# Credentials
+.env.*
+!.env.example
+*.secrets.env
 .credentials/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
 
 # Docs
 docs/
 
 # Python / uv
 .venv/
+venv/
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.tox/
+.eggs/
+*.egg-info/
+build/
+dist/
+.uv/
 
+# Node
+node_modules/
+.npm/
+.eslintcache
+.yarn/
+.pnpm-store/
 
-# Node Module
-node_modules
+# Test / coverage
+coverage/
+.tmp/
+.cache/
+
+# Docs (Node)
+web/app/dist/
 
 # Workspace tenant data — private user content, never committed (see security-guardrails: data at rest)
 workspaces/*
 !workspaces/.gitkeep
+workspaces/**/.secrets.env
+workspaces/**/.google/
