@@ -1,77 +1,71 @@
 import { useState } from "react"
-import { HardDrive, Mail, Database, Globe, Check, AlertCircle, Trash2, ArrowLeft, Plus, Plug } from "lucide-react"
+import { HardDrive, Mail, Database, Globe, Trash2, ArrowLeft, Plus, Plug, Loader2 } from "lucide-react"
 import { Modal, Button, Field, Spinner, Notice } from "../../shared/ui"
 
 const TYPE_ICON = { drive: HardDrive, gmail: Mail, database: Database, openapi: Globe }
 const SINGLETONS = ["google-drive", "gmail", "database"]
 
-function EnvChecklist({ envVarsNeeded = [], envVarsSet = [], setupCommand }) {
-  if (!envVarsNeeded.length && !setupCommand) return null
-  return (
-    <div
-      className="mt-3 rounded-[var(--radius-sm)] px-3 py-2.5 text-[11.5px]"
-      style={{ background: "var(--bg-page)", border: "1px solid var(--line-hairline)" }}
-    >
-      {envVarsNeeded.length > 0 && (
-        <>
-          <p className="mb-1.5" style={{ color: "var(--text-muted)" }}>
-            Add to your <code style={{ fontFamily: "var(--font-mono)" }}>.env</code>:
-          </p>
-          <ul className="space-y-1">
-            {envVarsNeeded.map((v) => {
-              const set = envVarsSet.includes(v)
-              return (
-                <li
-                  key={v}
-                  className="flex items-center gap-1.5"
-                  style={{ fontFamily: "var(--font-mono)", color: set ? "var(--ok)" : "var(--text-muted)" }}
-                >
-                  {set ? <Check className="h-3 w-3" /> : <AlertCircle className="h-3 w-3" />}
-                  {v}
-                </li>
-              )
-            })}
-          </ul>
-        </>
-      )}
-      {setupCommand && (
-        <p className="mt-2 leading-relaxed" style={{ color: "var(--text-muted)" }}>
-          Then run once in a terminal:{" "}
-          <code
-            className="rounded px-1 py-0.5"
-            style={{ fontFamily: "var(--font-mono)", background: "var(--bg-raised)", color: "var(--text-body)" }}
-          >
-            {setupCommand}
-          </code>
-        </p>
-      )}
-    </div>
-  )
+// Maps every connector state to the label, dot, and what to show on the card.
+// Keeping this in one place means the grid and the agent context share the
+// same vocabulary — and the UI can't accidentally show "Connected" when the
+// engine has the tools bound but the user hasn't signed in yet.
+const STATE = {
+  "not-configured": {
+    label: "Not connected",
+    dot: "⚪",
+    tone: "var(--text-faint)",
+  },
+  "needs-signin": {
+    label: "Needs sign-in",
+    dot: "🟠",
+    tone: "var(--warn, #b45309)",
+  },
+  "authenticated": {
+    label: "Reconnecting…",
+    dot: "🟡",
+    tone: "var(--text-muted)",
+  },
+  "active": {
+    label: "Active",
+    dot: "🟢",
+    tone: "var(--ok)",
+  },
+  "error": {
+    label: "Error",
+    dot: "🔴",
+    tone: "var(--danger)",
+  },
+  "expired": {
+    label: "Sign-in timed out",
+    dot: "🔴",
+    tone: "var(--danger)",
+  },
 }
 
 export function ConnectorsPanel({
   open, onClose, activeWorkspace, connectors, catalog, loading,
-  onConnectDrive, onConnectGmail, onConnectDatabase,
+  onConnectDrive, onConnectGmail, onSignInGoogle, onConnectDatabase,
   onInspectOpenApi, onCreateOpenApi, onRemove,
 }) {
   const [view, setView] = useState("grid")
   const [busyKey, setBusyKey] = useState(null)
   const [error, setError] = useState(null)
-  const [result, setResult] = useState(null)
-  const [db, setDb] = useState({ database: "", host: "", port: "", username: "" })
+  const [db, setDb] = useState({ database: "", host: "", port: "", username: "", password: "" })
   const [apiUrl, setApiUrl] = useState("")
   const [spec, setSpec] = useState(null)
   const [picked, setPicked] = useState(new Set())
   const [apiName, setApiName] = useState("")
-  const [apiKeyVar, setApiKeyVar] = useState("")
+  
+  const [google, setGoogle] = useState({ drive: { clientId: "", clientSecret: "" }, gmail: { clientId: "", clientSecret: "" } })
   const [confirmRemove, setConfirmRemove] = useState(null)
 
   const blocked = !activeWorkspace || activeWorkspace === "product"
 
   const reset = () => {
-    setView("grid"); setError(null); setResult(null); setConfirmRemove(null)
-    setDb({ database: "", host: "", port: "", username: "" })
-    setApiUrl(""); setSpec(null); setPicked(new Set()); setApiName(""); setApiKeyVar("")
+    setView("grid"); setError(null); setConfirmRemove(null)
+    setDb({ database: "", host: "", port: "", username: "", password: "" })
+    setApiUrl(""); setSpec(null); setPicked(new Set()); setApiName("")
+    setGoogle({ drive: { clientId: "", clientSecret: "" }, gmail: { clientId: "", clientSecret: "" } })
   }
 
   const close = () => { reset(); onClose() }
@@ -81,9 +75,22 @@ export function ConnectorsPanel({
 
   const run = async (key, fn) => {
     setBusyKey(key); setError(null)
-    try { setResult({ key, ...(await fn()) }) }
-    catch (e) { setError(String(e.message || e)) }
-    finally { setBusyKey(null) }
+    try {
+      const res = await fn()
+      // Auto-open the consent URL in a new tab the moment the backend returns
+      // it. The user signs in, the watcher detects tokens.json, the engine
+      // reloads, and the card flips to "Active" without the user touching
+      // anything else.
+      if (res?.authUrl) {
+        try { window.open(res.authUrl, "_blank", "noopener,noreferrer") } catch { /* popup blocked; rare */ }
+      }
+      return res
+    } catch (e) {
+      setError(String(e.message || e))
+      throw e
+    } finally {
+      setBusyKey(null)
+    }
   }
 
   const fetchSpec = async () => {
@@ -108,7 +115,6 @@ export function ConnectorsPanel({
         baseUrl: spec.baseUrl,
         specUrl: spec.specUrl,
         selected: Array.from(picked),
-        apiKeyVar: apiKeyVar.trim() || undefined,
       })
       reset()
     } catch (e) { setError(String(e.message || e)) }
@@ -122,9 +128,153 @@ export function ConnectorsPanel({
       return
     }
     setBusyKey(`rm-${name}`); setError(null)
-    try { await onRemove(name); setConfirmRemove(null); setResult(null) }
+    try { await onRemove(name); setConfirmRemove(null) }
     catch (e) { setError(String(e.message || e)) }
     finally { setBusyKey(null) }
+  }
+
+  // Card body for a singleton connector (Drive, Gmail, Postgres). The state
+  // determines everything below the header — there's no separate "form" or
+  // "result" view leaking through.
+  function singletonCard(entry) {
+    const existing = find(entry.name)
+    const state = existing?.state || "not-configured"
+    const stateMeta = STATE[state] || STATE["not-configured"]
+    const busy = busyKey === entry.type || busyKey === `rm-${entry.name}` || busyKey === entry.name
+    const isGoogle = entry.type === "drive" || entry.type === "gmail"
+    const pkg = entry.type === "drive" ? "drive" : "gmail"
+    const CardIcon = TYPE_ICON[entry.type] || Globe
+
+    return (
+      <div
+        key={entry.type}
+        className="rounded-[var(--radius-md)] p-3.5"
+        style={{ background: "var(--bg-page)", border: "1px solid var(--line-hairline)" }}
+      >
+        <div className="flex items-start gap-3">
+          <CardIcon className="h-4 w-4 shrink-0" style={{ color: state === "active" ? "var(--accent-text)" : "var(--text-faint)" }} />
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-2">
+              <p className="text-[13.5px] font-medium" style={{ color: "var(--text-strong)" }}>{entry.label}</p>
+              <span className="inline-flex items-center gap-1 text-[10.5px] font-medium" style={{ color: stateMeta.tone }}>
+                <span>{stateMeta.dot}</span>
+                <span>{stateMeta.label}</span>
+              </span>
+            </div>
+            <p className="mt-0.5 text-[11.5px] leading-relaxed" style={{ color: "var(--text-muted)" }}>
+              {entry.description}
+            </p>
+            {state === "error" && existing?.lastError && (
+              <p className="mt-1 text-[11px]" style={{ color: "var(--danger)" }}>{existing.lastError}</p>
+            )}
+          </div>
+        </div>
+
+        <div className="mt-3">
+          {/* ACTIVE — show remove */}
+          {state === "active" && (
+            <Button
+              variant={confirmRemove === entry.name ? "danger" : "secondary"}
+              size="sm"
+              className="w-full"
+              disabled={busy}
+              onClick={() => remove(entry.name)}
+            >
+              {busy ? <Spinner /> : <Trash2 className="h-3 w-3" />}
+              {confirmRemove === entry.name ? "Confirm remove" : "Active · Remove"}
+            </Button>
+          )}
+
+          {/* CONNECTING (authenticated, engine reload pending) — show spinner */}
+          {state === "authenticated" && (
+            <Button variant="secondary" size="sm" className="w-full" disabled>
+              <Loader2 className="h-3 w-3 animate-spin" /> Connecting…
+            </Button>
+          )}
+
+          {/* NEEDS SIGN-IN — Google: one-click re-auth (no re-typing credentials).
+              Postgres: nothing to show here other than the error message — the
+              user has to re-submit the form to retry. */}
+          {state === "needs-signin" && isGoogle && (
+            <Button
+              variant="primary"
+              size="sm"
+              className="w-full"
+              disabled={busy}
+              onClick={() => run(entry.name, () => onSignInGoogle(pkg))}
+            >
+              {busy ? <Spinner /> : null} Sign in with Google
+            </Button>
+          )}
+          {state === "needs-signin" && entry.type === "database" && (
+            <Button
+              variant="secondary" size="sm" className="w-full"
+              onClick={() => { reset(); setView("database") }}
+            >
+              Re-enter database details
+            </Button>
+          )}
+
+          {/* EXPIRED — same UX as needs-signin, but the form has to be re-submitted
+              because the server side already cleaned up the in-flight flow. */}
+          {state === "expired" && isGoogle && (
+            <p className="text-[11px]" style={{ color: "var(--text-muted)" }}>
+              Sign-in timed out. Re-enter your Google credentials to try again.
+            </p>
+          )}
+
+          {/* ERROR — for non-Google connectors, give the user a way to retry */}
+          {state === "error" && entry.type === "database" && (
+            <Button
+              variant="secondary" size="sm" className="w-full"
+              onClick={() => { reset(); setView("database") }}
+            >
+              Re-enter database details
+            </Button>
+          )}
+
+          {/* NOT CONFIGURED — show the form */}
+          {state === "not-configured" && isGoogle && (
+            <div className="space-y-2">
+              <Field
+                label="Google client ID"
+                value={google[entry.type].clientId}
+                onChange={(v) => setGoogle((f) => ({ ...f, [entry.type]: { ...f[entry.type], clientId: v } }))}
+                placeholder="1234….apps.googleusercontent.com"
+              />
+              <Field
+                label="Client secret"
+                type="password"
+                value={google[entry.type].clientSecret}
+                onChange={(v) => setGoogle((f) => ({ ...f, [entry.type]: { ...f[entry.type], clientSecret: v } }))}
+                placeholder="••••••••"
+              />
+              <Button
+                variant="primary"
+                size="sm"
+                className="w-full"
+                disabled={!google[entry.type].clientId.trim() || !google[entry.type].clientSecret.trim() || busy}
+                onClick={() => run(entry.type, () =>
+                  entry.type === "drive"
+                    ? onConnectDrive(google.drive.clientId.trim(), google.drive.clientSecret.trim())
+                    : onConnectGmail(google.gmail.clientId.trim(), google.gmail.clientSecret.trim())
+                )}
+              >
+                {busy ? <Spinner /> : null} Connect
+              </Button>
+            </div>
+          )}
+          {state === "not-configured" && entry.type === "database" && (
+            <Button
+              variant="primary" size="sm" className="w-full"
+              onClick={() => { reset(); setView("database") }}
+            >
+              Connect database
+            </Button>
+          )}
+        </div>
+      </div>
+    )
   }
 
   // Rendered by direct call, not as <Component/>, so typing in a field doesn't
@@ -161,58 +311,7 @@ export function ConnectorsPanel({
               )
             }
 
-            const Icon = TYPE_ICON[entry.type] || Globe
-            const existing = find(entry.name)
-            const busy = busyKey === entry.type || busyKey === `rm-${entry.name}`
-
-            return (
-              <div
-                key={entry.type}
-                className="rounded-[var(--radius-md)] p-3.5"
-                style={{ background: "var(--bg-page)", border: "1px solid var(--line-hairline)" }}
-              >
-                <div className="flex items-start gap-3">
-                  <Icon className="h-4 w-4 shrink-0" style={{ color: existing ? "var(--accent-text)" : "var(--text-faint)" }} />
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[13.5px] font-medium" style={{ color: "var(--text-strong)" }}>{entry.label}</p>
-                    <p className="text-[11.5px] leading-relaxed" style={{ color: "var(--text-muted)" }}>
-                      {entry.description}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-3">
-                  {existing ? (
-                    <Button
-                      variant={confirmRemove === entry.name ? "danger" : "secondary"}
-                      size="sm"
-                      className="w-full"
-                      disabled={busy}
-                      onClick={() => remove(entry.name)}
-                    >
-                      {busy ? <Spinner /> : <Trash2 className="h-3 w-3" />}
-                      {confirmRemove === entry.name ? "Confirm remove" : "Connected · Remove"}
-                    </Button>
-                  ) : (
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      className="w-full"
-                      disabled={busy}
-                      onClick={() =>
-                        entry.type === "database"
-                          ? (reset(), setView("database"))
-                          : run(entry.type, entry.type === "drive" ? onConnectDrive : onConnectGmail)
-                      }
-                    >
-                      {busy && <Spinner />} Connect
-                    </Button>
-                  )}
-                </div>
-
-                {result?.key === entry.type && <EnvChecklist {...result} />}
-              </div>
-            )
+            return singletonCard(entry)
           })}
         </div>
 
@@ -229,8 +328,11 @@ export function ConnectorsPanel({
                   style={{ background: "var(--bg-page)", border: "1px solid var(--line-hairline)" }}
                 >
                   <span className="flex items-center gap-2 text-[12.5px]" style={{ color: "var(--text-body)" }}>
-                    <Globe className="h-3.5 w-3.5" style={{ color: c.status === "connected" ? "var(--accent-text)" : "var(--text-faint)" }} />
+                    <Globe className="h-3.5 w-3.5" style={{ color: c.state === "active" ? "var(--accent-text)" : "var(--text-faint)" }} />
                     {c.name}
+                    <span className="text-[10.5px]" style={{ color: STATE[c.state]?.tone || "var(--text-faint)" }}>
+                      {STATE[c.state]?.label || c.state}
+                    </span>
                   </span>
                   <button
                     onClick={() => remove(c.name)}
@@ -258,19 +360,14 @@ export function ConnectorsPanel({
           <Field label="Host" hint="Optional" value={db.host} onChange={(v) => setDb((f) => ({ ...f, host: v }))} placeholder="127.0.0.1" />
           <Field label="Port" hint="Optional" value={db.port} onChange={(v) => setDb((f) => ({ ...f, port: v }))} placeholder="5433" />
         </div>
-        <Field label="Username" hint="Optional" value={db.username} onChange={(v) => setDb((f) => ({ ...f, username: v }))} placeholder="postgres" />
+        <Field label="Username" value={db.username} onChange={(v) => setDb((f) => ({ ...f, username: v }))} placeholder="postgres" />
+        <Field label="Password" type="password" value={db.password} onChange={(v) => setDb((f) => ({ ...f, password: v }))} placeholder="••••••••" />
         <p className="text-[11.5px] leading-relaxed" style={{ color: "var(--text-faint)" }}>
-          The password is never entered here or written to disk — it stays in your <code style={{ fontFamily: "var(--font-mono)" }}>.env</code>.
+          The connection is tested in the backend before anything is saved — no manual setup.
         </p>
-        <Button className="w-full" disabled={!db.database.trim() || busyKey === "database"} onClick={() => run("database", () => onConnectDatabase(db))}>
+        <Button className="w-full" disabled={!db.database.trim() || !db.username.trim() || busyKey === "database"} onClick={() => run("database", () => onConnectDatabase(db))}>
           {busyKey === "database" && <Spinner />} Connect database
         </Button>
-        {result?.key === "database" && (
-          <>
-            <EnvChecklist {...result} />
-            <Button variant="ghost" className="w-full" onClick={() => setView("grid")}>Done</Button>
-          </>
-        )}
       </div>
     )
   }
@@ -290,7 +387,6 @@ export function ConnectorsPanel({
     return (
       <div className="space-y-4">
         <Field label="Connector name" value={apiName} onChange={setApiName} placeholder={spec?.title || "My API"} />
-        <Field label="API key variable" hint="Optional — referenced from .env, never stored here" value={apiKeyVar} onChange={setApiKeyVar} placeholder="MYAPI_API_KEY" />
 
         <div>
           <div className="mb-1.5 flex items-center justify-between">

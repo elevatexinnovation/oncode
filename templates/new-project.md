@@ -102,15 +102,15 @@ KB-only project.
 `create project` runs **Capability Provisioning** (see [[AGENTS]] → MCP Server Scoping): the agent
 asks the user whether this project has its own database and which servers it needs, then writes a
 project-tier `opencode.json` from the answers — only if the project adds something. Non-secret values
-(database name, host, port) are literals; secrets are `${VAR}` references the user sets in `.env`.
+(database name, host, port) are literals; secrets are `{env:VAR}` references the user sets in `.env`.
 
 ```jsonc
 // workspaces/<Workspace>/knowledgebase/local/<Project>/opencode.json  (written from the answers)
 { "$schema": "https://opencode.ai/config.json",
   "mcp": { "project-db": { "type": "local",
     "command": ["npx","-y","mcp-postgres-server"],
-    "env": { "PG_HOST":"${PG_HOST}", "PG_PORT":"${PG_PORT}", "PG_USER":"${PG_USER}",
-             "PG_PASSWORD":"${PG_PASSWORD}", "PG_DATABASE":"<this_project_db>" } } } }
+    "environment": { "PG_HOST":"{env:PG_HOST}", "PG_PORT":"{env:PG_PORT}", "PG_USER":"{env:PG_USER}",
+             "PG_PASSWORD":"{env:PG_PASSWORD}", "PG_DATABASE":"<this_project_db>" } } } }
 ```
 
 opencode merges this with the workspace and product configs when launched from the project dir, so the

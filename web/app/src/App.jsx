@@ -3,6 +3,7 @@ import { Menu } from "lucide-react"
 import { Sidebar } from "./features/workspace/Sidebar"
 import { ConnectionBanner } from "./features/workspace/ConnectionBanner"
 import { SplashScreen } from "./features/workspace/SplashScreen"
+import { ProPanel } from "./features/workspace/ProPanel"
 import { ChatHeader } from "./features/chat/ChatHeader"
 import { ChatPanel } from "./features/chat/ChatPanel"
 import { ConnectorsPanel } from "./features/connectors/ConnectorsPanel"
@@ -20,12 +21,13 @@ function greetingFor(date = new Date()) {
 export default function App() {
   const brain = useBrain()
   const {
-    sessions, activeId, messages, pendingQuestions, busy, online, thinkingFor,
+    sessions, activeId, messages, pendingQuestions, busy, online, thinkingFor, models, model,
     connectionState, scopes, activeWorkspace, sidebarCollapsed, setSidebarCollapsed,
   } = brain
 
   const connectors = useConnectors(activeWorkspace, brain.setError)
   const [showSplash, setShowSplash] = useState(true)
+  const [proOpen, setProOpen] = useState(false)
 
   useEffect(() => {
     if (connectionState !== "online" || !showSplash) return
@@ -103,6 +105,10 @@ export default function App() {
           onAnswer={(requestID, answers) => brain.answerPending(requestID, answers)}
           greeting={greetingFor()}
           onOpenConnectors={openConnectors}
+          onOpenPro={() => setProOpen(true)}
+          models={models}
+          model={model}
+          onModelChange={brain.setModel}
         />
       </div>
 
@@ -115,10 +121,16 @@ export default function App() {
         loading={connectors.connectorsLoading}
         onConnectDrive={connectors.addDriveConnector}
         onConnectGmail={connectors.addGmailConnector}
+        onSignInGoogle={connectors.signInGoogle}
         onConnectDatabase={connectors.addDatabaseConnector}
         onInspectOpenApi={connectors.inspectOpenApiSpec}
         onCreateOpenApi={connectors.addOpenApiConnector}
         onRemove={connectors.deleteConnector}
+      />
+
+      <ProPanel
+        open={proOpen}
+        onClose={() => setProOpen(false)}
       />
     </div>
   )

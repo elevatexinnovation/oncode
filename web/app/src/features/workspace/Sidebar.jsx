@@ -67,7 +67,8 @@ export function Sidebar({
           <img
             src="/trinetralogo.png"
             alt="Trinetra logo"
-            className="h-6 w-6 shrink-0 rounded-[6px] object-cover"
+            className="h-6 w-6 shrink-0 rounded-full object-cover"
+            style={{ boxShadow: "inset 0 0 0 1px var(--line-soft)" }}
           />
           <span
             className="text-[16px] leading-none tracking-[-0.01em]"

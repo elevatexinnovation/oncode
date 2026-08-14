@@ -8,7 +8,8 @@ export function SplashScreen() {
         <img
           src="/trinetralogo.png"
           alt="Trinetra logo"
-          className="h-14 w-14 rounded-[14px] object-cover shadow-sm"
+          className="h-14 w-14 rounded-full object-cover"
+          style={{ boxShadow: "var(--shadow-sm), inset 0 0 0 2px var(--bg-page), inset 0 0 0 3px var(--line-soft)" }}
         />
         <span
           className="text-[26px] leading-none tracking-[-0.01em]"

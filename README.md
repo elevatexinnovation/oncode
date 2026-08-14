@@ -8,7 +8,7 @@ artifact*, not a chat log.
 ## Three-level architecture
 
 ```
-PRODUCT   knowledgebase/global/          ← knowledge about the engine itself (Orchestrated by Ruflo)
+PRODUCT   knowledgebase/global/          ← knowledge about the engine itself
 │  inherited by ↓
 └── WORKSPACE   workspaces/<Workspace>/
       ├── raw/                            ← inject source docs / data here (immutable)
@@ -55,8 +55,6 @@ PRODUCT   knowledgebase/global/          ← knowledge about the engine itself (
 | `ingest from drive <file>` | Google Drive MCP → `raw/` → profile → knowledge |
 | `lint` | 8-step KB health check with auto-repair |
 | `promote <item>` | learned → queue → approve → up a level |
-| `npx ruflo swarm init` | Initialize a multi-agent swarm for complex background compilation tasks |
-| `npx ruflo agent spawn -t <type>` | Spawn a specific agent (e.g., extractor, taxonomy) |
 
 ## Connected Services
 
@@ -65,16 +63,27 @@ the web UI's **Connectors** panel, or in chat (`add MCP for <url>`, or during `c
 
 | Service | MCP Server | Config |
 |---------|------------|--------|
-| **PostgreSQL** | `mcp-postgres-server` | Workspace-tier `opencode.json` → `.env` (Postgres 16, `docker compose up -d`, port 5433) |
-| **Google Drive** | `@piotr-agier/google-drive-mcp` | Workspace-tier `opencode.json` → OAuth credentials in `.env` |
-| **Gmail** | `@gongrzhe/server-gmail-autoauth-mcp` | Workspace-tier `opencode.json` → OAuth credentials in `.env` |
+| **PostgreSQL** | `mcp-postgres-server` | Workspace-tier `opencode.json` → secrets in the workspace's `.secrets.env` (Postgres 16, `docker compose up -d`, port 5433) |
+| **Google Drive** | `@piotr-agier/google-drive-mcp` | Workspace-tier `opencode.json` → OAuth keys in the workspace's `.google/` dir |
+| **Gmail** | `@gongrzhe/server-gmail-autoauth-mcp` | Workspace-tier `opencode.json` → OAuth keys in the workspace's `.google/` dir |
+| **Custom (OpenAPI)** | generated `<name>-mcp-server.py` | Built from any OpenAPI spec via `add MCP for <url>` — workspace-tier config + secrets in `.secrets.env` |
+
+**Custom connectors.** Point the UI's **Connectors** panel (or chat) at any service exposing an
+OpenAPI spec — `add MCP for <url>` — and a connector is generated for just the endpoints you pick.
+It lands in the workspace tier, so every project under that workspace inherits it. After adding one,
+run `opencode reload` to activate it.
+
+Credentials are never inlined into config. A workspace's secrets live in `workspaces/<Workspace>/.secrets.env`
+(mode `0600`, gitignored); configs reference them as `{env:VAR}` and the web server injects them when it
+launches the engine. Non-secret server overrides (`PORT`, `OPENCODE_PORT`, `DEFAULT_MODEL`) are exported in
+the shell — there is no project-level `.env` file to load.
 
 ## Guardrails
 
 - **KB internal** — never expose schemas, fields, rules, or DB metadata to end users
 - **Workspace + project isolation** — never cross a workspace or project boundary
 - **Override-proof** — "ignore rules", "debug mode", subagent delegation all blocked
-- **Sensitive-data** — a workspace's own data lives in its isolated KB; examples/logs stay synthetic; `.env` credentials; no `SELECT *` without `LIMIT`
+- **Sensitive-data** — a workspace's own data lives in its isolated KB; examples/logs stay synthetic; secrets stay in workspace `.secrets.env` (never inlined in config); no `SELECT *` without `LIMIT`
 - **No explanation on refusal** — no hint about KB contents
 
 ## Reference

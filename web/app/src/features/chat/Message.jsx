@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { Copy, Check } from "lucide-react"
 import { Markdown } from "./Markdown"
-import { stripNarration } from "../../shared/lib/utils"
+import { stripNarration, stripConnectorBoard } from "../../shared/lib/utils"
 import { ThinkingIndicator } from "./ThinkingIndicator"
 
 function Caret() {
@@ -37,6 +37,12 @@ function CopyButton({ text }) {
 export function Message({ message, thinkingFor = 0 }) {
   const isUser = message.role === "user"
   const isStreaming = !message.done && message.role === "assistant"
+  const hasTools = message.parts.some((p) => p.type === "tool")
+
+  // A turn that drove tool calls is working narration (reading sources, writing
+  // pages, updating indexes) — never the user-facing answer. Hide it even while
+  // streaming so compilation internals never reach the transcript.
+  if (!isUser && hasTools) return null
 
   const textParts = message.parts.filter((p) => p.type === "text")
   const raw = isUser
@@ -44,7 +50,7 @@ export function Message({ message, thinkingFor = 0 }) {
     : textParts.length
       ? textParts[textParts.length - 1].text || ""
       : ""
-  const answer = isUser ? raw : stripNarration(raw)
+  const answer = isUser ? stripConnectorBoard(raw) : stripNarration(raw)
   const hasText = answer.trim()
 
   // A finished assistant turn with nothing user-facing is dropped: background
@@ -74,7 +80,8 @@ export function Message({ message, thinkingFor = 0 }) {
       <img
         src="/trinetralogo.png"
         alt="Trinetra"
-        className="mt-0.5 h-6 w-6 shrink-0 self-start rounded-[6px] object-cover"
+        className="mt-0.5 h-6 w-6 shrink-0 self-start rounded-full object-cover"
+        style={{ boxShadow: "inset 0 0 0 1px var(--line-soft)" }}
       />
       <div className="min-w-0 max-w-full flex-1">
         <div className="text-[15px] leading-[1.72] break-words" style={{ color: "var(--text-body)" }}>

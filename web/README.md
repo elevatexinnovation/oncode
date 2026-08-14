@@ -31,8 +31,19 @@ npm run dev
 
 The dev UI is served at **http://localhost:5173** (API proxied to `:3456`).
 
+## Configuration
+
+- Ports: UI on `3456`, engine on `4200`. Override with shell exports — `PORT` and `OPENCODE_PORT`.
+- Model: defaults to a free fallback model; set `DEFAULT_MODEL` in your shell before starting for
+  real demo quality. There is no `.env` file to load — export the vars (or prefix the command):
+  ```bash
+  DEFAULT_MODEL=anthropic/claude-sonnet-4 node server.mjs
+  ```
+- Connector secrets (DB passwords, OAuth keys) are stored per workspace in the engine's
+  `workspaces/<Workspace>/.secrets.env` (mode `0600`, gitignored) and injected when the engine
+  launches — never committed, never inlined in config.
+
 ## Notes
 
 - First reply on a fresh boot takes a few seconds (the engine warms up the model).
 - Conversations persist; the sidebar lists prior sessions.
-- Ports: UI on `3456`, engine on `4200`. Override with `PORT` and `OPENCODE_PORT` env vars.

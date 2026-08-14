@@ -30,6 +30,8 @@ export const switchWorkspace = (workspace) =>
   api("/workspace", { method: "POST", body: JSON.stringify({ workspace }) })
 export const sendMessage = (id, text, model) =>
   api(`/session/${id}/message`, { method: "POST", body: JSON.stringify({ text, model }) })
+export const uploadSources = (files) =>
+  api("/sources/upload", { method: "POST", body: JSON.stringify({ files }) })
 export const listQuestions = () => api("/questions")
 export const answerQuestion = (requestID, answers) =>
   api(`/question/${requestID}/reply`, {
@@ -45,8 +47,13 @@ export const renameSession = (id, title) =>
 
 // Connectors (workspace-scoped)
 export const listConnectors = () => api("/connectors")
-export const connectDrive = () => api("/connectors/drive", { method: "POST" })
-export const connectGmail = () => api("/connectors/gmail", { method: "POST" })
+export const getConnectorBoard = () => api("/connectors/board")
+export const connectDrive = (clientId, clientSecret) =>
+  api("/connectors/drive", { method: "POST", body: JSON.stringify({ clientId, clientSecret }) })
+export const connectGmail = (clientId, clientSecret) =>
+  api("/connectors/gmail", { method: "POST", body: JSON.stringify({ clientId, clientSecret }) })
+export const signInGoogle = (pkg) =>
+  api(`/connectors/${pkg}/signin`, { method: "POST" })
 export const connectDatabase = (fields) =>
   api("/connectors/database", { method: "POST", body: JSON.stringify(fields) })
 export const inspectOpenApi = (url) =>

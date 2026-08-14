@@ -23,3 +23,12 @@ export function stripNarration(text) {
     .join("\n")
     .trim()
 }
+
+// Removes the connector-board wrapper the server prepends to user prompts, so
+// stored messages render as exactly what the user typed.
+const CONNECTOR_BOARD_RE = /^\[LIVE CONNECTOR BOARD[^\]]*\]\s*[\s\S]*?^\[USER PROMPT\]\s*/m
+
+export function stripConnectorBoard(text) {
+  if (!text) return text
+  return String(text).replace(CONNECTOR_BOARD_RE, "").trim()
+}

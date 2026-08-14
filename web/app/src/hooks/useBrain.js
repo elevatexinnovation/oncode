@@ -27,7 +27,15 @@ export function useBrain() {
   const [error, setError] = useState(null)
   const [mcp, setMcp] = useState({})
   const [models, setModels] = useState([])
-  const [model, setModel] = useState("opencode/deepseek-v4-flash-free")
+  // The chosen model survives a reload — otherwise the auto-pick below silently
+  // reverts a deliberate choice every refresh.
+  const [model, setModelState] = useState(
+    () => (typeof localStorage !== "undefined" && localStorage.getItem("trinetra.model")) || "",
+  )
+  const setModel = useCallback((id) => {
+    setModelState(id)
+    try { localStorage.setItem("trinetra.model", id) } catch { /* private mode */ }
+  }, [])
   const [thinkingFor, setThinkingFor] = useState(0)
   const [connectionState, setConnectionState] = useState("booting") // booting | connecting | online | offline
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
@@ -397,8 +405,11 @@ export function useBrain() {
         const known = mods.some((x) => x.id === current)
         if (!current || !known) {
           const pickFast = (patterns) => mods.find((x) => patterns.some((p) => x.id.includes(p)))
+          const pickFree = (patterns) => mods.find((x) => x.free && patterns.some((p) => x.id.includes(p)))
           const chosen =
+            pickFree(["deepseek"]) ||
             pickFast(["deepseek"]) ||
+            pickFree(["flash", "mini", "tiny", "free"]) ||
             pickFast(["big-pickle", "longcat"]) ||
             pickFast(["flash", "mini", "tiny", "free"]) ||
             mods[0]
@@ -406,7 +417,7 @@ export function useBrain() {
         }
       }
     } catch {}
-  }, [])
+  }, [setModel])
 
   const reload = useCallback(async () => {
     try {

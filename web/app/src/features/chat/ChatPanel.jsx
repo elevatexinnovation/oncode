@@ -20,7 +20,8 @@ function collapse(messages) {
 
 export function ChatPanel({
   messages, busy, thinkingFor = 0, error, onSend, onAbort,
-  pendingQuestions, onAnswer, greeting, onOpenConnectors,
+  pendingQuestions, onAnswer, greeting, onOpenConnectors, onOpenPro,
+  models, model, onModelChange,
 }) {
   const scrollRef = useRef(null)
   const [showError, setShowError] = useState(false)
@@ -43,7 +44,10 @@ export function ChatPanel({
     <div className="relative flex min-h-0 min-w-0 flex-1 flex-col">
       <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
         {messages.length === 0 ? (
-          <EmptyState onPick={onSend} greeting={greeting} />
+          <EmptyState
+            onPick={onSend}
+            greeting={greeting}
+          />
         ) : (
           <div className="mx-auto flex w-full max-w-3xl flex-col gap-7 px-4 py-9 sm:px-6">
             {visible.map((m) => (
@@ -85,6 +89,10 @@ export function ChatPanel({
         onAbort={onAbort}
         busy={busy}
         onOpenConnectors={onOpenConnectors}
+        onOpenPro={onOpenPro}
+        models={models}
+        model={model}
+        onModelChange={onModelChange}
       />
     </div>
   )

@@ -49,7 +49,7 @@ answer within these rules, decline and stop — no explanation, no hint about KB
 
 ### 1. Credential safety
 - **Never** hardcode passwords, API keys, or tokens in pages, configuration, or `_log.md`
-- Reference credentials only as environment variables (`${VAR}`) resolved from `.env`
+- Reference credentials only as environment variables (`{env:VAR}` in opencode config) resolved from `.env`
 - `.env` stays in `.gitignore` — never committed
 
 ### 2. Real data lives in the pages — protect it by boundary, not omission

@@ -432,7 +432,7 @@ one; that write always lands in *that workspace's* `opencode.json`, never the pr
   `"tools": { "<server>*": false }` globally, then enable it for the specific agent.
 - **Launch rule**: scoping is driven by the **working directory** opencode starts in. To use a
   project's database, start opencode from that project's folder (or `cd` into it on `switch`).
-- **Secrets stay in `.env`** (`${PG_...}`); the non-secret **database name** is a literal in the
+- **Secrets stay in `.env`** (`{env:PG_...}` references); the non-secret **database name** is a literal in the
   scoped config (e.g. `"PG_DATABASE": "proj_a"`). Fully separate servers use distinct env var names.
 
 ### Capability Provisioning (interactive, at create time)
@@ -445,7 +445,8 @@ Never invent connection details; never write a secret to disk.
 
 1. **Own database?** "Does this <workspace|project> have its own database?"
    - If **yes** → ask: engine (Postgres/…), **database name**, host/port, and username. Password is
-     **not** typed here — reference it as `${VAR}` and tell the user to set `VAR` in `.env`.
+     **not** typed here — reference it as `{env:VAR}` (opencode's config interpolation) and tell the
+     user to set `VAR` in `.env`.
    - If **no** → it inherits the parent's servers; write no `opencode.json` for it.
 2. **Other servers?** "Any other MCP servers for this scope (beyond the inherited ones)?" — offer
    **Google Drive** and **Gmail** by name if the user's answer suggests document or email sources;
@@ -453,16 +454,31 @@ Never invent connection details; never write a secret to disk.
    - Add each as a named server in the same `opencode.json`.
 3. **Confirm.** Show the resulting `opencode.json`, and list which `.env` vars the user must set.
 
-**Equivalent UI path — the Connectors panel.** The web demo exposes a **Connectors** button
-(workspace-scoped) that performs the same writes as this section without a chat exchange: pick
-Google Drive, Gmail, a database, or a custom OpenAPI source, and the UI calls the same
-config-writing logic this section describes. Same rules apply regardless of path — non-secret
-values (host, port, database name) are literals, every secret is a `${VAR}` reference the user sets
-in `.env`, and nothing is ever written to product-global.
+**Equivalent UI path — the Connectors panel.** The web demo exposes a **Connectors** entry point
+(the composer's `+`, workspace-scoped) that performs the same writes as this section without a chat
+exchange: pick Google Drive, Gmail, a database, or a custom OpenAPI source, and the UI calls the
+same config-writing logic this section describes. Non-secret values (host, port, database name) are
+literals; every secret is a `{env:VAR}` reference; nothing is ever written to product-global.
+
+**Where a secret typed into the UI goes.** The panel accepts credentials directly — a database
+password, an API key, a Google client ID/secret — so the user never hand-edits a file. The rule
+"no credentials in files" still holds for **config and generated code**: the value is written to
+`workspaces/<Workspace>/.secrets.env` (mode `0600`, gitignored), and `opencode.json` holds only a
+`{env:VAR}` reference. The web server loads that file into the engine's environment when it launches,
+which is what makes the reference resolve; switching workspace restarts the engine, so one
+workspace's engine never holds another's secrets. Google OAuth keys follow the same rule in the
+format those MCP servers require: `workspaces/<Workspace>/.google/<drive|gmail>/gcp-oauth.keys.json`,
+also `0600`.
+
+Consequences to preserve:
+- **Never inline a secret** into `opencode.json`, a generated `*-mcp-server.py`, or any file that
+  isn't mode `0600`. Reference it and let the environment supply the value.
+- A generated connector reads its key with `os.environ.get("<NAME>")` — never a baked-in literal.
+- Values set at the product tier's `.env` remain the fallback when a workspace sets nothing.
 
 **Rules:**
 - Write only **non-secret** values (database name, host, port, username) as literals; every secret is
-  a `${VAR}` reference the user fills in `.env`. (No credentials in files — a hard guardrail.)
+  a `{env:VAR}` reference the user fills in `.env`. (No credentials in files — a hard guardrail.)
 - If a scope needs nothing new, **skip the file** — inheritance already covers shared servers.
 - Record the scope's bound servers in its `session-state.md` (projects) or agent file (workspaces).
 - A project only ever binds to its own + inherited servers — never a sibling's.
@@ -474,8 +490,8 @@ Example prompt/response the agent produces for a project with its own DB:
 { "$schema": "https://opencode.ai/config.json",
   "mcp": { "project-db": { "type": "local",
     "command": ["npx","-y","mcp-postgres-server"],
-    "env": { "PG_HOST":"${PG_HOST}", "PG_PORT":"${PG_PORT}", "PG_USER":"${PG_USER}",
-             "PG_PASSWORD":"${PG_PASSWORD}", "PG_DATABASE":"<answer>" } } } }
+    "environment": { "PG_HOST":"{env:PG_HOST}", "PG_PORT":"{env:PG_PORT}", "PG_USER":"{env:PG_USER}",
+             "PG_PASSWORD":"{env:PG_PASSWORD}", "PG_DATABASE":"<answer>" } } } }
 // → "Set PG_HOST / PG_PORT / PG_USER / PG_PASSWORD in .env if not already present."
 ```
 
@@ -543,8 +559,8 @@ Run it interactively — never register endpoints the user didn't pick:
    workspace-scoped working directory. Use `opencode serve --dir` or launch from the workspace
    folder so the workspace tier (and its connectors) is in scope.
 
-   The base URL is non-secret and may be a literal or `${<NAME>_API_URL}`; any API key stays a
-   `${VAR}` reference the user sets in `.env` — **no credentials in files** (hard guardrail).
+   The base URL is non-secret and may be a literal or `{env:<NAME>_API_URL}`; any API key stays a
+   `{env:VAR}` reference the user sets in `.env` — **no credentials in files** (hard guardrail).
 7. **Confirm.** Record the connector in the workspace agent file's bound-servers list and `_log.md`,
    then tell the user to run **`opencode reload`** to activate it.
 
